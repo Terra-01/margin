@@ -46,7 +46,11 @@ export async function getFile(key: string): Promise<Buffer> {
 export async function deleteFiles(keys: string[]) {
   if (keys.length === 0) return;
   if (env.r2) {
-    await r2().send(new DeleteObjectsCommand({ Bucket: process.env.R2_BUCKET, Delete: { Objects: keys.map((Key) => ({ Key })) } }));
+    // At most 1,000 keys per request, and per-key failures come back in Errors rather than throwing.
+    for (let i = 0; i < keys.length; i += 1000) {
+      const res = await r2().send(new DeleteObjectsCommand({ Bucket: process.env.R2_BUCKET, Delete: { Objects: keys.slice(i, i + 1000).map((Key) => ({ Key })) } }));
+      if (res.Errors?.length) throw new Error(`Could not delete ${res.Errors.length} file(s): ${res.Errors.map((e) => e.Code).join(", ")}`);
+    }
     return;
   }
   assertConfigured("r2");

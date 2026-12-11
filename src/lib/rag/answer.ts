@@ -76,7 +76,8 @@ export async function answerQuestion(userId: string, question: string, scopeDocu
     claims, related, conflict, sources, searched, closest,
     engine: env.openai ? "openai" : "offline",
   };
-  const documentIds = [...new Set(Object.values(sources).map((s) => s.documentId))];
+  // Every document this answer mentions, cited or only searched, so deleting one can find and scrub it.
+  const documentIds = [...new Set([...Object.values(sources).map((s) => s.documentId), ...searched.map((s) => s.documentId)])];
   return db.question.create({
     data: { userId, question, scopeDocumentId, status: payload.status, answer: payload as unknown as Prisma.InputJsonValue, documentIds },
   });

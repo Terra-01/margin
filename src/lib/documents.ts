@@ -95,7 +95,10 @@ export async function createUpload(userId: string, input: UploadInput) {
 export async function deleteDocument(userId: string, id: string) {
   const doc = await getDocument(userId, id);
   if (!doc) throw new UserError("That document no longer exists.");
-  const cited = await db.question.findMany({ where: { userId, documentIds: { has: id } }, select: { id: true } });
+  const mentioning = await db.question.findMany({ where: { userId, documentIds: { has: id } }, select: { id: true, answer: true, documentIds: true } });
+  const citesIt = (a: unknown) => Object.values((a as { sources?: Record<string, { documentId: string }> } | null)?.sources ?? {}).some((s) => s.documentId === id);
+  const cited = mentioning.filter((q) => citesIt(q.answer));
+  const searchedOnly = mentioning.filter((q) => !citesIt(q.answer));
   const items = [
     `Removed ${doc.versions.length === 1 ? "the file" : `all ${doc.versions.length} files (every version and amendment)`}`,
     "Removed its overview and everything used to search it",
@@ -106,6 +109,17 @@ export async function deleteDocument(userId: string, id: string) {
       where: { id: { in: cited.map((q) => q.id) } },
       data: { status: "source_deleted", answer: { status: "source_deleted" } as Prisma.InputJsonValue },
     });
+    // Answers that only searched it keep their answer, minus its name in "What I searched".
+    for (const q of searchedOnly) {
+      const a = q.answer as { searched?: { documentId: string }[] } & Record<string, unknown>;
+      await tx.question.update({
+        where: { id: q.id },
+        data: {
+          answer: { ...a, searched: (a.searched ?? []).filter((s) => s.documentId !== id) } as Prisma.InputJsonValue,
+          documentIds: q.documentIds.filter((d) => d !== id),
+        },
+      });
+    }
     await tx.document.delete({ where: { id: doc.id } });
     return tx.deletionReceipt.create({ data: { userId, title: doc.title, items } });
   });

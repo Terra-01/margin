@@ -15,7 +15,7 @@ console.log("Local Postgres (PGlite + pgvector) on 127.0.0.1:5433");
 // Must not block: this same process is serving the database.
 const run = (cmd, args) => new Promise((resolve, reject) => spawn(cmd, args, { stdio: "inherit" }).on("exit", (c) => (c === 0 ? resolve() : reject(new Error(`${cmd} ${args.join(" ")} failed`)))));
 await run("npx", ["prisma", "migrate", "deploy"]);
-const next = spawn("npx", ["next", "dev", ...process.argv.slice(2)], { stdio: "inherit" });
+const next = spawn("npx", ["next", "dev", "-H", "127.0.0.1", ...process.argv.slice(2)], { stdio: "inherit" });
 
 let stopping = false;
 async function stop(code = 0) {
