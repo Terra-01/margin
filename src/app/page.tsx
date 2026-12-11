@@ -2,6 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { Lock, Quote, Trash } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Brand } from "@/components/brand";
 import { KindDot } from "@/components/kind";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ const PROMISES = [
 ];
 
 export default async function Welcome() {
+  await connection();
   if (env.clerk && (await auth()).userId) redirect("/ask");
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col gap-12 px-5 py-8 sm:px-10 sm:py-12">

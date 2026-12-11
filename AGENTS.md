@@ -15,3 +15,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Margin — project notes
+
+Private document Q&A for small business owners. See README.md for setup, keys and architecture.
+
+**Commands:** `npm run dev:local` (PGlite + pgvector + next dev, no keys needed) · `npm test` · `npm run test:e2e` · `npm run typecheck` · `npm run lint` · `npm run db:migrate`.
+
+**Rules that keep the product honest**
+- Every claim shown to a user cites a passage, and every quote must pass `quoteIsInPassage` (src/lib/domain/text.ts) before it is stored or shown. Never render an unverified quote.
+- Every database query filters by `userId`. Route handlers go through `withUser` (src/lib/http.ts); pages call `requireUserId`.
+- Deleting means hard delete: storage files, rows, and quotes in past answers (`deleteDocument` in src/lib/documents.ts). No soft deletes.
+- OpenAI calls use `store: false`. Document text goes inside `<passage>` tags and is treated as data, not instructions (src/lib/ai/prompts.ts).
+- Local stand-ins (dev user, offline AI, local files) are development-only; `assertConfigured` throws in production.
+
+**Schema:** `prisma/schema.prisma` plus hand-written SQL in `prisma/migrations` (pgvector column, HNSW index, generated `tsv` column). Apply with `prisma migrate deploy`; don't use `migrate dev` against PGlite.
+
+**Design system:** shadcn/ui (radix-nova) + Lucide, Geist. Monochrome base; colour means *which document* only (`kind-*` tokens in globals.css); yellow (`mark.quote`) only for quoted passages. Primary actions use `size="xl"` buttons (44px, pill). Empty and error states use `EmptyState` with a Lucide icon, not illustrations.

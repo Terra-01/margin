@@ -8,7 +8,16 @@ import { currentVersion } from "./versions";
 
 export class UserError extends Error {}
 
+/** Processing runs after the response; if the server stopped mid-way, don't leave a file "Reading" forever. */
+async function expireStuck(userId: string) {
+  await db.documentVersion.updateMany({
+    where: { userId, status: "processing", createdAt: { lt: new Date(Date.now() - 10 * 60 * 1000) } },
+    data: { status: "failed", error: "Reading this file took too long and was stopped. Please upload it again." },
+  });
+}
+
 export async function listDocuments(userId: string) {
+  await expireStuck(userId);
   const docs = await db.document.findMany({
     where: { userId },
     orderBy: { updatedAt: "desc" },
@@ -33,6 +42,7 @@ export async function listDocuments(userId: string) {
 export type DocumentListItem = Awaited<ReturnType<typeof listDocuments>>[number];
 
 export async function getDocument(userId: string, id: string) {
+  await expireStuck(userId);
   return db.document.findFirst({ where: { id, userId }, include: { versions: { orderBy: { number: "desc" } } } });
 }
 
