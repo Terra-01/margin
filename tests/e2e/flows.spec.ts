@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { ask, upload, wipe } from "./helpers";
 
@@ -58,7 +59,7 @@ test("upload an amendment as a new version, and get told when a scan can't be re
 test("spot a newer copy of an existing document", async ({ page, request }) => {
   await upload(request, "Business insurance policy.pdf", "insurance", { title: "Business insurance policy" });
   await page.goto("/documents?add=1");
-  await page.locator("#file-input").setInputFiles({ name: "Business insurance policy 2027.pdf", mimeType: "application/pdf", buffer: require("node:fs").readFileSync("tests/fixtures/Business insurance policy.pdf") });
+  await page.locator("#file-input").setInputFiles({ name: "Business insurance policy 2027.pdf", mimeType: "application/pdf", buffer: readFileSync("tests/fixtures/Business insurance policy.pdf") });
   await expect(page.getByText("This looks like a newer copy of “Business insurance policy”.")).toBeVisible();
   await expect(page.getByLabel("Add it as a new version (answers will use it)")).toBeChecked();
 });
