@@ -14,7 +14,7 @@ import { KIND_LABEL, KINDS, type Kind } from "@/lib/domain/kinds";
 import { ACCEPTED, MAX_FILE_BYTES } from "@/lib/limits";
 import { cn } from "@/lib/utils";
 
-type Target = { documentId: string; title: string; kind: Kind };
+type Target = { documentId: string; title: string; kind: Kind; role?: "replacement" | "amendment" };
 type Match = { id: string; title: string; kind: Kind } | null;
 
 const OPTION = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border bg-background p-3.5 font-normal leading-snug";
@@ -68,13 +68,13 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
   const [asVersion, setAsVersion] = useState(true);
   const [kind, setKind] = useState<Kind>(target?.kind ?? "other");
   const [title, setTitle] = useState("");
-  const [role, setRole] = useState<"replacement" | "amendment">("replacement");
+  const [role, setRole] = useState<"replacement" | "amendment">(target?.role ?? "replacement");
   const [label, setLabel] = useState("");
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
 
   function reset() {
-    setFile(null); setError(null); setMatch(null); setAsVersion(true); setTitle(""); setRole("replacement"); setLabel(""); setBusy(false);
+    setFile(null); setError(null); setMatch(null); setAsVersion(true); setTitle(""); setRole(target?.role ?? "replacement"); setLabel(""); setBusy(false);
   }
 
   async function pick(f: File | undefined) {

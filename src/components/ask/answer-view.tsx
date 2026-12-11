@@ -45,10 +45,12 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
             <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">What I searched</h2>
             <ul className="divide-y rounded-2xl border bg-card px-4">
               {payload.searched.map((d) => (
-                <li key={d.documentId} className="flex min-h-12 items-center gap-3 py-2">
-                  <KindDot kind={d.kind} />
-                  <span className="min-w-0 flex-1 truncate">{d.title}</span>
-                  <span className={d.state === "unreadable" ? "text-sm text-warning" : "text-sm text-muted-foreground"}>{STATE[d.state]}</span>
+                <li key={d.documentId} className="flex min-h-12 items-start gap-3 py-2.5">
+                  <KindDot kind={d.kind} className="mt-2" />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-pretty">{d.title}</span>
+                    <span className={d.state === "unreadable" ? "text-sm text-warning" : "text-sm text-muted-foreground"}>{STATE[d.state]}</span>
+                  </span>
                 </li>
               ))}
             </ul>

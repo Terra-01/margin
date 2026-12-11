@@ -19,13 +19,13 @@ export default async function AnswerPage({ params }: PageProps<"/ask/[id]">) {
   if (!q) notFound();
   const ready = docs.filter((d) => d.status === "ready").map((d) => ({ id: d.id, title: d.title, kind: d.kind }));
   return (
-    <Page className="min-h-[calc(100dvh-8rem)]">
+    <Page className="min-h-[calc(100dvh-var(--bottom-nav-h)-1rem)] pb-0 sm:pb-0 md:min-h-dvh">
       <Button variant="ghost" size="xl" className="-ml-4 self-start" asChild>
         <Link href="/ask"><ArrowLeft />New question</Link>
       </Button>
       <p className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-muted px-4 py-3 text-pretty">{q.question}</p>
       <AnswerView payload={q.answer as unknown as AnswerPayload} />
-      <div className="sticky bottom-[calc(var(--bottom-nav-h)+0.5rem)] z-10 mt-auto -mx-4 bg-background px-4 pt-3 pb-2 shadow-[0_-12px_16px_-8px_var(--background)] sm:-mx-8 sm:px-8 md:bottom-0 md:pb-6">
+      <div className="sticky bottom-(--bottom-nav-h) z-10 mt-auto bg-background pt-2 pb-3 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-linear-to-t before:from-background before:to-transparent md:bottom-0 md:pb-6">
         <AskComposer docs={ready} defaultScope={q.scopeDocumentId} placeholder="Ask a follow-up" showScope={false} />
       </div>
     </Page>

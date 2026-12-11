@@ -45,7 +45,7 @@ export default async function AskPage({ searchParams }: PageProps<"/ask">) {
     );
 
   return (
-    <Page className="min-h-[calc(100dvh-8rem)] justify-center">
+    <Page>
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{greeting()}</h1>
         <p className="text-lg text-muted-foreground text-pretty">What would you like to know? I answer only from your documents, and show you the page every answer comes from.</p>

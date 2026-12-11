@@ -103,7 +103,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
         {p && !explain?.data && (
           <div className="flex flex-col gap-4">
             <PageCard passage={p} quote={refTo.quote} />
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-3 gap-2 [&>*]:min-w-0 [&>*]:px-2">
               <Button variant="outline" size="xl" onClick={runExplain} disabled={explain?.loading}>
                 {explain?.loading ? <LoaderCircle className="animate-spin" /> : <BookOpen />}Explain this
               </Button>
@@ -116,7 +116,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
               </Button>
               <Button variant="outline" size="xl" asChild>
                 <a href={`/api/versions/${p.version.id}/file`} target="_blank" rel="noopener">
-                  <ExternalLink />Original file
+                  <ExternalLink />Open file
                 </a>
               </Button>
             </div>

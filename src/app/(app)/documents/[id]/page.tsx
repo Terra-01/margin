@@ -38,7 +38,8 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
   if (!doc) notFound();
   const { tab } = (await searchParams) as { tab?: string };
   const kind = doc.kind as Kind;
-  const cur = currentVersion(doc.versions)!;
+  const cur = currentVersion(doc.versions);
+  if (!cur) notFound();
   const shown = cur.status === "ready" ? cur : doc.versions.find((v) => v.role !== "amendment" && v.status === "ready" && v.active);
   const amendments = activeAmendments(doc.versions);
   const onVersions = tab === "versions";
@@ -141,8 +142,8 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                         {!v.active && v.status === "ready" && <p className="text-sm text-muted-foreground">Hidden from normal answers.</p>}
                         {v.status === "failed" && (
                           <div className="mt-1 flex flex-col gap-2">
-                            <p className="text-sm text-warning">{v.error}</p>
-                            <div><AddDocumentButton target={{ documentId: doc.id, title: doc.title, kind }} label="Upload a different copy" variant="outline" /></div>
+                            <p className="text-sm text-muted-foreground text-pretty">{v.error}</p>
+                            <div><AddDocumentButton target={{ documentId: doc.id, title: doc.title, kind, role: v.role === "amendment" ? "amendment" : "replacement" }} label="Upload a different copy" variant="outline" /></div>
                           </div>
                         )}
                         <Button variant="link" className="h-9 self-start px-0" asChild>

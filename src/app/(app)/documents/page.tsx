@@ -26,7 +26,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
   const filter = kindsPresent.includes(sp.kind as Kind) ? (sp.kind as Kind) : null;
   const shown = filter ? docs.filter((d) => d.kind === filter) : docs;
   const counts = { ready: docs.filter((d) => d.status === "ready").length, reading: docs.filter((d) => d.status === "processing").length, failed: docs.filter((d) => d.status === "failed").length };
-  const sub = docs.length === 0 ? "Nothing here yet. Only you will ever see what you add." : [`${counts.ready} ready to ask about`, counts.reading && `${counts.reading} being read`, counts.failed && `${counts.failed} need${counts.failed === 1 ? "s" : ""} a different copy`].filter(Boolean).join(" · ");
+  const sub = docs.length === 0 ? "Nothing here yet. Only you will ever see what you add." : [`${counts.ready} ready to ask about`, counts.reading && `${counts.reading} being read`, counts.failed && `${counts.failed} couldn’t be read`].filter(Boolean).join(" · ");
 
   return (
     <Page>
@@ -61,10 +61,10 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
                   <KindTile kind={d.kind} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="line-clamp-2 font-medium text-pretty">{d.title}</span>
-                    <span className="truncate text-sm text-muted-foreground">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+                      <StatusPill status={d.status} className="sm:hidden" />
                       {[KIND_LABEL[d.kind as Kind], d.pageCount && `${d.pageCount} pages`, d.amendments > 0 && `${d.amendments} amendment${d.amendments > 1 ? "s" : ""}`, d.versionCount > 1 && `v${d.versionCount}`].filter(Boolean).join(" · ")}
                     </span>
-                    <StatusPill status={d.status} className="mt-1.5 w-fit sm:hidden" />
                   </span>
                   <StatusPill status={d.status} className="hidden sm:inline-flex" />
                   <ChevronRight className="size-5 shrink-0 self-center text-muted-foreground" aria-hidden />

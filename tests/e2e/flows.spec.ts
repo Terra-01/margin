@@ -12,7 +12,7 @@ test("add a document, read its overview, ask, and check the source", async ({ pa
   await expect(page.getByRole("radio", { name: "Insurance" })).toBeChecked();
   await page.getByRole("button", { name: "Add document" }).click();
 
-  await expect(page).toHaveURL(/\/documents\/[a-z0-9]+$/);
+  await expect(page).toHaveURL(/\/documents\/[a-z0-9-]+$/);
   await expect(page.getByText("In short")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText("What's inside")).toBeVisible();
 

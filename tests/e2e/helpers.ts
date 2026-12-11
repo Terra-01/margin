@@ -24,5 +24,5 @@ export async function upload(request: APIRequestContext, file: string, kind: str
 export async function ask(page: Page, question: string) {
   await page.getByLabel("Your question").fill(question);
   await page.getByRole("button", { name: "Ask", exact: true }).click();
-  await expect(page).toHaveURL(/\/ask\/[a-z0-9]+$/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/ask\/[a-z0-9-]+$/, { timeout: 30_000 });
 }

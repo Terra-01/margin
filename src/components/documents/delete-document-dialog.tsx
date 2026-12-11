@@ -30,7 +30,7 @@ export function DeleteDocumentDialog({ documentId, title, versionCount, open, on
 
   return (
     <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) { setTyped(""); setError(null); } }}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" onOpenAutoFocus={(e) => e.preventDefault()}>
         <DialogHeader className="gap-3">
           <span className="grid size-11 place-items-center rounded-full bg-destructive/10 text-destructive"><Trash className="size-5" aria-hidden /></span>
           <DialogTitle className="text-xl">Delete “{title}” for good?</DialogTitle>

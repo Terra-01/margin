@@ -66,20 +66,28 @@ export async function createUpload(userId: string, input: UploadInput) {
   } else {
     const count = await db.document.count({ where: { userId } });
     if (count >= MAX_DOCUMENTS) throw new UserError(`You can keep up to ${MAX_DOCUMENTS} documents for now. Delete one to add another.`);
-    const doc = await db.document.create({ data: { userId, title: (input.title || file.name).slice(0, 140), kind: input.kind } });
-    documentId = doc.id;
   }
+  const isNew = !documentId;
+  documentId ??= randomUUID();
 
   const versionId = randomUUID();
   const ext = file.name.toLowerCase().endsWith(".docx") ? "docx" : "pdf";
   const fileKey = `${userId}/${documentId}/${versionId}.${ext}`;
+  // Store the file first, then create the rows together, so a failed upload never leaves an empty document behind.
   await putFile(fileKey, Buffer.from(await file.arrayBuffer()), file.type);
-  await db.documentVersion.create({
-    data: {
-      id: versionId, documentId, userId, number, role, label: input.label?.slice(0, 80) || null,
-      fileKey, fileName: file.name.slice(0, 200), mimeType: file.type, sizeBytes: file.size,
-    },
-  });
+  const version = {
+    id: versionId, documentId, userId, number, role, label: input.label?.slice(0, 80) || null,
+    fileKey, fileName: file.name.slice(0, 200), mimeType: file.type, sizeBytes: file.size,
+  };
+  try {
+    await db.$transaction(async (tx) => {
+      if (isNew) await tx.document.create({ data: { id: documentId, userId, title: (input.title || file.name).slice(0, 140), kind: input.kind } });
+      await tx.documentVersion.create({ data: version });
+    });
+  } catch (err) {
+    await deleteFiles([fileKey]).catch(() => {});
+    throw err;
+  }
   return { documentId, versionId };
 }
 
@@ -87,14 +95,13 @@ export async function createUpload(userId: string, input: UploadInput) {
 export async function deleteDocument(userId: string, id: string) {
   const doc = await getDocument(userId, id);
   if (!doc) throw new UserError("That document no longer exists.");
-  await deleteFiles(doc.versions.map((v) => v.fileKey));
   const cited = await db.question.findMany({ where: { userId, documentIds: { has: id } }, select: { id: true } });
   const items = [
     `Removed ${doc.versions.length === 1 ? "the file" : `all ${doc.versions.length} files (every version and amendment)`}`,
     "Removed its overview and everything used to search it",
     cited.length ? `Removed it from ${cited.length} past answer${cited.length === 1 ? "" : "s"}. They now say “source deleted”.` : "No past answers used it",
   ];
-  return db.$transaction(async (tx) => {
+  const receipt = await db.$transaction(async (tx) => {
     await tx.question.updateMany({
       where: { id: { in: cited.map((q) => q.id) } },
       data: { status: "source_deleted", answer: { status: "source_deleted" } as Prisma.InputJsonValue },
@@ -102,6 +109,8 @@ export async function deleteDocument(userId: string, id: string) {
     await tx.document.delete({ where: { id: doc.id } });
     return tx.deletionReceipt.create({ data: { userId, title: doc.title, items } });
   });
+  await deleteFiles(doc.versions.map((v) => v.fileKey));
+  return receipt;
 }
 
 /** Everything the user has, gone. */

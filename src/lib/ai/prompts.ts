@@ -15,7 +15,7 @@ export function passagesBlock(passages: PassageForAI[]): string {
   return passages
     .map(
       (p) =>
-        `<passage id="${p.id}" document="${esc(p.documentTitle)}" kind="${p.kind}" page="${p.page ?? ""}" section="${esc(p.heading ?? "")}" version="${esc(p.versionNote)}">\n${p.text}\n</passage>`,
+        `<passage id="${p.id}" document="${esc(p.documentTitle)}" kind="${p.kind}" page="${p.page ?? ""}" section="${esc(p.heading ?? "")}" version="${esc(p.versionNote)}">\n${p.text.replace(/<\/?passage/gi, "‹passage")}\n</passage>`,
     )
     .join("\n\n");
 }

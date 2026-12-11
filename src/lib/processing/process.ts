@@ -56,16 +56,17 @@ export async function processVersion(versionId: string) {
         where: { id: v.id },
         data: { status: "ready", stage: 4, pageCount: ex.pageCount, overview: overview ?? undefined },
       });
-      // A replacement retires every older version (and the amendments that applied to them).
+      // A replacement retires every older version (and the amendments that applied to them), never newer uploads.
       if (v.role === "replacement")
-        await tx.documentVersion.updateMany({ where: { documentId: v.documentId, id: { not: v.id } }, data: { active: false } });
+        await tx.documentVersion.updateMany({ where: { documentId: v.documentId, number: { lt: v.number } }, data: { active: false } });
       await tx.document.update({ where: { id: v.documentId }, data: { updatedAt: new Date() } });
     });
   } catch (err) {
     const message = err instanceof ReadError ? err.message : "Something went wrong while reading this file. Please try uploading it again.";
     if (!(err instanceof ReadError)) console.error("processVersion failed", versionId, err);
     await db.passage.deleteMany({ where: { versionId } });
-    await db.documentVersion.update({ where: { id: versionId }, data: { status: "failed", error: message } });
+    // updateMany: the document may have been deleted while it was being read.
+    await db.documentVersion.updateMany({ where: { id: versionId }, data: { status: "failed", error: message } });
   }
 }
 

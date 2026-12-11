@@ -11,7 +11,7 @@ export const GET = withUser<{ params: Promise<{ id: string }> }>(async (userId, 
   return new Response(new Uint8Array(body), {
     headers: {
       "Content-Type": v.mimeType,
-      "Content-Disposition": `inline; filename="${encodeURIComponent(v.fileName)}"`,
+      "Content-Disposition": `inline; filename="${v.fileName.replace(/[^\x20-\x7e]|"/g, "_")}"; filename*=UTF-8''${encodeURIComponent(v.fileName)}`,
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
     },

@@ -29,7 +29,7 @@ export function DeleteAccount() {
       <DialogTrigger asChild>
         <Button variant="outline" size="xl" className="text-destructive"><Trash />Delete everything…</Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" onOpenAutoFocus={(e) => e.preventDefault()}>
         <DialogHeader className="gap-3">
           <span className="grid size-11 place-items-center rounded-full bg-destructive/10 text-destructive"><Trash className="size-5" aria-hidden /></span>
           <DialogTitle className="text-xl">Delete your account and everything in it?</DialogTitle>
