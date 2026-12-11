@@ -46,6 +46,25 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  /* Document kinds: colour means "which document", nothing else */
+  --color-kind-lease: var(--kind-lease);
+  --color-kind-lease-tint: var(--kind-lease-tint);
+  --color-kind-insurance: var(--kind-insurance);
+  --color-kind-insurance-tint: var(--kind-insurance-tint);
+  --color-kind-contract: var(--kind-contract);
+  --color-kind-contract-tint: var(--kind-contract-tint);
+  --color-kind-handbook: var(--kind-handbook);
+  --color-kind-handbook-tint: var(--kind-handbook-tint);
+  --color-kind-other: var(--kind-other);
+  --color-kind-other-tint: var(--kind-other-tint);
+  /* Status and evidence */
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-highlight: var(--highlight);
+  --color-explain: var(--explain);
+  --color-explain-tint: var(--explain-tint);
 }
 
 :root {
@@ -81,6 +100,23 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --kind-lease: oklch(0.52 0.17 262);
+  --kind-lease-tint: oklch(0.96 0.025 262);
+  --kind-insurance: oklch(0.5 0.12 152);
+  --kind-insurance-tint: oklch(0.96 0.03 152);
+  --kind-contract: oklch(0.55 0.15 48);
+  --kind-contract-tint: oklch(0.96 0.03 55);
+  --kind-handbook: oklch(0.53 0.17 360);
+  --kind-handbook-tint: oklch(0.96 0.025 360);
+  --kind-other: oklch(0.48 0 0);
+  --kind-other-tint: oklch(0.955 0 0);
+  --success: oklch(0.5 0.12 152);
+  --success-tint: oklch(0.96 0.03 152);
+  --warning: oklch(0.5 0.11 70);
+  --warning-tint: oklch(0.97 0.04 85);
+  --highlight: oklch(0.93 0.1 95);
+  --explain: oklch(0.45 0.08 250);
+  --explain-tint: oklch(0.965 0.015 250);
 }
 
 .dark {
@@ -115,6 +151,23 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --kind-lease: oklch(0.74 0.12 262);
+  --kind-lease-tint: oklch(0.27 0.045 262);
+  --kind-insurance: oklch(0.76 0.13 152);
+  --kind-insurance-tint: oklch(0.26 0.04 152);
+  --kind-contract: oklch(0.78 0.12 55);
+  --kind-contract-tint: oklch(0.27 0.045 55);
+  --kind-handbook: oklch(0.76 0.13 360);
+  --kind-handbook-tint: oklch(0.27 0.045 360);
+  --kind-other: oklch(0.75 0 0);
+  --kind-other-tint: oklch(0.26 0 0);
+  --success: oklch(0.76 0.13 152);
+  --success-tint: oklch(0.26 0.04 152);
+  --warning: oklch(0.82 0.12 80);
+  --warning-tint: oklch(0.27 0.04 80);
+  --highlight: oklch(0.42 0.08 92);
+  --explain: oklch(0.8 0.06 250);
+  --explain-tint: oklch(0.26 0.03 250);
 }
 
 @layer base {
@@ -127,4 +180,18 @@
   html {
     @apply font-sans;
   }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* A quoted passage: the only place yellow is used */
+mark.quote {
+  background: var(--highlight);
+  color: inherit;
+  border-radius: 3px;
+  padding: 1px 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }

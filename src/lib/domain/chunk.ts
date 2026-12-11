@@ -1,59 +1,84 @@
 export type SourceBlock = { page: number | null; text: string; heading?: string | null };
 export type Chunk = { index: number; page: number | null; heading: string | null; text: string };
 
-const HEADING = /^((section|clause|part|schedule|article)\s+[\w.]+\b.*|\d+(\.\d+)*\.?\s+[A-Z][^.]{1,80}|[A-Z][A-Z0-9 ,'&\-]{3,80})$/;
-const isHeading = (line: string) => line.length <= 90 && HEADING.test(line.trim()) && !/[.;:]$/.test(line.trim());
+const NUMBERED_HEADING = /^((section|clause|part|schedule|article|chapter)\s+[\w.]+\b.*|\d+(\.\d+)*\.?\s+[A-Z][^.;:]{1,80})$/i;
+const CLAUSE_START = /^(\(?[0-9]{1,3}(\.[0-9]+)*[.)]?|\([a-z]{1,3}\)|[a-z]\))\s/i;
+
+/** A heading is a short line with no closing punctuation that names a section. */
+export function isHeading(line: string, firstOnPage = false, nextLine = ""): boolean {
+  const l = line.trim();
+  if (!l || l.length > 90 || /[.;:,]$/.test(l) || !/^[A-Z0-9]/.test(l)) return false;
+  // the next line carries on the same sentence, so this is a wrapped line, not a heading
+  if (/^[a-z$€£%(]/.test(nextLine.trim())) return false;
+  const words = l.split(/\s+/).length;
+  if (NUMBERED_HEADING.test(l)) return words <= 8 && !l.includes(",");
+  if (/^[A-Z][A-Z0-9 ,'&\-]{3,80}$/.test(l)) return true;
+  return firstOnPage && words <= 8;
+}
+
+/** Turn a page of text lines into paragraphs and headings, in order. */
+export function paragraphs(text: string): { heading?: string; text?: string }[] {
+  const out: { heading?: string; text?: string }[] = [];
+  let cur: string[] = [];
+  const push = () => {
+    if (cur.length) out.push({ text: cur.join(" ").replace(/\s+/g, " ").trim() });
+    cur = [];
+  };
+  const lines = text.split(/\r?\n/).map((l) => l.trim());
+  lines.forEach((line, i) => {
+    if (!line) return push();
+    if (isHeading(line, out.length === 0 && cur.length === 0 && i < 2, lines[i + 1] ?? "")) {
+      push();
+      out.push({ heading: line });
+      return;
+    }
+    const last = cur[cur.length - 1];
+    if (last && ((/[.;:!?]$/.test(last) && /^[A-Z0-9(“"]/.test(line)) || CLAUSE_START.test(line))) push();
+    cur.push(line);
+  });
+  push();
+  return out;
+}
 
 /**
- * Split document text into passages of roughly 80–260 words that never cross a page,
- * each remembering the nearest heading above it.
+ * Split document text into passages of roughly 60–220 words that never cross a page.
+ * Each passage remembers the nearest heading above it; headings are not repeated inside the text.
  */
-export function chunkBlocks(blocks: SourceBlock[], maxWords = 260, minWords = 80): Chunk[] {
+export function chunkBlocks(blocks: SourceBlock[], maxWords = 220, minWords = 60): Chunk[] {
   const out: Chunk[] = [];
   let heading: string | null = null;
   for (const block of blocks) {
     if (block.heading) heading = block.heading.trim();
-    const paras = block.text
-      .split(/\n\s*\n|(?<=[.;:])\s*\n(?=\s*[A-Z0-9(])/)
-      .map((p) => p.replace(/\s+/g, " ").trim())
-      .filter(Boolean);
     let buf: string[] = [];
     let words = 0;
+    let bufHeading = heading;
     const flush = () => {
       const text = buf.join(" ").trim();
-      if (text) out.push({ index: out.length, page: block.page, heading, text });
+      if (text) out.push({ index: out.length, page: block.page, heading: bufHeading, text });
       buf = [];
       words = 0;
+      bufHeading = heading;
     };
-    for (const p of paras) {
-      if (isHeading(p)) {
-        if (words >= minWords) flush();
-        heading = p;
-        buf.push(p);
+    for (const p of paragraphs(block.text)) {
+      if (p.heading) {
+        if (words > 0) flush();
+        heading = p.heading;
+        bufHeading = heading;
         continue;
       }
-      const w = p.split(" ").length;
+      const para = p.text!;
+      const w = para.split(" ").length;
       if (words + w > maxWords && words >= minWords) flush();
       if (w > maxWords) {
-        // a very long paragraph: split on sentence boundaries
-        let part: string[] = [];
-        let pw = 0;
-        for (const s of p.split(/(?<=[.!?;])\s+/)) {
+        for (const s of para.split(/(?<=[.!?;])\s+/)) {
           const sw = s.split(" ").length;
-          if (pw + sw > maxWords && pw > 0) {
-            buf.push(part.join(" "));
-            flush();
-            part = [];
-            pw = 0;
-          }
-          part.push(s);
-          pw += sw;
+          if (words + sw > maxWords && words > 0) flush();
+          buf.push(s);
+          words += sw;
         }
-        buf.push(part.join(" "));
-        words += pw;
         continue;
       }
-      buf.push(p);
+      buf.push(para);
       words += w;
     }
     flush();
