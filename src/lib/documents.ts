@@ -1,0 +1,106 @@
+import "server-only";
+import { randomUUID } from "node:crypto";
+import type { DocKind, Prisma } from "@/generated/prisma/client";
+import { db } from "./db";
+import { ACCEPTED, MAX_DOCUMENTS, MAX_FILE_BYTES } from "./limits";
+import { deleteFiles, putFile } from "./storage";
+import { currentVersion } from "./versions";
+
+export class UserError extends Error {}
+
+export async function listDocuments(userId: string) {
+  const docs = await db.document.findMany({
+    where: { userId },
+    orderBy: { updatedAt: "desc" },
+    include: { versions: { orderBy: { number: "desc" } } },
+  });
+  return docs.map((d) => {
+    const cur = currentVersion(d.versions);
+    const amendments = d.versions.filter((v) => v.role === "amendment" && v.active).length;
+    return {
+      id: d.id,
+      title: d.title,
+      kind: d.kind,
+      updatedAt: d.updatedAt,
+      status: cur?.status ?? "processing",
+      pageCount: cur?.pageCount ?? null,
+      versionCount: d.versions.filter((v) => v.role !== "amendment").length,
+      amendments,
+      questions: ((cur?.overview as { questions?: string[] } | null)?.questions ?? []).slice(0, 3),
+    };
+  });
+}
+export type DocumentListItem = Awaited<ReturnType<typeof listDocuments>>[number];
+
+export async function getDocument(userId: string, id: string) {
+  return db.document.findFirst({ where: { id, userId }, include: { versions: { orderBy: { number: "desc" } } } });
+}
+
+type UploadInput = { file: File; kind: DocKind; title?: string; documentId?: string; role?: "replacement" | "amendment"; label?: string };
+
+/** Store an uploaded file as a new document, or as a new version of an existing one. */
+export async function createUpload(userId: string, input: UploadInput) {
+  const { file } = input;
+  if (!ACCEPTED.includes(file.type)) throw new UserError("Only PDF and Word (.docx) files can be read for now.");
+  if (file.size > MAX_FILE_BYTES) throw new UserError(`This file is larger than ${MAX_FILE_BYTES / 1024 / 1024} MB.`);
+  if (file.size === 0) throw new UserError("This file is empty.");
+
+  let documentId = input.documentId;
+  let number = 1;
+  let role: "original" | "replacement" | "amendment" = "original";
+  if (documentId) {
+    const doc = await db.document.findFirst({ where: { id: documentId, userId }, include: { versions: true } });
+    if (!doc) throw new UserError("That document no longer exists.");
+    number = Math.max(0, ...doc.versions.map((v) => v.number)) + 1;
+    role = input.role ?? "replacement";
+  } else {
+    const count = await db.document.count({ where: { userId } });
+    if (count >= MAX_DOCUMENTS) throw new UserError(`You can keep up to ${MAX_DOCUMENTS} documents for now. Delete one to add another.`);
+    const doc = await db.document.create({ data: { userId, title: (input.title || file.name).slice(0, 140), kind: input.kind } });
+    documentId = doc.id;
+  }
+
+  const versionId = randomUUID();
+  const ext = file.name.toLowerCase().endsWith(".docx") ? "docx" : "pdf";
+  const fileKey = `${userId}/${documentId}/${versionId}.${ext}`;
+  await putFile(fileKey, Buffer.from(await file.arrayBuffer()), file.type);
+  await db.documentVersion.create({
+    data: {
+      id: versionId, documentId, userId, number, role, label: input.label?.slice(0, 80) || null,
+      fileKey, fileName: file.name.slice(0, 200), mimeType: file.type, sizeBytes: file.size,
+    },
+  });
+  return { documentId, versionId };
+}
+
+/** Permanently delete a document: files, passages, versions, and quotes in past answers. Returns a receipt. */
+export async function deleteDocument(userId: string, id: string) {
+  const doc = await getDocument(userId, id);
+  if (!doc) throw new UserError("That document no longer exists.");
+  await deleteFiles(doc.versions.map((v) => v.fileKey));
+  const cited = await db.question.findMany({ where: { userId, documentIds: { has: id } }, select: { id: true } });
+  const items = [
+    `Removed ${doc.versions.length === 1 ? "the file" : `all ${doc.versions.length} files (every version and amendment)`}`,
+    "Removed its overview and everything used to search it",
+    cited.length ? `Removed it from ${cited.length} past answer${cited.length === 1 ? "" : "s"}. They now say “source deleted”.` : "No past answers used it",
+  ];
+  return db.$transaction(async (tx) => {
+    await tx.question.updateMany({
+      where: { id: { in: cited.map((q) => q.id) } },
+      data: { status: "source_deleted", answer: { status: "source_deleted" } as Prisma.InputJsonValue },
+    });
+    await tx.document.delete({ where: { id: doc.id } });
+    return tx.deletionReceipt.create({ data: { userId, title: doc.title, items } });
+  });
+}
+
+/** Everything the user has, gone. */
+export async function deleteAllData(userId: string) {
+  const versions = await db.documentVersion.findMany({ where: { userId }, select: { fileKey: true } });
+  await deleteFiles(versions.map((v) => v.fileKey));
+  await db.$transaction([
+    db.document.deleteMany({ where: { userId } }),
+    db.question.deleteMany({ where: { userId } }),
+    db.deletionReceipt.deleteMany({ where: { userId } }),
+  ]);
+}

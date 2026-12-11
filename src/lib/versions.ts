@@ -1,0 +1,23 @@
+import type { DocumentVersion } from "@/generated/prisma/client";
+
+type V = Pick<DocumentVersion, "number" | "role" | "label" | "status" | "active" | "createdAt">;
+
+export function versionLabel(v: Pick<V, "number" | "role" | "label">): string {
+  if (v.role === "amendment") return v.label || "Amendment";
+  return v.label ? `v${v.number} · ${v.label}` : `v${v.number}`;
+}
+
+/** The main version answers come from: the newest active original/replacement. */
+export function currentVersion<T extends V>(versions: T[]): T | undefined {
+  return [...versions].filter((v) => v.role !== "amendment").sort((a, b) => b.number - a.number)[0];
+}
+
+/** Ready amendments that still apply on top of the current version. */
+export function activeAmendments<T extends V>(versions: T[]): T[] {
+  return versions.filter((v) => v.role === "amendment" && v.active && v.status === "ready");
+}
+
+export function versionNote(v: Pick<V, "role" | "label" | "createdAt">): string {
+  if (v.role === "amendment") return `amendment "${v.label ?? ""}" added ${v.createdAt.toISOString().slice(0, 10)} — overrides the main document where they disagree`;
+  return "current version";
+}

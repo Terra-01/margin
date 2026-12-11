@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local data (PGlite database, uploaded files)
+.data/
+# generated Prisma client
+src/generated/
+# test output
+/test-results/
+/playwright-report/
