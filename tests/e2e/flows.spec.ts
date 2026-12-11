@@ -1,0 +1,93 @@
+import { expect, test } from "@playwright/test";
+import { ask, upload, wipe } from "./helpers";
+
+test.beforeEach(async ({ request }) => wipe(request));
+
+test("add a document, read its overview, ask, and check the source", async ({ page }) => {
+  await page.goto("/documents");
+  await expect(page.getByRole("heading", { name: "Start with the document you worry about most." })).toBeVisible();
+  await page.getByRole("button", { name: "Add a document" }).first().click();
+  await page.locator("#file-input").setInputFiles("tests/fixtures/Business insurance policy.pdf");
+  await expect(page.getByRole("radio", { name: "Insurance" })).toBeChecked();
+  await page.getByRole("button", { name: "Add document" }).click();
+
+  await expect(page).toHaveURL(/\/documents\/[a-z0-9]+$/);
+  await expect(page.getByText("In short")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("What's inside")).toBeVisible();
+
+  await page.getByRole("button", { name: /^Source: Insurance/ }).first().click();
+  await expect(page.getByRole("dialog").locator("mark.quote")).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await page.getByRole("link", { name: "Ask about this" }).click();
+  await ask(page, "Am I covered if a power cut spoils refrigerated stock?");
+  await expect(page.getByText("From your documents")).toBeVisible();
+  await page.getByRole("button", { name: /^Source:/ }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator("mark.quote")).toContainText(/refrigerated stock/i);
+  await dialog.getByRole("button", { name: "Explain this passage" }).click();
+  await expect(dialog.getByText("General explanation · not from your documents")).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await ask(page, "Is my delivery van covered?");
+  await expect(page.getByText("I couldn't find this in your documents.")).toBeVisible();
+  await expect(page.getByText("What I searched")).toBeVisible();
+});
+
+test("upload an amendment as a new version, and get told when a scan can't be read", async ({ page, request }) => {
+  const lease = await upload(request, "Shop lease 14 Mill Street.pdf", "lease", { title: "Shop lease" });
+  await page.goto(`/documents/${lease}`);
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Upload new version" }).click();
+  await page.locator("#file-input").setInputFiles("tests/fixtures/Shop lease side letter.pdf");
+  await page.getByText("A change to part of it").click();
+  await page.getByLabel("What does it change? (optional)").fill("Notice period");
+  await page.getByRole("button", { name: /^Add to/ }).click();
+  await expect(page).toHaveURL(/tab=versions/);
+  await expect(page.getByText("Notice period").first()).toBeVisible();
+  await expect(page.getByText("Wins over the main document where they disagree.")).toBeVisible({ timeout: 60_000 });
+
+  await page.goto("/documents");
+  await page.getByRole("button", { name: "Add a document" }).first().click();
+  await page.locator("#file-input").setInputFiles("tests/fixtures/Oven warranty scan.pdf");
+  await page.getByRole("button", { name: "Add document" }).click();
+  await expect(page.getByText("I couldn't read this one.")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/looks like a scan/)).toBeVisible();
+});
+
+test("spot a newer copy of an existing document", async ({ page, request }) => {
+  await upload(request, "Business insurance policy.pdf", "insurance", { title: "Business insurance policy" });
+  await page.goto("/documents?add=1");
+  await page.locator("#file-input").setInputFiles({ name: "Business insurance policy 2027.pdf", mimeType: "application/pdf", buffer: require("node:fs").readFileSync("tests/fixtures/Business insurance policy.pdf") });
+  await expect(page.getByText("This looks like a newer copy of “Business insurance policy”.")).toBeVisible();
+  await expect(page.getByLabel("Add it as a new version (answers will use it)")).toBeChecked();
+});
+
+test("delete a document for good and keep the receipt", async ({ page, request }) => {
+  const lease = await upload(request, "Shop lease 14 Mill Street.pdf", "lease", { title: "Shop lease" });
+  await page.goto(`/documents/${lease}`);
+  await page.getByRole("button", { name: "More actions" }).click();
+  await page.getByRole("menuitem", { name: "Delete…" }).click();
+  const forever = page.getByRole("button", { name: "Delete forever" });
+  await expect(forever).toBeDisabled();
+  await page.getByLabel(/to confirm/).fill("shop lease");
+  await forever.click();
+
+  await expect(page).toHaveURL(/\/documents\?deleted=/);
+  await expect(page.getByText("“Shop lease” was deleted.", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "View receipt" }).click();
+  await expect(page.getByRole("dialog").getByText("“Shop lease” is gone.")).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("heading", { name: "Start with the document you worry about most." })).toBeVisible();
+
+  await page.goto("/data");
+  await expect(page.getByRole("button", { name: /Shop lease/ })).toBeVisible();
+});
+
+test("Word documents are read and answered from", async ({ page, request }) => {
+  await upload(request, "Staff handbook.docx", "handbook", { title: "Staff handbook" });
+  await page.goto("/ask");
+  await ask(page, "How many days of paid holiday do full-time staff get?");
+  await expect(page.getByText(/28 days of paid holiday/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Source: Staff handbook/ }).first()).toBeVisible();
+});

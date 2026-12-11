@@ -7,7 +7,9 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 function create() {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set. See .env.example.");
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  // The local PGlite server multiplexes every connection onto one session; one connection keeps it reliable.
+  const local = /@(127\.0\.0\.1|localhost):5433\//.test(connectionString);
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString, ...(local ? { max: 1 } : {}) }) });
 }
 
 export const db = globalForPrisma.prisma ?? create();
