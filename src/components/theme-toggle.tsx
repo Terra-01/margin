@@ -22,7 +22,7 @@ export function ThemeToggle({ withLabels = false }: { withLabels?: boolean }) {
       aria-label="Appearance"
     >
       {options.map(({ value, label, icon: Icon }) => (
-        <ToggleGroupItem key={value} value={value} aria-label={label} className="h-10 gap-2 px-3">
+        <ToggleGroupItem key={value} value={value} aria-label={label} className="h-11 gap-2 px-3.5 data-[state=on]:bg-foreground data-[state=on]:text-background">
           <Icon className="size-4" aria-hidden />
           {withLabels && <span>{label}</span>}
         </ToggleGroupItem>

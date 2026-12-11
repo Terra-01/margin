@@ -38,7 +38,7 @@ export function SidebarNav() {
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t bg-background/95 px-2 pt-1 pb-[max(env(safe-area-inset-bottom),0.5rem)] backdrop-blur md:hidden">
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 flex h-(--bottom-nav-h) items-start justify-around border-t bg-background px-2 pt-1 md:hidden">
       {ITEMS.map(({ href, label, icon: Icon }) => {
         const on = path.startsWith(href);
         return (

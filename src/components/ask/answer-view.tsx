@@ -1,4 +1,4 @@
-import { Eye, FileX, Info, Layers, SearchX, TriangleExclamationPoint } from "lucide-react";
+import { Eye, FileX, Info, Layers, Plus, SearchX, TriangleExclamationPoint } from "lucide-react";
 import Link from "next/link";
 import { Fragment } from "react";
 import { EmptyState } from "@/components/empty-state";
@@ -13,7 +13,7 @@ import { CopyAnswer } from "./copy-answer";
 import { RelatedRow } from "./related-row";
 
 const label = (s: Source) => chipLabel(s.documentTitle, s.kind, s.page, s.heading);
-const STATE = { searched: "Searched every page", reading: "Still being read", unreadable: "Couldn't read (scan)" };
+const STATE = { searched: "Searched every page", reading: "Still being read", unreadable: "Couldn't read" };
 
 export function AnswerView({ payload }: { payload: AnswerPayload }) {
   if (payload.status === "source_deleted")
@@ -33,7 +33,7 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
           title="I couldn't find this in your documents."
           actions={
             <>
-              <Button size="xl" asChild><Link href="/documents?add=1">Add a document</Link></Button>
+              <Button size="xl" asChild><Link href="/documents?add=1"><Plus />Add a document</Link></Button>
               <Button size="xl" variant="outline" asChild><Link href="/ask">Ask something else</Link></Button>
             </>
           }
@@ -135,7 +135,7 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
       )}
 
       <div className="flex flex-wrap items-center gap-2">
-        <CopyAnswer text={copyText} />
+        <div className="-ml-4"><CopyAnswer text={copyText} /></div>
       </div>
       <p className="flex items-start gap-2 text-sm text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0" aria-hidden />

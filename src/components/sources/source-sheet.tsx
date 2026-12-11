@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Copy, FileUp, LoaderCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Copy, ExternalLink, LoaderCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { KindTile } from "@/components/kind";
@@ -105,18 +105,18 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
             <PageCard passage={p} quote={refTo.quote} />
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="xl" onClick={runExplain} disabled={explain?.loading}>
-                {explain?.loading ? <LoaderCircle className="animate-spin" /> : <BookOpen />}Explain this passage
+                {explain?.loading ? <LoaderCircle className="animate-spin" /> : <BookOpen />}Explain this
               </Button>
               <Button
-                variant="ghost"
+                variant="outline"
                 size="xl"
                 onClick={() => navigator.clipboard.writeText(`“${refTo.quote ?? p.blocks.find((b) => b.isTarget)?.text}” — ${p.document.title}, ${where(p)}`).then(() => toast.success("Copied, with its source."))}
               >
                 <Copy />Copy
               </Button>
-              <Button variant="ghost" size="xl" asChild>
+              <Button variant="outline" size="xl" asChild>
                 <a href={`/api/versions/${p.version.id}/file`} target="_blank" rel="noopener">
-                  <FileUp />Open original file
+                  <ExternalLink />Original file
                 </a>
               </Button>
             </div>
@@ -124,7 +124,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
         )}
         {p && explain?.data && (
           <div className="flex flex-col gap-4">
-            <Button variant="ghost" size="xl" className="self-start" onClick={() => setExplain(null)}>
+            <Button variant="ghost" size="xl" className="-ml-4 self-start" onClick={() => setExplain(null)}>
               <ArrowLeft />Back to the page
             </Button>
             <blockquote className="rounded-xl border bg-card p-4 text-[1rem] leading-relaxed" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>

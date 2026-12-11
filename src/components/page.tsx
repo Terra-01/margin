@@ -11,7 +11,7 @@ export function PageTitle({ title, sub, action }: { title: string; sub?: React.R
         <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{title}</h1>
         {sub && <p className="text-muted-foreground text-pretty">{sub}</p>}
       </div>
-      {action}
+      {action && <div className="w-full sm:w-auto [&>*]:w-full sm:[&>*]:w-auto">{action}</div>}
     </div>
   );
 }

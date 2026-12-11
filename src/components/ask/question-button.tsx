@@ -19,7 +19,7 @@ export function QuestionButton({ question, scope, kind, sub, variant = "row" }: 
       {kind ? <KindTile kind={kind} /> : <span className="grid size-11 place-items-center rounded-xl bg-muted"><MessageCircle className="size-5" /></span>}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-medium text-pretty">{question}</span>
-        {sub && <span className="truncate text-sm text-muted-foreground">{sub}</span>}
+        {sub && <span className="line-clamp-2 text-sm text-muted-foreground">{sub}</span>}
       </span>
       {pending ? <LoaderCircle className="size-5 shrink-0 animate-spin text-muted-foreground" /> : <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
     </button>

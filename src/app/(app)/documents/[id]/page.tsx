@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, Clock, FileUp, FileX, Layers, LoaderCircle, MessageCircle, TriangleExclamationPoint } from "lucide-react";
+import { ArrowLeft, BookOpen, Bookmark, ExternalLink, FileX, Layers, LoaderCircle, MessageCircle, TriangleExclamationPoint } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuestionButton } from "@/components/ask/question-button";
@@ -18,7 +18,6 @@ import { requireUserId } from "@/lib/auth";
 import { getDocument } from "@/lib/documents";
 import { KIND_LABEL, type Kind } from "@/lib/domain/kinds";
 import type { Overview } from "@/lib/processing/process";
-import { chipLabel } from "@/lib/ui/labels";
 import { cn } from "@/lib/utils";
 import { activeAmendments, currentVersion, versionLabel } from "@/lib/versions";
 
@@ -46,20 +45,22 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
 
   return (
     <Page>
-      <Button variant="ghost" size="xl" className="-ml-3 self-start" asChild>
+      <Button variant="ghost" size="xl" className="-ml-4 self-start" asChild>
         <Link href="/documents"><ArrowLeft />Documents</Link>
       </Button>
-      <header className="flex flex-wrap items-start gap-4">
+      <header className="flex flex-col gap-4">
+        <div className="flex items-start gap-4">
         <KindTile kind={kind} size="lg" />
-        <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{doc.title}</h1>
           <p className="text-sm text-muted-foreground">
             {[KIND_LABEL[kind], shown?.pageCount && `${shown.pageCount} pages`, `updated ${day(doc.updatedAt)}`].filter(Boolean).join(" · ")}
           </p>
         </div>
+        </div>
         {shown && (
           <div className="flex items-center gap-2">
-            <Button size="xl" asChild><Link href={`/ask?scope=${doc.id}`}><MessageCircle />Ask about this</Link></Button>
+            <Button size="xl" className="flex-1 sm:flex-none" asChild><Link href={`/ask?scope=${doc.id}`}><MessageCircle />Ask about this</Link></Button>
             <DocumentMenu documentId={doc.id} title={doc.title} kind={kind} versionCount={doc.versions.length} />
           </div>
         )}
@@ -104,7 +105,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
             ))}
           </nav>
           {!onVersions ? (
-            <OverviewTab documentId={doc.id} title={doc.title} kind={kind} overview={shown.overview as Overview | null} amendments={amendments.map((a) => versionLabel(a))} />
+            <OverviewTab documentId={doc.id} kind={kind} overview={shown.overview as Overview | null} amendments={amendments.map((a) => versionLabel(a))} />
           ) : (
             <section className="flex flex-col gap-6">
               <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card p-4 sm:p-5">
@@ -138,8 +139,14 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                         </p>
                         {v.role === "amendment" && v.active && <p className="text-sm text-muted-foreground">Wins over the main document where they disagree.</p>}
                         {!v.active && v.status === "ready" && <p className="text-sm text-muted-foreground">Hidden from normal answers.</p>}
+                        {v.status === "failed" && (
+                          <div className="mt-1 flex flex-col gap-2">
+                            <p className="text-sm text-warning">{v.error}</p>
+                            <div><AddDocumentButton target={{ documentId: doc.id, title: doc.title, kind }} label="Upload a different copy" variant="outline" /></div>
+                          </div>
+                        )}
                         <Button variant="link" className="h-9 self-start px-0" asChild>
-                          <a href={`/api/versions/${v.id}/file`} target="_blank" rel="noopener"><FileUp />Open file</a>
+                          <a href={`/api/versions/${v.id}/file`} target="_blank" rel="noopener"><ExternalLink />Open file</a>
                         </Button>
                       </div>
                     </li>
@@ -155,7 +162,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
 }
 
 
-function OverviewTab({ documentId, title, kind, overview, amendments }: { documentId: string; title: string; kind: Kind; overview: Overview | null; amendments: string[] }) {
+function OverviewTab({ documentId, kind, overview, amendments }: { documentId: string; kind: Kind; overview: Overview | null; amendments: string[] }) {
   if (!overview || (!overview.lead && overview.summary.length === 0))
     return (
       <EmptyState icon={BookOpen} title="This document is ready to ask about.">
@@ -169,7 +176,7 @@ function OverviewTab({ documentId, title, kind, overview, amendments }: { docume
     ...overview.terms.filter((t) => t.passageId && t.quote).map((t) => ref(t.passageId!, t.quote!)),
   ];
   const chip = (passageId: string, quote: string | null, page: number | null) => (
-    <CitationChip refTo={{ passageId, quote: quote ?? undefined }} list={list} kind={kind} label={chipLabel(title, kind, page)} />
+    <CitationChip refTo={{ passageId, quote: quote ?? undefined }} list={list} kind={kind} label={page ? `p.${page}` : "See passage"} />
   );
   return (
     <div className="flex flex-col gap-8">
@@ -183,7 +190,7 @@ function OverviewTab({ documentId, title, kind, overview, amendments }: { docume
       )}
       {overview.lead && (
         <div className={cn("flex items-start gap-3.5 rounded-2xl p-5", TINT[kind])}>
-          <Clock className={cn("mt-1 size-5 shrink-0", KIND_STYLE[kind].tile.split(" ")[1])} aria-hidden />
+          <Bookmark className={cn("mt-1 size-5 shrink-0", KIND_STYLE[kind].tile.split(" ")[1])} aria-hidden />
           <p className="text-lg leading-relaxed font-medium text-pretty">
             {overview.lead.text} {chip(overview.lead.passageId, overview.lead.quote, overview.lead.page)}
           </p>

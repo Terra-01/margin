@@ -5,14 +5,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 export function DeleteDocumentDialog({ documentId, title, versionCount, open, onOpenChange }: { documentId: string; title: string; versionCount: number; open: boolean; onOpenChange: (o: boolean) => void }) {
   const router = useRouter();
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const matches = typed.trim().toLowerCase() === title.trim().toLowerCase();
+  const matches = typed.trim().toLowerCase() === "delete";
 
   async function remove() {
     setBusy(true);
@@ -46,7 +45,7 @@ export function DeleteDocumentDialog({ documentId, title, versionCount, open, on
           </ul>
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="confirm-delete">Type <strong className="font-semibold">{title}</strong> to confirm</Label>
+          <label htmlFor="confirm-delete" className="block text-sm font-medium">Type <strong className="font-semibold">delete</strong> to confirm</label>
           <Input id="confirm-delete" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" className="h-11" />
         </div>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

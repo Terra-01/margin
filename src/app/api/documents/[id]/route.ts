@@ -12,13 +12,13 @@ export const GET = withUser<Ctx>(async (userId, _req, { params }) => {
   return NextResponse.json({ versions: doc.versions.map((v) => ({ id: v.id, status: v.status, stage: v.stage })) });
 });
 
-/** Permanent delete. The caller must type the document's title to confirm. */
+/** Permanent delete. The caller must type "delete" to confirm. */
 export const DELETE = withUser<Ctx>(async (userId, req, { params }) => {
   const { id } = await params;
   const { confirm } = z.object({ confirm: z.string() }).parse(await req.json());
   const doc = await getDocument(userId, id);
   if (!doc) throw new UserError("That document no longer exists.");
-  if (confirm.trim().toLowerCase() !== doc.title.trim().toLowerCase()) throw new UserError("The name you typed doesn't match.");
+  if (confirm.trim().toLowerCase() !== "delete") throw new UserError("Type “delete” to confirm.");
   const receipt = await deleteDocument(userId, id);
   return NextResponse.json({ receiptId: receipt.id });
 });

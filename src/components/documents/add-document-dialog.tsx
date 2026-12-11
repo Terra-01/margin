@@ -17,6 +17,10 @@ import { cn } from "@/lib/utils";
 type Target = { documentId: string; title: string; kind: Kind };
 type Match = { id: string; title: string; kind: Kind } | null;
 
+const OPTION = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border bg-background p-3.5 font-normal leading-snug";
+const OPTION_ON = "border-foreground bg-muted";
+const RING = "border-foreground/40";
+
 const size = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 
 function RoleChoice({ role, setRole, label, setLabel }: { role: "replacement" | "amendment"; setRole: (r: "replacement" | "amendment") => void; label: string; setLabel: (s: string) => void }) {
@@ -28,8 +32,8 @@ function RoleChoice({ role, setRole, label, setLabel }: { role: "replacement" | 
           { v: "replacement", t: "A replacement", d: "A renewed or re-signed copy. It becomes the current version." },
           { v: "amendment", t: "A change to part of it", d: "A side letter or amendment. Both are kept, and the change wins where they disagree." },
         ].map((o) => (
-          <Label key={o.v} htmlFor={`role-${o.v}`} className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 font-normal", role === o.v && "border-foreground bg-muted")}>
-            <RadioGroupItem id={`role-${o.v}`} value={o.v} className="mt-0.5" />
+          <Label key={o.v} htmlFor={`role-${o.v}`} className={cn(OPTION, "items-start", role === o.v && OPTION_ON)}>
+            <RadioGroupItem id={`role-${o.v}`} value={o.v} className={cn(RING, "mt-0.5")} />
             <span className="flex flex-col gap-0.5">
               <span className="font-medium">{o.t}</span>
               <span className="text-sm text-muted-foreground">{o.d}</span>
@@ -156,11 +160,14 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
             {checking && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />Checking what this is…</p>}
 
             {!target && match && !checking && (
-              <div className="flex flex-col gap-3 rounded-xl bg-muted p-4">
+              <div className="flex flex-col gap-3 rounded-xl border p-4">
                 <p className="flex items-start gap-2.5 font-medium"><Layers className="mt-0.5 size-5 shrink-0" aria-hidden />This looks like a newer copy of “{match.title}”.</p>
                 <RadioGroup value={asVersion ? "version" : "separate"} onValueChange={(v) => setAsVersion(v === "version")} className="gap-2">
-                  <Label htmlFor="as-version" className="flex items-center gap-3 font-normal"><RadioGroupItem id="as-version" value="version" />Add it as a new version (answers will use it)</Label>
-                  <Label htmlFor="as-separate" className="flex items-center gap-3 font-normal"><RadioGroupItem id="as-separate" value="separate" />Keep it as a separate document</Label>
+                  {[{ v: "version", t: "Add it as a new version (answers will use it)" }, { v: "separate", t: "Keep it as a separate document" }].map((o) => (
+                    <Label key={o.v} htmlFor={`as-${o.v}`} className={cn(OPTION, (asVersion ? "version" : "separate") === o.v && OPTION_ON)}>
+                      <RadioGroupItem id={`as-${o.v}`} value={o.v} className={RING} />{o.t}
+                    </Label>
+                  ))}
                 </RadioGroup>
               </div>
             )}

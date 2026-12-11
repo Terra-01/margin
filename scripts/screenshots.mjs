@@ -43,26 +43,26 @@ const overlays = [
   ["15-delete-dialog", `/documents/${lease}`, async (p) => { await p.getByRole("button", { name: "More actions" }).click(); await p.getByRole("menuitem", { name: "Delete…" }).click(); await p.waitForTimeout(400); }],
 ];
 
-for (const [device, opts] of [["desktop", { viewport: { width: 1280, height: 860 } }], ["phone", devices["Pixel 7"]]]) {
+for (const [device, opts] of [["desktop", { viewport: { width: 1280, height: 1300 } }], ["phone", { ...devices["Pixel 7"], viewport: { width: 412, height: 1500 } }]]) {
   for (const scheme of ["light", "dark"]) {
     const ctx = await browser.newContext({ ...opts, baseURL: BASE, colorScheme: scheme });
     const p = await ctx.newPage();
     for (const [name, url, act] of [...pages, ...overlays]) {
       await p.goto(url, { waitUntil: "networkidle" });
       if (act) await act(p);
-      await p.screenshot({ path: `${OUT}/${name}-${device}-${scheme}.png`, fullPage: !act });
+      await p.screenshot({ path: `${OUT}/${name}-${device}-${scheme}.png` });
     }
     await ctx.close();
   }
 }
 // empty states, captured after wiping again
 await api.delete("/api/account", { data: { confirm: "delete everything" } });
-for (const [device, opts] of [["desktop", { viewport: { width: 1280, height: 860 } }], ["phone", devices["Pixel 7"]]]) {
+for (const [device, opts] of [["desktop", { viewport: { width: 1280, height: 1000 } }], ["phone", { ...devices["Pixel 7"], viewport: { width: 412, height: 1000 } }]]) {
   const ctx = await browser.newContext({ ...opts, baseURL: BASE, colorScheme: "light" });
   const p = await ctx.newPage();
   for (const [name, url] of shotsEmpty) {
     await p.goto(url, { waitUntil: "networkidle" });
-    await p.screenshot({ path: `${OUT}/${name}-${device}-light.png`, fullPage: true });
+    await p.screenshot({ path: `${OUT}/${name}-${device}-light.png` });
   }
   await ctx.close();
 }

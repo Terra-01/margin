@@ -3,12 +3,12 @@ import Link from "next/link";
 import { AskComposer } from "@/components/ask/ask-composer";
 import { QuestionButton } from "@/components/ask/question-button";
 import { EmptyState } from "@/components/empty-state";
-import { Page } from "@/components/page";
+import { Page, PageTitle } from "@/components/page";
 import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { listDocuments } from "@/lib/documents";
-import { Files } from "lucide-react";
+import { Files, Plus } from "lucide-react";
 
 export const metadata = { title: "Ask" };
 
@@ -16,7 +16,12 @@ const greeting = () => {
   const h = new Date().getHours();
   return h < 12 ? "Good morning." : h < 18 ? "Good afternoon." : "Good evening.";
 };
-const ICON = { answered: CircleCheck, conflict: TriangleExclamationPoint, not_found: SearchX, source_deleted: FileX } as Record<string, typeof CircleCheck>;
+const STATUS: Record<string, { icon: typeof CircleCheck; label: string }> = {
+  answered: { icon: CircleCheck, label: "Answered" },
+  conflict: { icon: TriangleExclamationPoint, label: "Documents disagree" },
+  not_found: { icon: SearchX, label: "Not found" },
+  source_deleted: { icon: FileX, label: "Source deleted" },
+};
 
 export default async function AskPage({ searchParams }: PageProps<"/ask">) {
   const userId = await requireUserId();
@@ -32,7 +37,8 @@ export default async function AskPage({ searchParams }: PageProps<"/ask">) {
   if (docs.length === 0)
     return (
       <Page>
-        <EmptyState icon={Files} title="Add a document first, then ask it anything." actions={<Button size="xl" asChild><Link href="/documents?add=1">Add a document</Link></Button>}>
+        <PageTitle title="Ask" />
+        <EmptyState icon={Files} title="Add a document first, then ask it anything." actions={<Button size="xl" asChild><Link href="/documents?add=1"><Plus />Add a document</Link></Button>}>
           I answer only from your own documents, and show you the page every answer comes from.
         </EmptyState>
       </Page>
@@ -54,14 +60,15 @@ export default async function AskPage({ searchParams }: PageProps<"/ask">) {
       {recent.length > 0 && (
         <section className="flex flex-col gap-1.5">
           <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Recent questions</h2>
-          <ul className="flex flex-col">
+          <ul className="flex flex-col divide-y rounded-2xl border bg-card px-1.5">
             {recent.map((r) => {
-              const Icon = ICON[r.status] ?? CircleCheck;
+              const s = STATUS[r.status] ?? STATUS.answered;
               return (
                 <li key={r.id}>
-                  <Link href={`/ask/${r.id}`} className="flex min-h-12 items-center gap-3 rounded-xl px-2 hover:bg-muted">
-                    <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                    <span className="min-w-0 flex-1 truncate">{r.question}</span>
+                  <Link href={`/ask/${r.id}`} className="flex min-h-14 items-center gap-3 rounded-xl px-2.5 py-2 hover:bg-muted">
+                    <s.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                    <span className="min-w-0 flex-1 line-clamp-2 text-pretty">{r.question}</span>
+                    <span className="shrink-0 text-sm text-muted-foreground">{s.label}</span>
                   </Link>
                 </li>
               );

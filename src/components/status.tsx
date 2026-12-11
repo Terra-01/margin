@@ -6,7 +6,7 @@ export function StatusPill({ status, className }: { status: "processing" | "read
   const s = {
     ready: { label: "Ready", icon: <Check />, cls: "bg-success-tint text-success" },
     processing: { label: "Reading", icon: <LoaderCircle className="animate-spin" />, cls: "bg-muted text-muted-foreground" },
-    failed: { label: "Needs a copy", icon: <TriangleExclamationPoint />, cls: "bg-warning-tint text-warning" },
+    failed: { label: "Couldn't read", icon: <TriangleExclamationPoint />, cls: "bg-warning-tint text-warning" },
   }[status];
   return (
     <span className={cn("inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold whitespace-nowrap [&_svg]:size-3.5", s.cls, className)}>

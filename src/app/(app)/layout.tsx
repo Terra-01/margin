@@ -31,7 +31,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
             <Brand href="/ask" />
             <Account />
           </header>
-          <main className="flex-1 pb-24 md:pb-0">{children}</main>
+          <main className="flex-1 pb-[calc(var(--bottom-nav-h)+1rem)] md:pb-0">{children}</main>
         </div>
         <BottomNav />
       </div>

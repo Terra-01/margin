@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 const PHRASE = "delete everything";
 
@@ -37,7 +36,7 @@ export function DeleteAccount() {
           <DialogDescription className="text-[0.95rem]">Every document, version, answer and receipt, and your sign-in. This can&apos;t be undone.</DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="confirm-account">Type <strong className="font-semibold">{PHRASE}</strong> to confirm</Label>
+          <label htmlFor="confirm-account" className="block text-sm font-medium">Type <strong className="font-semibold">{PHRASE}</strong> to confirm</label>
           <Input id="confirm-account" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" className="h-11" />
         </div>
         <DialogFooter className="gap-2 sm:gap-2">

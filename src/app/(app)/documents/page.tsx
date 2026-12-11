@@ -40,7 +40,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
       ) : (
         <>
           {kindsPresent.length > 1 && (
-            <nav aria-label="Filter by type" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+            <nav aria-label="Filter by type" className="flex flex-wrap gap-2">
               {[null, ...kindsPresent].map((k) => (
                 <Link
                   key={k ?? "all"}
@@ -57,7 +57,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
           <ul className="flex flex-col gap-1 rounded-2xl border bg-card p-1.5">
             {shown.map((d) => (
               <li key={d.id}>
-                <Link href={`/documents/${d.id}`} className="flex min-h-[4.5rem] items-center gap-3.5 rounded-xl p-3 transition-colors hover:bg-muted">
+                <Link href={`/documents/${d.id}`} className="flex min-h-[4.5rem] items-start gap-3.5 rounded-xl p-3 transition-colors hover:bg-muted sm:items-center">
                   <KindTile kind={d.kind} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="line-clamp-2 font-medium text-pretty">{d.title}</span>
@@ -67,7 +67,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
                     <StatusPill status={d.status} className="mt-1.5 w-fit sm:hidden" />
                   </span>
                   <StatusPill status={d.status} className="hidden sm:inline-flex" />
-                  <ChevronRight className="hidden size-5 shrink-0 text-muted-foreground sm:block" aria-hidden />
+                  <ChevronRight className="size-5 shrink-0 self-center text-muted-foreground" aria-hidden />
                 </Link>
               </li>
             ))}

@@ -110,8 +110,8 @@
   --kind-handbook-tint: oklch(0.96 0.025 360);
   --kind-other: oklch(0.48 0 0);
   --kind-other-tint: oklch(0.955 0 0);
-  --success: oklch(0.5 0.12 152);
-  --success-tint: oklch(0.96 0.03 152);
+  --success: var(--foreground);
+  --success-tint: var(--muted);
   --warning: oklch(0.5 0.11 70);
   --warning-tint: oklch(0.97 0.04 85);
   --highlight: oklch(0.93 0.1 95);
@@ -161,8 +161,8 @@
   --kind-handbook-tint: oklch(0.27 0.045 360);
   --kind-other: oklch(0.75 0 0);
   --kind-other-tint: oklch(0.26 0 0);
-  --success: oklch(0.76 0.13 152);
-  --success-tint: oklch(0.26 0.04 152);
+  --success: var(--foreground);
+  --success-tint: var(--muted);
   --warning: oklch(0.82 0.12 80);
   --warning-tint: oklch(0.27 0.04 80);
   --highlight: oklch(0.42 0.08 92);
@@ -184,6 +184,11 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+/* Height of the phone tab bar, shared by the bar and anything docked above it */
+:root {
+  --bottom-nav-h: calc(3.5rem + max(env(safe-area-inset-bottom), 0.5rem));
 }
 
 /* A quoted passage: the only place yellow is used */

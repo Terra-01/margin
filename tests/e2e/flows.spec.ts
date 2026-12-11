@@ -16,7 +16,7 @@ test("add a document, read its overview, ask, and check the source", async ({ pa
   await expect(page.getByText("In short")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText("What's inside")).toBeVisible();
 
-  await page.getByRole("button", { name: /^Source: Insurance/ }).first().click();
+  await page.getByRole("button", { name: /^Source: p\.\d+/ }).first().click();
   await expect(page.getByRole("dialog").locator("mark.quote")).toBeVisible();
   await page.keyboard.press("Escape");
 
@@ -26,7 +26,7 @@ test("add a document, read its overview, ask, and check the source", async ({ pa
   await page.getByRole("button", { name: /^Source:/ }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.locator("mark.quote")).toContainText(/refrigerated stock/i);
-  await dialog.getByRole("button", { name: "Explain this passage" }).click();
+  await dialog.getByRole("button", { name: "Explain this" }).click();
   await expect(dialog.getByText("General explanation · not from your documents")).toBeVisible();
   await page.keyboard.press("Escape");
 
@@ -71,7 +71,7 @@ test("delete a document for good and keep the receipt", async ({ page, request }
   await page.getByRole("menuitem", { name: "Delete…" }).click();
   const forever = page.getByRole("button", { name: "Delete forever" });
   await expect(forever).toBeDisabled();
-  await page.getByLabel(/to confirm/).fill("shop lease");
+  await page.getByLabel(/to confirm/).fill("delete");
   await forever.click();
 
   await expect(page).toHaveURL(/\/documents\?deleted=/);
