@@ -23,7 +23,7 @@ Until you add keys, three local stand-ins are used. They only work in developmen
 
 ## Keys to add
 
-Put real keys in `.env.local` (see `.env.example`); `.env` keeps the local PGlite URL for `dev:local` and the Prisma CLI. With keys in place, run the app against the real services with `npm run dev`.
+Put real keys in `.env.local` (see `.env.example`); `.env` keeps the local PGlite URL for `dev:local` and the Prisma CLI. With keys in place, run the app against the real services with `npm run dev` (http://localhost:3200, so it stays clear of anything on 3000).
 
 | Variable | Where to get it |
 |---|---|

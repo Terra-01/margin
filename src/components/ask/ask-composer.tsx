@@ -12,10 +12,11 @@ export type ScopeDoc = { id: string; title: string; kind: string };
 export function AskComposer({ docs, defaultScope = null, placeholder = "Ask anything about your documents", showScope = true, className }: { docs: ScopeDoc[]; defaultScope?: string | null; placeholder?: string; showScope?: boolean; className?: string }) {
   const [q, setQ] = useState("");
   const [scope, setScope] = useState<string | null>(docs.some((d) => d.id === defaultScope) ? defaultScope : null);
-  const { ask, pending } = useAsk();
+  const { ask, pending, pendingView } = useAsk();
   const scoped = docs.find((d) => d.id === scope);
   return (
     <div className={cn("flex flex-col gap-2", className)}>
+      {pendingView}
       <form
         onSubmit={(e) => { e.preventDefault(); ask(q, scope); }}
         className="flex flex-col gap-1 rounded-3xl border bg-card p-2 shadow-sm transition-colors focus-within:border-foreground/40"
