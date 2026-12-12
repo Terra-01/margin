@@ -7,3 +7,5 @@ export function chipLabel(title: string, kind: string, page: number | null, head
   if (heading) return `${name} · ${heading.length > 22 ? heading.slice(0, 21) + "…" : heading}`;
   return name;
 }
+
+export const pages = (n: number) => `${n} page${n === 1 ? "" : "s"}`;

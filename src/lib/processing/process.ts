@@ -6,7 +6,7 @@ import { chunkBlocks, looksScanned } from "../domain/chunk";
 import { MAX_PAGES } from "../limits";
 import { getFile } from "../storage";
 import { toVector } from "../vector";
-import { versionNote } from "../versions";
+import { activeAmendments, currentVersion, versionLabel, versionNote } from "../versions";
 import { extract } from "./extract";
 import { verifyOverview, type Overview } from "./verify";
 
@@ -44,7 +44,9 @@ export async function processVersion(versionId: string) {
 
     await stage(v.id, 3);
     let overview: Overview | null = null;
-    if (v.role !== "amendment") {
+    // A change rewrites the main version's overview, so it never shows a term the change has replaced.
+    if (v.role === "amendment") await refreshOverview(v.documentId, v.id).catch((err) => console.error("refreshOverview failed", v.documentId, err));
+    else {
       const forAI: PassageForAI[] = rows.slice(0, 60).map((r) => ({
         id: r.id, documentTitle: v.document.title, kind: v.document.kind, page: r.page, heading: r.heading, versionNote: versionNote(v), text: r.text,
       }));
@@ -70,3 +72,23 @@ export async function processVersion(versionId: string) {
   }
 }
 
+/** Rewrite the current version's overview, read together with every change that applies on top of it. */
+async function refreshOverview(documentId: string, newChangeId: string) {
+  const doc = await db.document.findUnique({ where: { id: documentId }, include: { versions: true } });
+  const main = doc && currentVersion(doc.versions.filter((x) => x.status === "ready"));
+  if (!doc || !main) return;
+  const changes = [...activeAmendments(doc.versions).filter((x) => x.id !== newChangeId), ...doc.versions.filter((x) => x.id === newChangeId)];
+  const versions = new Map(doc.versions.map((x) => [x.id, x]));
+  const passages = await db.passage.findMany({
+    where: { versionId: { in: [main.id, ...changes.map((c) => c.id)] } },
+    orderBy: { index: "asc" },
+    select: { id: true, versionId: true, page: true, heading: true, text: true },
+  });
+  const rows = [...passages.filter((p) => p.versionId === main.id).slice(0, 60), ...passages.filter((p) => p.versionId !== main.id).slice(0, 20)];
+  const forAI: PassageForAI[] = rows.map((r) => ({
+    id: r.id, documentTitle: doc.title, kind: doc.kind, page: r.page, heading: r.heading, versionNote: versionNote(versions.get(r.versionId)!), text: r.text,
+  }));
+  const labelled = rows.map((r) => (r.versionId === main.id ? r : { ...r, from: versionLabel(versions.get(r.versionId)!) }));
+  const overview = verifyOverview(await ai().overview({ title: doc.title, kind: doc.kind }, forAI), labelled);
+  await db.documentVersion.update({ where: { id: main.id }, data: { overview } });
+}

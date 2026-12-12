@@ -20,6 +20,7 @@ import { KIND_LABEL, type Kind } from "@/lib/domain/kinds";
 import type { Overview } from "@/lib/processing/process";
 import { cn } from "@/lib/utils";
 import { activeAmendments, currentVersion, versionLabel } from "@/lib/versions";
+import { pages } from "@/lib/ui/labels";
 
 const TINT: Record<Kind, string> = {
   lease: "bg-kind-lease-tint", insurance: "bg-kind-insurance-tint", contract: "bg-kind-contract-tint", handbook: "bg-kind-handbook-tint", other: "bg-kind-other-tint",
@@ -55,7 +56,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{doc.title}</h1>
           <p className="text-sm text-muted-foreground">
-            {[KIND_LABEL[kind], shown?.pageCount && `${shown.pageCount} pages`, `updated ${day(doc.updatedAt)}`].filter(Boolean).join(" · ")}
+            {[KIND_LABEL[kind], shown?.pageCount && pages(shown.pageCount), `updated ${day(doc.updatedAt)}`].filter(Boolean).join(" · ")}
           </p>
         </div>
         </div>
@@ -136,7 +137,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                           <Badge className={cn("h-6 rounded-full px-2.5", state.cls)}>{state.t}</Badge>
                         </div>
                         <p className="text-sm break-words text-muted-foreground">
-                          Added {day(v.createdAt)}{v.pageCount ? ` · ${v.pageCount} pages` : ""} · {v.fileName}
+                          Added {day(v.createdAt)}{v.pageCount ? ` · ${pages(v.pageCount)}` : ""} · {v.fileName}
                         </p>
                         {v.role === "amendment" && v.active && <p className="text-sm text-muted-foreground">Wins over the main document where they disagree.</p>}
                         {!v.active && v.status === "ready" && <p className="text-sm text-muted-foreground">Hidden from normal answers.</p>}
@@ -176,8 +177,8 @@ function OverviewTab({ documentId, kind, overview, amendments }: { documentId: s
     ...overview.summary.map((s) => ref(s.passageId, s.quote)),
     ...overview.terms.filter((t) => t.passageId && t.quote).map((t) => ref(t.passageId!, t.quote!)),
   ];
-  const chip = (passageId: string, quote: string | null, page: number | null) => (
-    <CitationChip refTo={{ passageId, quote: quote ?? undefined }} list={list} kind={kind} label={page ? `p.${page}` : "See passage"} />
+  const chip = (passageId: string, quote: string | null, page: number | null, from?: string) => (
+    <CitationChip refTo={{ passageId, quote: quote ?? undefined }} list={list} kind={kind} label={[from, page ? `p.${page}` : from ? null : "See passage"].filter(Boolean).join(" · ")} />
   );
   return (
     <div className="flex flex-col gap-8">
@@ -193,7 +194,7 @@ function OverviewTab({ documentId, kind, overview, amendments }: { documentId: s
         <div className={cn("flex items-start gap-3.5 rounded-2xl p-5", TINT[kind])}>
           <Bookmark className={cn("mt-1 size-5 shrink-0", KIND_STYLE[kind].tile.split(" ")[1])} aria-hidden />
           <p className="text-lg leading-relaxed font-medium text-pretty">
-            {overview.lead.text} {chip(overview.lead.passageId, overview.lead.quote, overview.lead.page)}
+            {overview.lead.text} {chip(overview.lead.passageId, overview.lead.quote, overview.lead.page, overview.lead.from)}
           </p>
         </div>
       )}
@@ -202,7 +203,7 @@ function OverviewTab({ documentId, kind, overview, amendments }: { documentId: s
           <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">In short</h2>
           <p className="text-lg leading-[1.8] text-pretty">
             {overview.summary.map((s) => (
-              <span key={s.passageId + s.quote}>{s.text} {chip(s.passageId, s.quote, s.page)} </span>
+              <span key={s.passageId + s.quote}>{s.text} {chip(s.passageId, s.quote, s.page, s.from)} </span>
             ))}
           </p>
         </section>
@@ -215,7 +216,7 @@ function OverviewTab({ documentId, kind, overview, amendments }: { documentId: s
               <li key={s.passageId} className="flex min-h-13 items-center gap-3 py-2">
                 <span className="w-6 shrink-0 font-semibold text-muted-foreground">{i + 1}</span>
                 <span className="min-w-0 flex-1 text-pretty">{s.title}</span>
-                {chip(s.passageId, null, s.page)}
+                {chip(s.passageId, null, s.page, s.from)}
               </li>
             ))}
           </ol>
@@ -229,7 +230,7 @@ function OverviewTab({ documentId, kind, overview, amendments }: { documentId: s
               <div key={t.term} className={cn("flex flex-col gap-2 rounded-2xl p-4", t.passageId ? "border bg-card" : "bg-explain-tint")}>
                 <p className="font-semibold">{t.term}</p>
                 <p className="text-[0.95rem] text-pretty">{t.meaning}</p>
-                {t.passageId && t.quote ? <div>{chip(t.passageId, t.quote, t.page)}</div> : <p className="text-sm font-medium text-explain">General explanation · not defined in this document</p>}
+                {t.passageId && t.quote ? <div>{chip(t.passageId, t.quote, t.page, t.from)}</div> : <p className="text-sm font-medium text-explain">General explanation · not defined in this document</p>}
               </div>
             ))}
           </div>

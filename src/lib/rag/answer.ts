@@ -49,7 +49,10 @@ export async function answerQuestion(userId: string, question: string, scopeDocu
     .filter((c) => c.citations.length > 0);
   const answered = claims.length > 0;
   const related = answered ? (draft?.related ?? []).filter((r) => valid(r.passageId, r.quote)).slice(0, 3) : [];
-  const conflict = answered && draft?.conflict && byId.has(draft.conflict.appliesPassageId) && byId.has(draft.conflict.replacedPassageId) ? draft.conflict : null;
+  // Only warn about a disagreement the answer itself relies on, never one about something else.
+  const cited = new Set(claims.flatMap((c) => c.citations.map((ci) => ci.passageId)));
+  const c = draft?.conflict;
+  const conflict = answered && c && byId.has(c.appliesPassageId) && byId.has(c.replacedPassageId) && (cited.has(c.appliesPassageId) || cited.has(c.replacedPassageId)) ? c : null;
   const top = passages[0];
   const closest = !answered && top ? { passageId: top.id, quote: splitSentences(top.text).find((s) => s.split(" ").length >= 5) ?? top.text.slice(0, 200) } : null;
 

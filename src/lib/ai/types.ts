@@ -5,12 +5,14 @@ export const Citation = z.object({ passageId: z.string(), quote: z.string() });
 export const AnswerDraft = z.object({
   status: z.enum(["answered", "not_found"]),
   lead: z.string().describe("The direct answer in a few words, e.g. 'Yes, in most cases.' Empty if not found."),
-  claims: z.array(z.object({ text: z.string(), citations: z.array(Citation) })),
+  claims: z
+    .array(z.object({ text: z.string(), citations: z.array(Citation) }))
+    .describe("The supporting detail, each sentence cited. Add to the lead; never repeat it in other words."),
   related: z.array(z.object({ text: z.string(), passageId: z.string(), quote: z.string() })).describe("Conditions, exceptions or deadlines the reader should check."),
   conflict: z
     .object({ summary: z.string(), appliesPassageId: z.string(), replacedPassageId: z.string() })
     .nullable()
-    .describe("Only when two passages from different documents or versions disagree on the answer."),
+    .describe("Only when two passages disagree about the thing asked, so the answer depends on which applies. Null for disagreements about anything else."),
 });
 export type AnswerDraft = z.infer<typeof AnswerDraft>;
 

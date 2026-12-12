@@ -75,7 +75,14 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
   payload.claims.forEach((c) => c.citations.forEach((ci) => push(ci.passageId, ci.quote)));
   payload.related.forEach((r) => push(r.passageId, r.quote));
 
-  const usedDocs = [...new Map(Object.values(sources).map((s) => [s.documentId, s])).values()];
+  // One entry per document, naming its current version and any changes (amendments) the answer used.
+  const usedDocs = new Map<string, { title: string; current?: string; changes: Set<string> }>();
+  for (const s of Object.values(sources)) {
+    const d = usedDocs.get(s.documentId) ?? { title: s.documentTitle, changes: new Set<string>() };
+    if (s.isAmendment) d.changes.add(s.version === "Amendment" ? "a change" : `the change “${s.version}”`);
+    else d.current = `${s.version} (current)`;
+    usedDocs.set(s.documentId, d);
+  }
   const copyText = [
     `${payload.lead} ${payload.claims.map((c) => c.text).join(" ")}`.trim(),
     "",
@@ -104,7 +111,7 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
         </p>
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <Layers className="mt-0.5 size-4 shrink-0" aria-hidden />
-          Answered from {usedDocs.map((s) => `${s.documentTitle} (${s.isAmendment ? s.version : `${s.version}, current`})`).join(" and ")}.
+          Answered from {[...usedDocs.values()].map((d) => `${d.title}: ${[d.current, ...d.changes].filter(Boolean).join(" and ")}`).join("; ")}.
         </p>
       </article>
 

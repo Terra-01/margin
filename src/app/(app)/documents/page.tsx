@@ -12,6 +12,7 @@ import { listDocuments } from "@/lib/documents";
 import { KIND_LABEL, KIND_PLURAL, KINDS, type Kind } from "@/lib/domain/kinds";
 import { env } from "@/lib/env";
 import { cn } from "@/lib/utils";
+import { pages } from "@/lib/ui/labels";
 
 export const metadata = { title: "Documents" };
 
@@ -63,7 +64,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
                     <span className="line-clamp-2 font-medium text-pretty">{d.title}</span>
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                       <StatusPill status={d.status} className="sm:hidden" />
-                      {[KIND_LABEL[d.kind as Kind], d.pageCount && `${d.pageCount} pages`, d.amendments > 0 && `${d.amendments} amendment${d.amendments > 1 ? "s" : ""}`, d.versionCount > 1 && `v${d.versionCount}`].filter(Boolean).join(" · ")}
+                      {[KIND_LABEL[d.kind as Kind], d.pageCount && pages(d.pageCount), d.amendments > 0 && `${d.amendments} amendment${d.amendments > 1 ? "s" : ""}`, d.versionCount > 1 && `v${d.versionCount}`].filter(Boolean).join(" · ")}
                     </span>
                   </span>
                   <StatusPill status={d.status} className="hidden sm:inline-flex" />

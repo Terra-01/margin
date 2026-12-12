@@ -47,6 +47,12 @@ test("upload an amendment as a new version, and get told when a scan can't be re
   await expect(page).toHaveURL(/tab=versions/);
   await expect(page.getByText("Notice period").first()).toBeVisible();
   await expect(page.getByText("Wins over the main document where they disagree.")).toBeVisible({ timeout: 60_000 });
+  // The side letter must actually be read (a short letter once failed as a "scan"), and answers must use it.
+  await expect(page.getByText("Amendment", { exact: true })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("Couldn't read")).toHaveCount(0);
+  await page.goto(`/ask?scope=${lease}`);
+  await ask(page, "How much notice do I need to give to end the lease?");
+  await expect(page.getByText(/the change “Notice period”/)).toBeVisible();
 
   await page.goto("/documents");
   await page.getByRole("button", { name: "Add a document" }).first().click();
