@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { DocKind, Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
-import { ACCEPTED, MAX_DOCUMENTS, MAX_FILE_BYTES } from "./limits";
+import { DOCX, MAX_DOCUMENTS, MAX_FILE_BYTES, sniffType } from "./limits";
 import { deleteFiles, putFile } from "./storage";
 import { currentVersion } from "./versions";
 
@@ -51,9 +51,11 @@ type UploadInput = { file: File; kind: DocKind; title?: string; documentId?: str
 /** Store an uploaded file as a new document, or as a new version of an existing one. */
 export async function createUpload(userId: string, input: UploadInput) {
   const { file } = input;
-  if (!ACCEPTED.includes(file.type)) throw new UserError("Only PDF and Word (.docx) files can be read for now.");
   if (file.size > MAX_FILE_BYTES) throw new UserError(`This file is larger than ${MAX_FILE_BYTES / 1024 / 1024} MB.`);
   if (file.size === 0) throw new UserError("This file is empty.");
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const mimeType = sniffType(bytes, file.name);
+  if (!mimeType) throw new UserError("Only PDF and Word (.docx) files can be read for now.");
 
   let documentId = input.documentId;
   let number = 1;
@@ -71,13 +73,13 @@ export async function createUpload(userId: string, input: UploadInput) {
   documentId ??= randomUUID();
 
   const versionId = randomUUID();
-  const ext = file.name.toLowerCase().endsWith(".docx") ? "docx" : "pdf";
+  const ext = mimeType === DOCX ? "docx" : "pdf";
   const fileKey = `${userId}/${documentId}/${versionId}.${ext}`;
   // Store the file first, then create the rows together, so a failed upload never leaves an empty document behind.
-  await putFile(fileKey, Buffer.from(await file.arrayBuffer()), file.type);
+  await putFile(fileKey, bytes, mimeType);
   const version = {
     id: versionId, documentId, userId, number, role, label: input.label?.slice(0, 80) || null,
-    fileKey, fileName: file.name.slice(0, 200), mimeType: file.type, sizeBytes: file.size,
+    fileKey, fileName: file.name.slice(0, 200), mimeType, sizeBytes: file.size,
   };
   try {
     await db.$transaction(async (tx) => {

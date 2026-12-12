@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { KIND_LABEL, KINDS, type Kind } from "@/lib/domain/kinds";
-import { ACCEPTED, MAX_FILE_BYTES } from "@/lib/limits";
+import { MAX_FILE_BYTES, acceptedType } from "@/lib/limits";
 import { cn } from "@/lib/utils";
 
 type Target = { documentId: string; title: string; kind: Kind; role?: "replacement" | "amendment" };
@@ -80,7 +80,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
   async function pick(f: File | undefined) {
     if (!f) return;
     setError(null);
-    if (!ACCEPTED.includes(f.type)) return setError("Only PDF and Word (.docx) files can be read for now. Spreadsheets and scans are coming later.");
+    if (!acceptedType(f)) return setError("Only PDF and Word (.docx) files can be read for now. Spreadsheets and scans are coming later.");
     if (f.size > MAX_FILE_BYTES) return setError(`This file is ${size(f.size)}. The limit is ${MAX_FILE_BYTES / 1024 / 1024} MB for now.`);
     setFile(f);
     if (target) return;
