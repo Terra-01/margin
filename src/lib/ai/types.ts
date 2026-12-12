@@ -6,7 +6,7 @@ export const AnswerDraft = z.object({
   status: z.enum(["answered", "not_found"]),
   lead: z.string().describe("The direct answer in a few words, e.g. 'Yes, in most cases.' Empty if not found."),
   claims: z
-    .array(z.object({ text: z.string(), citations: z.array(Citation) }))
+    .array(z.object({ text: z.string(), citations: z.array(Citation).describe("At least one. A claim without a word-for-word quote is thrown away.") }))
     .describe("The supporting detail, each sentence cited. Add to the lead; never repeat it in other words."),
   related: z.array(z.object({ text: z.string(), passageId: z.string(), quote: z.string() })).describe("Conditions, exceptions or deadlines the reader should check."),
   conflict: z

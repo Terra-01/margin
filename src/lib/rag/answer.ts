@@ -1,6 +1,7 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import { ai, type PassageForAI } from "../ai";
+import type { AnswerDraft } from "../ai/types";
 import { db } from "../db";
 import { quoteIsInPassage, splitSentences } from "../domain/text";
 import { env } from "../env";
@@ -43,10 +44,18 @@ export async function answerQuestion(userId: string, question: string, scopeDocu
   const byId = new Map(passages.map((p) => [p.id, p]));
   const valid = (id: string, quote: string) => byId.has(id) && quoteIsInPassage(quote, byId.get(id)!.text);
 
-  const draft = passages.length ? await ai().answer(question, passages.map(toAI)) : null;
-  const claims = (draft?.status === "answered" ? draft.claims : [])
-    .map((c) => ({ text: c.text, citations: c.citations.filter((ci) => valid(ci.passageId, ci.quote)) }))
-    .filter((c) => c.citations.length > 0);
+  const verified = (d: AnswerDraft | null) =>
+    (d?.status === "answered" ? d.claims : [])
+      .map((c) => ({ text: c.text, citations: c.citations.filter((ci) => valid(ci.passageId, ci.quote)) }))
+      .filter((c) => c.citations.length > 0);
+  let draft = passages.length ? await ai().answer(question, passages.map(toAI)) : null;
+  let claims = verified(draft);
+  // The AI found an answer but none of its quotes survived the word-for-word check (sometimes it leaves them out).
+  // Ask once more rather than tell the owner "not found" about something their documents do say.
+  if (draft?.status === "answered" && claims.length === 0) {
+    draft = await ai().answer(`${question}\n\n(Your previous answer was rejected: every claim needs at least one quote copied word for word from a passage.)`, passages.map(toAI));
+    claims = verified(draft);
+  }
   const answered = claims.length > 0;
   const related = answered ? (draft?.related ?? []).filter((r) => valid(r.passageId, r.quote)).slice(0, 3) : [];
   // Only warn about a disagreement the answer itself relies on, never one about something else.
