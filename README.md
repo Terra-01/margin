@@ -11,7 +11,7 @@ npm install
 npm run dev:local
 ```
 
-This starts an in-process Postgres with pgvector (PGlite, stored in `.data/`), applies the migrations, and runs `next dev`. Open the URL it prints. To use another port, run `npm run dev:local -- -p 3100`.
+This starts an in-process Postgres with pgvector (PGlite, stored in `.data/`), applies the migrations, and runs `next dev`. Open the URL it prints. To use another port, run `npm run dev:local -- -p 3100`. It always runs fully offline, even when `.env.local` holds real keys, so the end-to-end tests never touch real services.
 
 Until you add keys, three local stand-ins are used. They only work in development, and a production build refuses to run without the real services.
 
@@ -23,7 +23,7 @@ Until you add keys, three local stand-ins are used. They only work in developmen
 
 ## Keys to add
 
-Copy `.env.example` to `.env.local` (read by Next.js) and to `.env` (read by the Prisma CLI), then fill in:
+Put real keys in `.env.local` (see `.env.example`); `.env` keeps the local PGlite URL for `dev:local` and the Prisma CLI. With keys in place, run the app against the real services with `npm run dev`.
 
 | Variable | Where to get it |
 |---|---|
@@ -32,10 +32,10 @@ Copy `.env.example` to `.env.local` (read by Next.js) and to `.env` (read by the
 | `OPENAI_API_KEY` | OpenAI platform → API keys. Optional: `OPENAI_MODEL` (default `gpt-6.1-terra`) and `OPENAI_EMBEDDING_MODEL` (default `text-embedding-3-small`) |
 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Cloudflare → R2 → create a private bucket, then an API token with Object Read & Write on it |
 
-Then apply the database schema to Neon once:
+Then apply the database schema to Neon once, over the direct (unpooled) connection:
 
 ```bash
-npm run db:migrate
+DATABASE_URL="<Neon direct connection string>" npm run db:migrate
 ```
 
 Embeddings are 1536-dimensional. If you change the embedding model, it must also produce 1536 dimensions, or the migration needs a new column size.
