@@ -86,8 +86,8 @@ export function chunkBlocks(blocks: SourceBlock[], maxWords = 220, minWords = 60
   return out;
 }
 
-/** A page with almost no text is almost always a scan or photo. */
+/** Pages with almost no text are almost always a scan or photo. A short letter is not: judge per page, not by total. */
 export function looksScanned(pages: string[]): boolean {
   const chars = pages.join("").replace(/\s/g, "").length;
-  return chars < 200 || chars / Math.max(pages.length, 1) < 40;
+  return chars / Math.max(pages.length, 1) < 40;
 }

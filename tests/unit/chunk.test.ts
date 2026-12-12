@@ -28,6 +28,10 @@ describe("looksScanned", () => {
     expect(looksScanned(["", " ", "12"])).toBe(true);
     expect(looksScanned([words(200)])).toBe(false);
   });
+
+  it("reads a short one-page letter, such as a side letter", () => {
+    expect(looksScanned(["With effect from 20 November 2026, clause 12.1 of the Lease is varied so that the notice period for the Tenant is three months."])).toBe(false);
+  });
 });
 
 describe("PDF lines", () => {
