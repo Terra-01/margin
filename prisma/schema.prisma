@@ -1,0 +1,120 @@
+// Margin data model. Every row carries userId; every query filters by it.
+// Passage.embedding (pgvector) and Passage.tsv (full-text) are managed in SQL migrations and raw queries.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DocKind {
+  lease
+  insurance
+  contract
+  handbook
+  other
+}
+
+enum VersionRole {
+  original
+  replacement
+  amendment
+}
+
+enum VersionStatus {
+  processing
+  ready
+  failed
+}
+
+model Document {
+  id        String            @id @default(cuid())
+  userId    String
+  title     String
+  kind      DocKind
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  versions  DocumentVersion[]
+  passages  Passage[]
+
+  @@index([userId])
+}
+
+model DocumentVersion {
+  id         String        @id @default(cuid())
+  documentId String
+  userId     String
+  number     Int
+  role       VersionRole
+  label      String?
+  active     Boolean       @default(true)
+  fileKey    String
+  fileName   String
+  mimeType   String
+  sizeBytes  Int
+  pageCount  Int?
+  status     VersionStatus @default(processing)
+  stage      Int           @default(0)
+  error      String?
+  overview   Json?
+  createdAt  DateTime      @default(now())
+  document   Document      @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  passages   Passage[]
+
+  @@index([userId])
+  @@index([documentId])
+}
+
+model Passage {
+  id         String                       @id @default(cuid())
+  userId     String
+  documentId String
+  versionId  String
+  index      Int
+  page       Int?
+  heading    String?
+  text       String
+  embedding  Unsupported("vector(1536)")?
+  document   Document                     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  version    DocumentVersion              @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([versionId])
+}
+
+model Question {
+  id              String   @id @default(cuid())
+  userId          String
+  scopeDocumentId String?
+  question        String
+  status          String
+  answer          Json
+  documentIds     String[]
+  createdAt       DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model DeletionReceipt {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  items     Json
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// One row per costly action (question, upload, Explain, export), for daily limits.
+// Holds no content, and rows older than a day are deleted as new ones arrive.
+model UsageEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      String
+  createdAt DateTime @default(now())
+
+  @@index([userId, kind, createdAt])
+}
