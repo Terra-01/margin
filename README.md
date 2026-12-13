@@ -11,7 +11,7 @@ npm install
 npm run dev:local
 ```
 
-This starts an in-process Postgres with pgvector (PGlite, stored in `.data/`), applies the migrations, and runs `next dev`. Open the URL it prints. To use another port, run `npm run dev:local -- -p 3100`. It always runs fully offline, even when `.env.local` holds real keys, so the end-to-end tests never touch real services.
+This starts an in-process Postgres with pgvector (PGlite, stored in `.data/`), applies the migrations, and runs `next dev`. Open the URL it prints. To use another port, run `npm run dev:local -- -p 3300`. It always runs fully offline, even when `.env.local` holds real keys, so the end-to-end tests never touch real services.
 
 Until you add keys, three local stand-ins are used. They only work in development, and a production build refuses to run without the real services.
 
@@ -55,7 +55,7 @@ npm run typecheck
 npm run lint
 ```
 
-`node scripts/screenshots.mjs` captures every screen (desktop and phone, light and dark) into `.data/shots`. It needs the local stack running on port 3100 and wipes the local dev user's data. `node scripts/make-fixtures.mjs` regenerates the sample documents in `tests/fixtures`.
+`node scripts/screenshots.mjs` captures every screen (desktop and phone, light and dark) into `.data/shots`. It needs the local stack running on port 3300 and wipes the local dev user's data. `node scripts/make-fixtures.mjs` regenerates the sample documents in `tests/fixtures`.
 
 ## How it works
 

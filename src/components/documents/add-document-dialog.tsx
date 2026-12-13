@@ -30,7 +30,7 @@ function RoleChoice({ role, setRole, label, setLabel }: { role: "replacement" | 
       <RadioGroup value={role} onValueChange={(v) => setRole(v as "replacement" | "amendment")} className="gap-2">
         {[
           { v: "replacement", t: "A replacement", d: "A renewed or re-signed copy. It becomes the current version." },
-          { v: "amendment", t: "A change to part of it", d: "A side letter or amendment. Both are kept, and the change wins where they disagree." },
+          { v: "amendment", t: "An amendment", d: "A side letter or a change to part of it. Both are kept, and the amendment wins where they disagree." },
         ].map((o) => (
           <Label key={o.v} htmlFor={`role-${o.v}`} className={cn(OPTION, "items-start", role === o.v && OPTION_ON)}>
             <RadioGroupItem id={`role-${o.v}`} value={o.v} className={cn(RING, "mt-0.5")} />

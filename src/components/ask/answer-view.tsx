@@ -79,7 +79,7 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
   const usedDocs = new Map<string, { title: string; current?: string; changes: Set<string> }>();
   for (const s of Object.values(sources)) {
     const d = usedDocs.get(s.documentId) ?? { title: s.documentTitle, changes: new Set<string>() };
-    if (s.isAmendment) d.changes.add(s.version === "Amendment" ? "a change" : `the change “${s.version}”`);
+    if (s.isAmendment) d.changes.add(s.version === "Amendment" ? "an amendment" : `the amendment “${s.version}”`);
     else d.current = `${s.version} (current)`;
     usedDocs.set(s.documentId, d);
   }

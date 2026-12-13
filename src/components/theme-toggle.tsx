@@ -17,7 +17,7 @@ export function ThemeToggle({ withLabels = false }: { withLabels?: boolean }) {
     <ToggleGroup
       type="single"
       variant="outline"
-      value={mounted ? theme : undefined}
+      value={mounted ? (theme ?? "") : ""}
       onValueChange={(v) => v && setTheme(v)}
       aria-label="Appearance"
     >

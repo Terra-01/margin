@@ -1,8 +1,9 @@
-import { ShieldCheck } from "lucide-react";
+import { Download, ShieldCheck } from "lucide-react";
 import { DeleteAccount } from "@/components/delete-account";
 import { ReceiptRow } from "@/components/documents/receipt";
 import { Page, PageTitle } from "@/components/page";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
@@ -53,6 +54,9 @@ export default async function DataPage() {
             </div>
           )}
         </div>
+        <Row title="Download your data" action={<Button variant="outline" size="xl" asChild><a href="/api/account/export" download><Download />Download</a></Button>}>
+          Every file you added, plus your overviews, answers and receipts, in one zip.
+        </Row>
         <Row title="Delete everything" action={<DeleteAccount />}>Your account, every document and every answer. This can&apos;t be undone.</Row>
       </div>
     </Page>

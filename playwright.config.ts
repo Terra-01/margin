@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = Number(process.env.E2E_PORT ?? 3100);
+const port = Number(process.env.E2E_PORT ?? 3300);
 
 // Runs against the local stack (PGlite + offline AI + local files), so no keys are needed.
 export default defineConfig({

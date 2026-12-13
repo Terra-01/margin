@@ -1,9 +1,9 @@
 // Captures every screen and state at desktop and phone sizes, light and dark, into .data/shots.
-// Run with the local stack up (npm run dev:local -- -p 3100). Wipes the local dev user's data first.
+// Run with the local stack up (npm run dev:local -- -p 3300). Wipes the local dev user's data first.
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium, devices } from "@playwright/test";
 
-const BASE = process.env.BASE ?? "http://localhost:3100";
+const BASE = process.env.BASE ?? "http://localhost:3300";
 const OUT = ".data/shots";
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();

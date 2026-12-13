@@ -41,7 +41,7 @@ test("upload an amendment as a new version, and get told when a scan can't be re
   await page.getByRole("button", { name: "More actions" }).click();
   await page.getByRole("menuitem", { name: "Upload new version" }).click();
   await page.locator("#file-input").setInputFiles("tests/fixtures/Shop lease side letter.pdf");
-  await page.getByText("A change to part of it").click();
+  await page.getByText("An amendment", { exact: true }).click();
   await page.getByLabel("What does it change? (optional)").fill("Notice period");
   await page.getByRole("button", { name: /^Add to/ }).click();
   await expect(page).toHaveURL(/tab=versions/);
@@ -52,7 +52,7 @@ test("upload an amendment as a new version, and get told when a scan can't be re
   await expect(page.getByText("Couldn't read")).toHaveCount(0);
   await page.goto(`/ask?scope=${lease}`);
   await ask(page, "How much notice do I need to give to end the lease?");
-  await expect(page.getByText(/the change “Notice period”/)).toBeVisible();
+  await expect(page.getByText(/the amendment “Notice period”/)).toBeVisible();
 
   await page.goto("/documents");
   await page.getByRole("button", { name: "Add a document" }).first().click();
@@ -97,4 +97,16 @@ test("Word documents are read and answered from", async ({ page, request }) => {
   await ask(page, "How many days of paid holiday do full-time staff get?");
   await expect(page.getByText(/28 days of paid holiday/)).toBeVisible();
   await expect(page.getByRole("button", { name: /^Source: Staff handbook/ }).first()).toBeVisible();
+});
+
+test("download your data as one zip", async ({ page, request }) => {
+  await upload(request, "Shop lease 14 Mill Street.pdf", "lease", { title: "Shop lease" });
+  await page.goto("/data");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^margin-data-\d{4}-\d{2}-\d{2}\.zip$/);
+  const { unzipSync, strFromU8 } = await import("fflate");
+  const files = unzipSync(readFileSync(await download.path()));
+  expect(Object.keys(files)).toContain("files/1. Shop lease/v1 Shop lease 14 Mill Street.pdf");
+  const data = JSON.parse(strFromU8(files["margin-data.json"]));
+  expect(data.documents[0].title).toBe("Shop lease");
 });
