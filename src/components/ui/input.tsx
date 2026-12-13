@@ -1,13 +1,19 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { FIELD_ELEMENT, FIELD_LINE } from "./field-look"
+
+// Calwyn's field: white, one edge that darkens a step under a pointer, an ink edge drawn inside on focus (so nothing
+// moves), red kept through focus on an error; 40px on a computer, 44px and 16px words on a phone.
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input
       type={type}
       data-slot="input"
       className={cn(
-        "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        FIELD_ELEMENT,
+        FIELD_LINE,
+        "file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-ink",
         className
       )}
       {...props}

@@ -4,49 +4,119 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ───────────────────────────────────────────────────────────────────────────
+   Margin wears Calwyn's calm look (docs/REMAKE.md). The raw palette is the `--c-*` custom properties, copied from
+   Calwyn's `.calm` block (Calwyn src/app/globals.css) and declared in full on :root and again on .dark. shadcn's
+   variables (background, card, primary, ring, border…) point at them, so every shadcn component picks them up.
+   Margin's own meanings stay on top: `--kind-*` (which document, now Calwyn's group tints) and the yellow of
+   `mark.quote` (the exact words an answer came from).
+   A variable that points at another resolves where it is declared, so every alias is restated in .dark.
+   ─────────────────────────────────────────────────────────────────────────── */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  /* Document kinds: colour means "which document", nothing else */
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-fill: var(--destructive-fill);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Calwyn's names (bg-panel, text-ink, border-hair, bg-blue-wash, text-good-ink …) */
+  --color-canvas: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-wash: var(--c-wash);
+  --color-deep: var(--c-deep);
+  --color-raised: var(--c-raised);
+  --color-hair: var(--c-hair);
+  --color-hair-soft: var(--c-hair-soft);
+  --color-edge: var(--c-edge);
+  --color-edge-hover: var(--c-edge-hover);
+  --color-overlay: var(--c-overlay);
+  --color-hover: var(--c-hover);
+  --color-ink: var(--c-ink);
+  --color-ink-hover: var(--c-ink-hover);
+  --color-ink-soft: var(--c-ink-soft);
+  --color-faint: var(--c-faint);
+  --color-ghost: var(--c-ghost);
+  --color-on-ink: var(--c-on-ink);
+  --color-blue: var(--c-blue);
+  --color-blue-ink: var(--c-blue-ink);
+  --color-blue-wash: var(--c-blue-wash);
+  --color-blue-soft: var(--c-blue-soft);
+  --color-blue-fill: var(--c-blue-fill);
+  --color-good: var(--c-good);
+  --color-good-ink: var(--c-good-ink);
+  --color-good-wash: var(--c-good-wash);
+  --color-amber: var(--c-amber);
+  --color-amber-ink: var(--c-amber-ink);
+  --color-amber-wash: var(--c-amber-wash);
+  --color-bad: var(--c-bad);
+  --color-bad-ink: var(--c-bad-ink);
+  --color-bad-wash: var(--c-bad-wash);
+  --color-bad-fill: var(--c-bad-fill);
+  --color-indigo: var(--c-indigo);
+  --color-indigo-ink: var(--c-indigo-ink);
+  --color-indigo-wash: var(--c-indigo-wash);
+  --color-slate: var(--c-slate);
+  --color-slate-ink: var(--c-slate-ink);
+  --color-slate-wash: var(--c-slate-wash);
+
+  /* Type: Onest for the working interface and every figure, Sentient for titles only */
+  --font-sans: var(--ui-sans);
+  --font-mono: var(--ui-mono);
+  --font-display: var(--ui-display);
+  --font-heading: var(--ui-sans);
+
+  /* The radii (Calwyn §05): tag 5, row 10, control 11, popup 12, card 16, dialog 20, sheet 24. The shadcn scale is
+     laid on the same steps, so `rounded-2xl` on an existing card is a card's 16. */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-tag: var(--c-radius-tag);
+  --radius-row: var(--c-radius-row);
+  --radius-control: var(--c-radius-control);
+  --radius-popup: var(--c-radius-popup);
+  --radius-card: var(--c-radius-card);
+  --radius-dialog: var(--c-radius-dialog);
+  --radius-sheet: var(--c-radius-sheet);
+
+  /* Motion */
+  --ease-out: var(--c-ease-out);
+  --ease-in-out: var(--c-ease-in-out);
+  --ease-drawer: var(--c-ease-drawer);
+
+  /* Document kinds: colour means "which document", nothing else (Calwyn's group tints) */
   --color-kind-lease: var(--kind-lease);
   --color-kind-lease-tint: var(--kind-lease-tint);
   --color-kind-insurance: var(--kind-insurance);
@@ -68,127 +138,427 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* Surfaces: canvas · card · soft · deep · raised, and the lines between them (Calwyn `.calm`) */
+  --c-bg: oklch(0.985 0.005 95.1); /* #FBFAF6 the one cream ground */
+  --c-panel: oklch(0.967 0.006 91); /* #F5F4F0 a card: a tint on the ground */
+  --c-wash: oklch(0.948 0.009 91.5); /* #F0EEE7 soft: a hover on the card */
+  --c-deep: oklch(0.934 0.012 91.5); /* #ECE9E0 selected, pressed, tracks */
+  --c-raised: oklch(0.995 0.002 95); /* #FEFDFC white: menus, dialogs, sheets, fields */
+  --c-hair: oklch(0.218 0.01 88.8 / 0.075);
+  --c-hair-soft: oklch(0.218 0.01 88.8 / 0.075);
+  --c-edge: oklch(0.913 0.003 93); /* #E3E2E0 a control's one line */
+  --c-edge-hover: oklch(0.829 0.003 91.7); /* #C7C7C5 a field's edge under a pointer */
+  --c-ph: oklch(0.54 0.016 88.7); /* #726E64 a field's example words */
+  --c-pop-edge: oklch(0.218 0.01 88.8 / 0.12); /* a popup's line */
+  --c-veil: oklch(0.218 0.01 88.8 / 0.045);
+  --c-fill: oklch(0.218 0.01 88.8 / 0.075);
+  --c-fill-2: oklch(0.218 0.01 88.8 / 0.115);
+  --c-hover: var(--c-fill);
+
+  /* Inks: ink · ink-2 · ink-3 · ghost */
+  --c-ink: oklch(0.218 0.01 88.8); /* #1C1A15 */
+  --c-ink-hover: oklch(0.293 0.011 91.7); /* #2E2C26 */
+  --c-ink-soft: oklch(0.44 0.014 84.6); /* #56524A body text */
+  --c-muted: oklch(0.515 0.015 86.9); /* #6B675E metadata */
+  --c-faint: oklch(0.515 0.015 86.9);
+  --c-ghost: oklch(0.728 0.013 91.6); /* #AAA79E never words to read */
+  --c-on-ink: oklch(0.995 0.002 95); /* #FEFDFC text on an ink button */
+  --c-overlay: oklch(0.218 0.01 88.8 / 0.3);
+
+  /* Meaning */
+  --c-blue: oklch(0.597 0.221 258); /* #0077FF focus and picked states only */
+  --c-blue-ink: oklch(0.4876 0.1785 258.9);
+  --c-blue-wash: oklch(0.959 0.019 260.2);
+  --c-blue-soft: color-mix(in oklab, var(--c-blue-wash) 60%, var(--c-panel));
+  --c-blue-fill: oklch(0.542 0.209 258.9);
+  --c-good: oklch(0.679 0.174 148.9);
+  --c-good-ink: oklch(0.5 0.142 148.7);
+  --c-good-wash: oklch(0.961 0.022 155.9);
+  --c-amber: oklch(0.784 0.159 73.1);
+  --c-amber-ink: oklch(0.531 0.119 65.1);
+  --c-amber-wash: oklch(0.969 0.028 79.5);
+  --c-bad: oklch(0.652 0.197 14.2);
+  --c-bad-ink: oklch(0.548 0.183 14.1);
+  --c-bad-wash: oklch(0.955 0.02 2.3);
+  --c-bad-fill: oklch(0.529 0.19 14); /* under white text, both themes */
+  --c-indigo: oklch(0.614 0.184 277.1);
+  --c-indigo-ink: oklch(0.506 0.186 275.1);
+  --c-indigo-wash: oklch(0.958 0.02 279.9);
+  --c-slate: oklch(0.706 0.013 91.6);
+  --c-slate-ink: oklch(0.449 0.011 93.7);
+  --c-slate-wash: oklch(0.952 0.008 91.5);
+  --c-halo: 13%;
+  --c-sel: 18%;
+
+  /* The group pills' tints, each with its ink: a fuller tint than a chip's wash */
+  --c-tint-amber: oklch(0.955 0.045 78);
+  --c-tint-amber-ink: oklch(0.5 0.11 70);
+  --c-tint-green: oklch(0.95 0.04 150);
+  --c-tint-green-ink: oklch(0.45 0.1 150);
+  --c-tint-sand: oklch(0.95 0.025 85);
+  --c-tint-sand-ink: oklch(0.47 0.04 80);
+  --c-tint-grey: oklch(0.955 0.006 90);
+  --c-tint-grey-ink: oklch(0.5 0.01 90);
+  --c-tint-blue: oklch(0.95 0.03 260);
+  --c-tint-blue-ink: oklch(0.45 0.09 260);
+  --c-tint-violet: oklch(0.95 0.03 300);
+  --c-tint-violet-ink: oklch(0.45 0.09 300);
+
+  /* Depth: the page is flat; floating things lift */
+  --sh-sm: 0 1px 2px oklch(0.218 0.01 88.8 / 0.05);
+  --sh-md: 0 8px 24px -8px oklch(0.218 0.01 88.8 / 0.16), 0 1px 3px -1px oklch(0.218 0.01 88.8 / 0.06);
+  --sh-lg: 0 28px 70px -24px oklch(0.218 0.01 88.8 / 0.3), 0 8px 20px -10px oklch(0.218 0.01 88.8 / 0.12);
+
+  /* Motion (Calwyn §06): only transform and opacity; nothing over 300ms but a sheet */
+  --c-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --c-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --c-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --c-press-transform: scale(0.97);
+  --c-press-ms: 160ms;
+  --c-menu-duration: 180ms;
+  --c-menu-scale: 0.96;
+  --c-dialog-duration: 220ms;
+  --c-dialog-scale: 0.98;
+  --c-dialog-rise: 8px;
+  --c-sheet-duration: 340ms;
+
+  /* Shape */
+  --c-radius-tag: 5px;
+  --c-radius-control: 11px;
+  --c-radius-row: 10px;
+  --c-radius-popup: 12px;
+  --c-radius-card: 16px;
+  --c-radius-card-lg: 20px;
+  --c-radius-dialog: 20px;
+  --c-radius-sheet: 24px;
+
+  /* Focus: a 2px blue line outside a control; a field draws an ink edge inside instead */
+  --c-focus-outline: 2px solid var(--c-blue);
+  --c-focus-offset: 2px;
+
+  /* The control layer (Calwyn D85): 40px on a computer, 44px under a finger or on a phone (below) */
+  --control-height: 2.5rem;
+  --control-padding: 0.625rem;
+  --control-gap: 0.375rem;
+  --control-radius: 0.6875rem;
+  --control-font-size: 0.8125rem;
+  --control-field-height: 2.5rem;
+  --control-action-fill: var(--c-ink);
+  --control-action-text: var(--c-on-ink);
+  --control-action-hover: var(--c-ink-hover);
+  --control-field-fill: var(--c-raised);
+  --control-field-border: var(--c-edge);
+  --control-popup-radius: 0.75rem;
+  --control-popup-edge: var(--c-pop-edge);
+  --control-popup-shadow: var(--sh-md);
+
+  /* Type */
+  --ui-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-mono: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --ui-display: var(--font-sentient), "Iowan Old Style", Georgia, serif;
+  --default-mono-font-family: var(--ui-mono);
+
+  /* shadcn's names, on the calm tokens: ink is the primary, blue is only the ring */
+  --background: var(--c-bg);
+  --foreground: var(--c-ink);
+  --card: var(--c-panel);
+  --card-foreground: var(--c-ink);
+  --popover: var(--c-raised);
+  --popover-foreground: var(--c-ink);
+  --primary: var(--c-ink);
+  --primary-foreground: var(--c-on-ink);
+  --secondary: var(--c-wash);
+  --secondary-foreground: var(--c-ink);
+  --muted: var(--c-wash);
+  --muted-foreground: var(--c-muted);
+  --accent: var(--c-veil);
+  --accent-foreground: var(--c-ink);
+  --destructive: var(--c-bad-ink);
+  --destructive-fill: var(--c-bad-fill);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--c-hair);
+  --input: var(--c-edge);
+  --ring: var(--c-blue);
+  --chart-1: var(--c-blue);
+  --chart-2: var(--c-good);
+  --chart-3: var(--c-blue-ink);
+  --chart-4: var(--c-amber);
+  --chart-5: var(--c-faint);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --kind-lease: oklch(0.52 0.17 262);
-  --kind-lease-tint: oklch(0.96 0.025 262);
-  --kind-insurance: oklch(0.5 0.12 152);
-  --kind-insurance-tint: oklch(0.96 0.03 152);
-  --kind-contract: oklch(0.55 0.15 48);
-  --kind-contract-tint: oklch(0.96 0.03 55);
-  --kind-handbook: oklch(0.53 0.17 360);
-  --kind-handbook-tint: oklch(0.96 0.025 360);
-  --kind-other: oklch(0.48 0 0);
-  --kind-other-tint: oklch(0.955 0 0);
-  --success: var(--foreground);
-  --success-tint: var(--muted);
-  --warning: oklch(0.5 0.11 70);
-  --warning-tint: oklch(0.97 0.04 85);
-  --highlight: oklch(0.93 0.1 95);
-  --explain: oklch(0.45 0.08 250);
-  --explain-tint: oklch(0.965 0.015 250);
+  --sidebar: var(--c-bg);
+  --sidebar-foreground: var(--c-ink);
+  --sidebar-primary: var(--c-ink);
+  --sidebar-primary-foreground: var(--c-on-ink);
+  --sidebar-accent: var(--c-fill-2);
+  --sidebar-accent-foreground: var(--c-ink);
+  --sidebar-border: var(--c-hair);
+  --sidebar-ring: var(--c-blue);
+
+  /* Margin's meanings. Kinds are the group tints: lease blue, insurance green, contract amber, handbook violet,
+     other grey. The tint fills a pill or tile; the ink is its icon and words. */
+  --kind-lease: var(--c-tint-blue-ink);
+  --kind-lease-tint: var(--c-tint-blue);
+  --kind-insurance: var(--c-tint-green-ink);
+  --kind-insurance-tint: var(--c-tint-green);
+  --kind-contract: var(--c-tint-amber-ink);
+  --kind-contract-tint: var(--c-tint-amber);
+  --kind-handbook: var(--c-tint-violet-ink);
+  --kind-handbook-tint: var(--c-tint-violet);
+  --kind-other: var(--c-tint-grey-ink);
+  --kind-other-tint: var(--c-tint-grey);
+  --success: var(--c-tint-green-ink);
+  --success-tint: var(--c-tint-green);
+  --warning: var(--c-tint-amber-ink);
+  --warning-tint: var(--c-tint-amber);
+  /* The quoted words: a marker yellow, more chroma than the cream so it never reads as the ground */
+  --highlight: oklch(0.92 0.115 97);
+  --explain: var(--c-indigo-ink);
+  --explain-tint: var(--c-indigo-wash);
+
+  /* Height of the phone tab bar, shared by the bar and anything docked above it */
+  --bottom-nav-h: calc(3.5rem + max(env(safe-area-inset-bottom), 0.5rem));
+  /* The sidebar's width: none on a phone, the 72px icon rail from 768px, the 16rem sidebar from 1024px */
+  --sidebar-w: 0px;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --sidebar-w: 72px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --sidebar-w: 16rem;
+  }
+}
+/* While the phone's tab bar is on the page, toasts sit above it (sonner.tsx) */
+@media (max-width: 767px) {
+  :root:has([data-mobile-tab-bar]) {
+    --docked-nav-h: var(--bottom-nav-h);
+  }
+}
+
+/* At night: the same roles, the ground darkest; a card is a tint lighter than the ground */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --kind-lease: oklch(0.74 0.12 262);
-  --kind-lease-tint: oklch(0.27 0.045 262);
-  --kind-insurance: oklch(0.76 0.13 152);
-  --kind-insurance-tint: oklch(0.26 0.04 152);
-  --kind-contract: oklch(0.78 0.12 55);
-  --kind-contract-tint: oklch(0.27 0.045 55);
-  --kind-handbook: oklch(0.76 0.13 360);
-  --kind-handbook-tint: oklch(0.27 0.045 360);
-  --kind-other: oklch(0.75 0 0);
-  --kind-other-tint: oklch(0.26 0 0);
-  --success: var(--foreground);
-  --success-tint: var(--muted);
-  --warning: oklch(0.82 0.12 80);
-  --warning-tint: oklch(0.27 0.04 80);
-  --highlight: oklch(0.42 0.08 92);
-  --explain: oklch(0.8 0.06 250);
-  --explain-tint: oklch(0.26 0.03 250);
+  --c-bg: oklch(0.198 0.005 91); /* #161613 */
+  --c-panel: oklch(0.226 0.006 91); /* #1D1C19 */
+  --c-wash: oklch(0.25 0.007 91.5); /* #23221E */
+  --c-deep: oklch(0.29 0.009 91.5); /* #2D2B26 */
+  --c-raised: oklch(0.262 0.006 91); /* #252421 */
+  --c-hair: oklch(0.935 0.009 84.6 / 0.08);
+  --c-hair-soft: oklch(0.935 0.009 84.6 / 0.08);
+  --c-edge: oklch(0.356 0.006 89.6);
+  --c-edge-hover: oklch(0.473 0.007 88.1);
+  --c-ph: oklch(0.645 0.014 86.9);
+  --c-pop-edge: oklch(0.935 0.009 84.6 / 0.12);
+  --c-veil: oklch(0.981 0.019 83.1 / 0.06);
+  --c-fill: oklch(0.981 0.019 83.1 / 0.1);
+  --c-fill-2: oklch(0.981 0.019 83.1 / 0.15);
+  --c-hover: var(--c-fill);
+
+  --c-ink: oklch(0.935 0.009 84.6); /* #ECE9E3 */
+  --c-ink-hover: oklch(0.877 0.01 81.8);
+  --c-ink-soft: oklch(0.765 0.012 84.6);
+  --c-muted: oklch(0.684 0.012 84.6);
+  --c-faint: oklch(0.684 0.012 84.6);
+  --c-ghost: oklch(0.465 0.01 84.6);
+  --c-on-ink: oklch(0.209 0.004 84.6);
+  --c-overlay: oklch(0.116 0.004 70.6 / 0.6);
+
+  --c-blue: oklch(0.671 0.157 260.8);
+  --c-blue-ink: oklch(0.823 0.08 262);
+  --c-blue-wash: oklch(0.262 0.036 265.6);
+  --c-blue-soft: color-mix(in oklab, var(--c-blue-wash) 60%, var(--c-panel));
+  --c-blue-fill: oklch(0.57 0.181 260.6);
+  --c-good: oklch(0.696 0.16 150.5);
+  --c-good-ink: oklch(0.799 0.12 154.2);
+  --c-good-wash: oklch(0.262 0.031 155.3);
+  --c-amber: oklch(0.763 0.139 77);
+  --c-amber-ink: oklch(0.816 0.112 82.8);
+  --c-amber-wash: oklch(0.266 0.028 78.2);
+  --c-bad: oklch(0.648 0.178 13.1);
+  --c-bad-ink: oklch(0.779 0.107 8);
+  --c-bad-wash: oklch(0.254 0.032 3.3);
+  --c-bad-fill: oklch(0.529 0.19 14);
+  --c-indigo: oklch(0.656 0.163 278.2);
+  --c-indigo-ink: oklch(0.799 0.086 282.1);
+  --c-indigo-wash: oklch(0.26 0.047 280.9);
+  --c-slate: oklch(0.557 0.006 67.7);
+  --c-slate-ink: oklch(0.765 0.012 84.6);
+  --c-slate-wash: oklch(0.264 0.006 91.6);
+  --c-halo: 22%;
+  --c-sel: 34%;
+
+  --c-tint-amber: oklch(0.29 0.04 75);
+  --c-tint-amber-ink: oklch(0.83 0.11 80);
+  --c-tint-green: oklch(0.285 0.04 150);
+  --c-tint-green-ink: oklch(0.82 0.11 150);
+  --c-tint-sand: oklch(0.285 0.02 85);
+  --c-tint-sand-ink: oklch(0.82 0.04 82);
+  --c-tint-grey: oklch(0.28 0.006 90);
+  --c-tint-grey-ink: oklch(0.8 0.01 90);
+  --c-tint-blue: oklch(0.285 0.04 260);
+  --c-tint-blue-ink: oklch(0.83 0.08 260);
+  --c-tint-violet: oklch(0.285 0.04 300);
+  --c-tint-violet-ink: oklch(0.83 0.08 300);
+
+  --sh-sm: 0 1px 2px oklch(0 0 0 / 0.5);
+  --sh-md: 0 8px 24px -8px oklch(0 0 0 / 0.7), 0 1px 3px -1px oklch(0 0 0 / 0.5);
+  --sh-lg: 0 28px 70px -24px oklch(0 0 0 / 0.85), 0 8px 20px -10px oklch(0 0 0 / 0.6);
+
+  --control-action-fill: var(--c-ink);
+  --control-action-text: var(--c-on-ink);
+  --control-action-hover: var(--c-ink-hover);
+  --control-field-fill: var(--c-raised);
+  --control-field-border: var(--c-edge);
+  --control-popup-edge: var(--c-pop-edge);
+  --control-popup-shadow: var(--sh-md);
+  --c-focus-outline: 2px solid var(--c-blue);
+
+  --background: var(--c-bg);
+  --foreground: var(--c-ink);
+  --card: var(--c-panel);
+  --card-foreground: var(--c-ink);
+  --popover: var(--c-raised);
+  --popover-foreground: var(--c-ink);
+  --primary: var(--c-ink);
+  --primary-foreground: var(--c-on-ink);
+  --secondary: var(--c-wash);
+  --secondary-foreground: var(--c-ink);
+  --muted: var(--c-wash);
+  --muted-foreground: var(--c-muted);
+  --accent: var(--c-veil);
+  --accent-foreground: var(--c-ink);
+  --destructive: var(--c-bad-ink);
+  --destructive-fill: var(--c-bad-fill);
+  --border: var(--c-hair);
+  --input: var(--c-edge);
+  --ring: var(--c-blue);
+  --chart-1: var(--c-blue);
+  --chart-2: var(--c-good);
+  --chart-3: var(--c-blue-ink);
+  --chart-4: var(--c-amber);
+  --chart-5: var(--c-faint);
+  --sidebar: var(--c-bg);
+  --sidebar-foreground: var(--c-ink);
+  --sidebar-primary: var(--c-ink);
+  --sidebar-primary-foreground: var(--c-on-ink);
+  --sidebar-accent: var(--c-fill-2);
+  --sidebar-accent-foreground: var(--c-ink);
+  --sidebar-border: var(--c-hair);
+  --sidebar-ring: var(--c-blue);
+
+  --kind-lease: var(--c-tint-blue-ink);
+  --kind-lease-tint: var(--c-tint-blue);
+  --kind-insurance: var(--c-tint-green-ink);
+  --kind-insurance-tint: var(--c-tint-green);
+  --kind-contract: var(--c-tint-amber-ink);
+  --kind-contract-tint: var(--c-tint-amber);
+  --kind-handbook: var(--c-tint-violet-ink);
+  --kind-handbook-tint: var(--c-tint-violet);
+  --kind-other: var(--c-tint-grey-ink);
+  --kind-other-tint: var(--c-tint-grey);
+  --success: var(--c-tint-green-ink);
+  --success-tint: var(--c-tint-green);
+  --warning: var(--c-tint-amber-ink);
+  --warning-tint: var(--c-tint-amber);
+  /* A deep honey at night: the ink stays above 6:1 on it */
+  --highlight: oklch(0.43 0.085 92);
+  --explain: var(--c-indigo-ink);
+  --explain-tint: var(--c-indigo-wash);
+}
+
+/* A finger is 44px wherever it is: a phone, a tablet, a touch laptop's touch screen (Calwyn's touch block) */
+@media (max-width: 767px), (pointer: coarse) {
+  :root {
+    --control-height: 2.75rem;
+    --control-field-height: 2.75rem;
+    --control-padding: 1rem;
+    --control-gap: 0.5rem;
+    --control-font-size: 0.9375rem;
+  }
+  [data-slot="button"]:is([data-size="icon-sm"], [data-size="icon-xs"]) {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  [data-slot="button"]:is([data-size="sm"], [data-size="xs"]) {
+    height: 2.75rem;
+  }
+}
+
+/* Dialogs and sheets keep their comfortable words and room (Calwyn D98); their height is the app's */
+:is([data-slot="dialog-content"], [data-slot="sheet-content"]) {
+  --control-padding: 1rem;
+  --control-gap: 0.5rem;
+  --control-font-size: 0.9375rem;
+  --background: var(--c-raised);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    scroll-padding-top: 5rem;
   }
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  body {
+    background-color: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--ui-sans);
+    /* Sentient ships 300–500 and Onest 400–600: a heavier request takes the heaviest real face */
+    font-synthesis-weight: none;
+  }
+  /* The hand on everything pressable, the arrow on anything disabled */
+  :is(button, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="radio"], [role="checkbox"], summary, label[for], select):not(:disabled):not([aria-disabled="true"]) {
     cursor: pointer;
+  }
+  :is(button, [role="button"]):disabled {
+    cursor: default;
+  }
+  :where(button, [role="button"], a, [data-press]) {
+    touch-action: manipulation;
   }
 }
 
-/* Height of the phone tab bar, shared by the bar and anything docked above it */
-:root {
-  --bottom-nav-h: calc(3.5rem + max(env(safe-area-inset-bottom), 0.5rem));
+/* Titles are Sentient Light at -0.04em, whatever weight a page's own classes ask for; each keeps its own size.
+   Unlayered, so it wins over a `font-semibold` utility. */
+h1 {
+  font-family: var(--ui-display);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  color: var(--c-ink);
+}
+
+/* A figure is never set in Sentient */
+:is(.font-display.tabular-nums, .font-display .tabular-nums) {
+  font-family: var(--ui-sans);
+}
+
+/* Text selection: blue at each theme's own strength */
+::selection {
+  background: color-mix(in oklab, var(--c-blue) var(--c-sel), transparent);
+  color: inherit;
+}
+
+/* Every press answers: a control gives with a scale (Button owns its own), a row gives with a fill. Popup triggers,
+   unavailable and pending controls never scale; rows (data-press="row", menu items, options) never scale. */
+:where(button, [role="button"], [role="tab"], a[data-press="control"]):not([data-slot="button"]):not(:disabled):not([aria-disabled="true"]):not([aria-haspopup]):not([data-press="row"]):active {
+  transform: var(--c-press-transform);
+}
+:where([data-press="row"], [role="menuitem"], [role="option"]):not(:disabled):not([aria-disabled="true"]):active {
+  background-color: var(--c-fill);
+}
+
+/* A button is a rectangle with the control's one corner, never a pill: unlayered, so it beats a `rounded-full` a call
+   site set by hand. An icon-only button keeps what it set (a round close stays round). */
+[data-slot="button"]:not([data-size^="icon"]) {
+  border-radius: var(--control-radius);
+}
+
+/* A pending Button may widen for its spinner, never past its container */
+[data-slot="button"][data-pending] {
+  max-width: 100%;
 }
 
 /* A quoted passage: the only place yellow is used */
@@ -199,4 +569,32 @@ mark.quote {
   padding: 1px 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+/* At night, a real highlighter: bright yellow under dark ink (about 12:1), so it never reads as olive */
+.dark mark.quote {
+  background: oklch(0.87 0.15 96);
+  color: oklch(0.218 0.01 88.8);
+}
+
+/* Toasts: the ink pill at the bottom centre, no tone icon (a loading toast keeps its spinner) */
+[data-sonner-toaster] [data-sonner-toast][data-type]:not([data-type="loading"]) [data-icon] {
+  display: none;
+}
+
+/* Reduced motion, anywhere: no press scale, no rise, fades only; and a backstop for raw animation utilities */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --c-press-transform: none;
+    --c-menu-scale: 1;
+    --c-dialog-scale: 1;
+    --c-dialog-rise: 0px;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

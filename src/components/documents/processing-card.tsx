@@ -1,10 +1,13 @@
 "use client";
-import { Check, FileSearch, LoaderCircle } from "lucide-react";
+import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { Art } from "@/components/art";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
-const STAGES = ["Opening your file", "Reading every page", "Finding sections and passages", "Writing your overview"];
+/** The named steps of reading a file, in the order processVersion moves `stage` through them. */
+const STEPS = ["Opening your file", "Reading every page", "Noting where each part is", "Writing your summary"];
 
 /** Shown while a file is being read. Refreshes itself until the document is ready. */
 export function ProcessingCard({ stage, title }: { stage: number; title: string }) {
@@ -14,24 +17,29 @@ export function ProcessingCard({ stage, title }: { stage: number; title: string 
     return () => clearInterval(t);
   }, [router]);
   return (
-    <div className="flex flex-col items-center gap-5 rounded-2xl border bg-card px-6 py-9 text-center">
-      <span className="grid size-16 place-items-center rounded-full bg-muted"><FileSearch className="size-7" strokeWidth={1.7} aria-hidden /></span>
-      <h2 className="text-lg font-semibold">Reading {title}…</h2>
-      <ol aria-live="polite" className="flex w-full max-w-xs flex-col gap-3.5 text-left">
-        {STAGES.map((label, i) => {
-          const done = stage > i;
-          const active = stage === i;
-          return (
-            <li key={label} className={cn("flex items-center gap-3", !done && !active && "text-muted-foreground")}>
-              <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", done ? "bg-success-tint text-success" : active ? "bg-highlight" : "bg-muted")}>
-                {done ? <Check className="size-4" /> : active ? <LoaderCircle className="size-4 animate-spin" /> : <span className="size-1.5 rounded-full bg-current" />}
-              </span>
-              <span className={cn(active && "font-semibold")}>{label}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="max-w-sm text-sm text-muted-foreground">This usually takes under a minute. You can leave this page. I&apos;ll keep reading.</p>
-    </div>
+    <section aria-labelledby="reading-title" className="flex items-center gap-6 rounded-card bg-panel p-5 ring-1 ring-hair md:p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 id="reading-title" className="text-[17px] font-medium text-ink text-pretty">Reading “{title}”…</h2>
+          <p className="text-[14.5px] text-ink-soft">About a minute. You can leave. I&apos;ll keep reading.</p>
+        </div>
+        <ol aria-live="polite" className="flex flex-col gap-3">
+          {STEPS.map((label, i) => {
+            const done = stage > i;
+            const active = stage === i;
+            return (
+              <li key={label} className={cn("flex items-center gap-3 text-[15px]", done ? "text-ink-soft" : active ? "font-medium text-ink" : "text-faint")}>
+                <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full", done ? "bg-[var(--c-tint-green)] text-[color:var(--c-tint-green-ink)]" : active ? "bg-raised text-ink ring-1 ring-edge" : "bg-deep")}>
+                  {done ? <Check className="size-3.5" strokeWidth={2.2} /> : active ? <Spinner className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}
+                </span>
+                {label}
+                <span className="sr-only">{done ? ", done" : active ? ", working on it" : ""}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <Art name="reading" decorative className="w-[152px] max-sm:hidden" sizes="152px" />
+    </section>
   );
 }

@@ -14,7 +14,7 @@ export { UserError };
 async function expireStuck(userId: string) {
   await db.documentVersion.updateMany({
     where: { userId, status: "processing", createdAt: { lt: new Date(Date.now() - 10 * 60 * 1000) } },
-    data: { status: "failed", error: "Reading this file took too long and was stopped. Please upload it again." },
+    data: { status: "failed", error: "Reading this file took too long, so I stopped. Nothing else changed. Please add it again." },
   });
 }
 
@@ -49,27 +49,33 @@ export async function getDocument(userId: string, id: string) {
   return db.document.findFirst({ where: { id, userId }, include: { versions: { orderBy: { number: "desc" } } } });
 }
 
+/** Documents that take one of the MAX_DOCUMENTS slots: a file I couldn't read doesn't, so only documents with at
+ *  least one copy that isn't failed count. */
+export function countKeptDocuments(userId: string) {
+  return db.document.count({ where: { userId, versions: { some: { status: { not: "failed" } } } } });
+}
+
 type UploadInput = { file: File; kind: DocKind; title?: string; documentId?: string; role?: "replacement" | "amendment"; label?: string };
 
 /** Store an uploaded file as a new document, or as a new version of an existing one. */
 export async function createUpload(userId: string, input: UploadInput) {
   const { file } = input;
-  if (file.size > MAX_FILE_BYTES) throw new UserError(`This file is larger than ${MAX_FILE_BYTES / 1024 / 1024} MB.`);
-  if (file.size === 0) throw new UserError("This file is empty.");
+  if (file.size > MAX_FILE_BYTES) throw new UserError(`This file is larger than ${MAX_FILE_BYTES / 1024 / 1024} MB, the most I can take. Try a smaller copy.`);
+  if (file.size === 0) throw new UserError("This file is empty. Try a different file.");
   const bytes = Buffer.from(await file.arrayBuffer());
   const mimeType = sniffType(bytes, file.name);
-  if (!mimeType) throw new UserError("Only PDF and Word (.docx) files can be read for now.");
+  if (!mimeType) throw new UserError("I can only read PDF and Word (.docx) files for now. Try a different file.");
 
   let documentId = input.documentId;
   let number = 1;
   let role: "original" | "replacement" | "amendment" = "original";
   if (documentId) {
     const doc = await db.document.findFirst({ where: { id: documentId, userId }, include: { versions: true } });
-    if (!doc) throw new UserError("That document no longer exists.");
+    if (!doc) throw new UserError("I can't find that document. It may have been deleted.");
     number = Math.max(0, ...doc.versions.map((v) => v.number)) + 1;
     role = input.role ?? "replacement";
   } else {
-    const count = await db.document.count({ where: { userId } });
+    const count = await countKeptDocuments(userId);
     if (count >= MAX_DOCUMENTS) throw new UserError(`You can keep up to ${MAX_DOCUMENTS} documents for now. Delete one to add another.`);
   }
   const stored = (await db.documentVersion.aggregate({ where: { userId }, _sum: { sizeBytes: true } }))._sum.sizeBytes ?? 0;
@@ -104,15 +110,18 @@ export async function createUpload(userId: string, input: UploadInput) {
 /** Permanently delete a document: files, passages, versions, and quotes in past answers. Returns a receipt. */
 export async function deleteDocument(userId: string, id: string) {
   const doc = await getDocument(userId, id);
-  if (!doc) throw new UserError("That document no longer exists.");
+  if (!doc) throw new UserError("I can't find that document. It may have been deleted.");
   const mentioning = await db.question.findMany({ where: { userId, documentIds: { has: id } }, select: { id: true, answer: true, documentIds: true } });
   const citesIt = (a: unknown) => Object.values((a as { sources?: Record<string, { documentId: string }> } | null)?.sources ?? {}).some((s) => s.documentId === id);
   const cited = mentioning.filter((q) => citesIt(q.answer));
   const searchedOnly = mentioning.filter((q) => !citesIt(q.answer));
+  const files = doc.versions.length;
   const items = [
-    `Removed ${doc.versions.length === 1 ? "the file" : `all ${doc.versions.length} files (every version and amendment)`}`,
-    "Removed its overview and everything used to search it",
-    cited.length ? `Removed it from ${cited.length} past answer${cited.length === 1 ? "" : "s"}. They now say “source deleted”.` : "No past answers used it",
+    files === 1 ? "The file" : `${files === 2 ? "Both files" : `All ${files} files`}: every copy and every change`,
+    "Its summary, and everything I used to search it",
+    cited.length
+      ? `Its quotes in ${cited.length === 1 ? "1 past answer. It now says" : `${cited.length} past answers. They now say`} “The document behind this answer was deleted.”`
+      : "No past answers used it, so none changed",
   ];
   const { receipt, fileKeys } = await db.$transaction(async (tx) => {
     await tx.question.updateMany({

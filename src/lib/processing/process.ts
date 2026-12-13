@@ -13,7 +13,7 @@ import { verifyOverview, type Overview } from "./verify";
 export type { Overview };
 
 class ReadError extends Error {}
-const SCAN = "This looks like a scan or a photo of paper, so there's no text inside to read. Reading scans is coming soon. If you have the original PDF or Word file, upload that instead.";
+const SCAN = "This looks like a scan or a photo of paper, so there are no words in it I can read yet. If you have the original PDF or Word file, add that instead.";
 
 async function stage(userId: string, id: string, stage: number) {
   await db.documentVersion.updateMany({ where: { id, userId }, data: { stage } });
@@ -27,7 +27,7 @@ export async function processVersion(userId: string, versionId: string) {
     await stage(userId, v.id, 1);
     const file = await getFile(v.fileKey);
     const ex = await extract(file, v.mimeType);
-    if (ex.pageCount && ex.pageCount > MAX_PAGES) throw new ReadError(`This file has ${ex.pageCount} pages. For now the limit is ${MAX_PAGES} pages per file.`);
+    if (ex.pageCount && ex.pageCount > MAX_PAGES) throw new ReadError(`This file has ${ex.pageCount} pages, and I can read up to ${MAX_PAGES} for now. Try a shorter file.`);
     if (looksScanned(ex.pageTexts)) throw new ReadError(SCAN);
 
     await stage(userId, v.id, 2);
@@ -67,7 +67,7 @@ export async function processVersion(userId: string, versionId: string) {
     if (v.role !== "amendment" && (await db.documentVersion.count({ where: { documentId: v.documentId, userId, role: "amendment", active: true, status: "ready" } })))
       await refreshOverview(userId, v.documentId).catch((err) => console.error("refreshOverview failed", v.documentId, err));
   } catch (err) {
-    const message = err instanceof ReadError ? err.message : "Something went wrong while reading this file. Please try uploading it again.";
+    const message = err instanceof ReadError ? err.message : "I stopped part-way through reading this file. That's on my side, and nothing else changed. Please add it again.";
     if (!(err instanceof ReadError)) console.error("processVersion failed", versionId, err);
     await db.passage.deleteMany({ where: { versionId, userId } });
     // updateMany: the document may have been deleted while it was being read.

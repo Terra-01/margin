@@ -1,39 +1,46 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { Slot } from "radix-ui"
 
+import { ButtonControl } from "./button-control"
+
+// Calwyn's button (Refined, CO-4): a rectangle with the control's one corner (11px), never a pill; 40px on a computer
+// and 44px under a finger or on a phone (`--control-height`, globals.css). Ink is the primary, one per view. A press
+// gives with a scale to 0.97 (`--c-press-transform`, off under reduced motion); focus is a 2px blue line outside it.
+// Only colour, border and transform animate, so the focus line shows at once.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-[var(--control-radius)] border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-[color,background-color,border-color,text-decoration-color,transform,opacity] duration-[var(--c-press-ms)] ease-[var(--c-ease-out)] outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue active:not-aria-[haspopup]:[transform:var(--c-press-transform)] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-bad [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        // The primary: ink with on-ink words, both flip at night so it stays high contrast.
+        default: "bg-[var(--control-action-fill)] text-[var(--control-action-text)] hover:bg-[var(--control-action-hover)]",
+        ink: "bg-[var(--control-action-fill)] text-[var(--control-action-text)] hover:bg-[var(--control-action-hover)]",
+        // One edge-coloured line on white (raised), the see-through fill over it on hover or open.
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border-edge bg-raised text-ink hover:bg-[linear-gradient(var(--c-fill),var(--c-fill)),linear-gradient(var(--c-raised),var(--c-raised))] aria-expanded:bg-[linear-gradient(var(--c-fill),var(--c-fill)),linear-gradient(var(--c-raised),var(--c-raised))]",
+        // The soft button: see-through ink, so it reads the same on the page, a card and a popover.
+        secondary: "bg-[var(--c-fill)] text-ink hover:bg-[var(--c-fill-2)] aria-expanded:bg-[var(--c-fill-2)]",
+        // The quiet button: ink-2 at rest, the neutral fill under the pointer.
+        ghost: "text-ink-soft hover:bg-[var(--c-fill)] hover:text-ink aria-expanded:bg-[var(--c-fill)] aria-expanded:text-ink",
+        destructive: "bg-bad-wash text-bad-ink hover:bg-[color-mix(in_oklab,var(--c-bad-wash),var(--c-bad)_12%)]",
+        "destructive-solid": "bg-bad-fill text-white hover:bg-[color-mix(in_oklab,var(--c-bad-fill),black_10%)]",
+        // Blue is for focus and picked states, so a link is ink, underlined in the edge colour.
+        link: "text-ink underline decoration-edge underline-offset-4 hover:decoration-current",
       },
       size: {
         default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
-        // Large, pill-shaped targets (44px) used for primary actions across the app
-        xl: "h-11 gap-2 rounded-full px-5 text-[0.95rem] has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4.5",
-        "icon-xl": "size-11 rounded-full [&_svg:not([class*='size-'])]:size-5",
+          "h-[var(--control-height)] gap-[var(--control-gap)] px-[var(--control-padding)] text-[length:var(--control-font-size)] leading-5",
+        xs: "h-6 gap-1 px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-8 gap-1.5 px-2.5 text-[13px] [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-[var(--control-height)] gap-[var(--control-gap)] px-[var(--control-padding)] text-[length:var(--control-font-size)] leading-5",
+        // Margin's main actions: the control's height, a little more room and words a size up (14px, 15px under a finger).
+        xl: "h-[var(--control-height)] gap-2 px-[max(var(--control-padding),0.875rem)] text-[length:max(var(--control-font-size),0.875rem)] leading-5",
+        icon: "size-[var(--control-height)]",
+        "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-8",
+        "icon-lg": "size-[var(--control-height)]",
+        "icon-xl": "size-[var(--control-height)] [&_svg:not([class*='size-'])]:size-[18px]",
       },
     },
     defaultVariants: {
@@ -48,16 +55,23 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  pending,
+  pendingLabel,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    /** Working: the press is blocked and, after 100ms, a spinner shows for at least 300ms. */
+    pending?: boolean
+    /** Names the work while pending ("Deleting…"). */
+    pendingLabel?: string
   }) {
-  const Comp = asChild ? Slot.Root : "button"
-
   return (
-    <Comp
-      data-slot="button"
+    <ButtonControl
+      asChild={asChild}
+      iconOnly={size?.startsWith("icon") ?? false}
+      pending={pending}
+      pendingLabel={pendingLabel}
       data-variant={variant}
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}

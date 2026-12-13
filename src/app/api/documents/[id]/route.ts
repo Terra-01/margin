@@ -12,7 +12,7 @@ export const GET = withUser<Ctx>(async (userId, _req, { params }) => {
   return NextResponse.json({ versions: doc.versions.map((v) => ({ id: v.id, status: v.status, stage: v.stage })) });
 });
 
-/** Permanent delete. The caller must type "delete" to confirm. */
+/** Permanent delete. The caller confirms by sending `confirm: "delete"`. */
 export const DELETE = withUser<Ctx>(async (userId, req, { params }) => {
   const { id } = await params;
   const { confirm } = z.object({ confirm: z.string() }).parse(await req.json());
