@@ -107,3 +107,14 @@ model DeletionReceipt {
 
   @@index([userId, createdAt])
 }
+
+// One row per costly action (question, upload, Explain, export), for daily limits.
+// Holds no content, and rows older than a day are deleted as new ones arrive.
+model UsageEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  kind      String
+  createdAt DateTime @default(now())
+
+  @@index([userId, kind, createdAt])
+}

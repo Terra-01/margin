@@ -1,7 +1,12 @@
-export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+// Vercel refuses request bodies over 4.5 MB, so files stay under that with room for the form around them.
+export const MAX_FILE_BYTES = 4 * 1024 * 1024;
 export const MAX_PAGES = 50;
 export const MAX_DOCUMENTS = 20;
-export const MAX_QUESTIONS_PER_DAY = 50;
+/** All stored files together, every version included. */
+export const MAX_STORAGE_BYTES = 100 * 1024 * 1024;
+/** Costly actions per person in any 24 hours. */
+export const DAILY_LIMITS = { question: 50, upload: 30, explain: 100, export: 10 } as const;
+export type Allowance = keyof typeof DAILY_LIMITS;
 export const PDF = "application/pdf";
 export const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 export const ACCEPTED = [PDF, DOCX];

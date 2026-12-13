@@ -110,3 +110,11 @@ test("download your data as one zip", async ({ page, request }) => {
   const data = JSON.parse(strFromU8(files["margin-data.json"]));
   expect(data.documents[0].title).toBe("Shop lease");
 });
+
+test("after the daily export limit, the data page explains instead of downloading", async ({ page, request }) => {
+  for (let i = 0; i < 10; i++) expect((await request.get("/api/account/export", { maxRedirects: 0 })).status()).toBe(200);
+  await page.goto("/data");
+  await page.getByRole("link", { name: "Download" }).click();
+  await expect(page).toHaveURL(/\/data\?limit=export$/);
+  await expect(page.getByRole("status")).toContainText("You've downloaded your data 10 times in the last day");
+});

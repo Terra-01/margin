@@ -3,8 +3,8 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { UserError } from "@/lib/documents";
 import { withUser } from "@/lib/http";
-import { MAX_QUESTIONS_PER_DAY } from "@/lib/limits";
 import { answerQuestion } from "@/lib/rag/answer";
+import { spend } from "@/lib/usage";
 
 export const maxDuration = 60;
 
@@ -14,8 +14,7 @@ export const POST = withUser(async (userId, req) => {
   const scope = body.data.scopeDocumentId ?? null;
   if (scope && !(await db.document.findFirst({ where: { id: scope, userId }, select: { id: true } }))) throw new UserError("That document no longer exists.");
   if (!(await db.document.count({ where: { userId } }))) throw new UserError("Add a document first, then ask it anything.");
-  const asked = await db.question.count({ where: { userId, createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) } } });
-  if (asked >= MAX_QUESTIONS_PER_DAY) throw new UserError(`You’ve asked ${MAX_QUESTIONS_PER_DAY} questions in the last day, the limit for now. Please try again tomorrow.`);
+  await spend(userId, "question");
   const q = await answerQuestion(userId, body.data.question, scope);
   return NextResponse.json({ id: q.id });
 });

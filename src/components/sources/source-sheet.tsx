@@ -66,7 +66,8 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
     const r = await fetch("/api/explain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ passageId: refTo.passageId, quote: refTo.quote }) });
     if (!r.ok) {
       setExplain(null);
-      toast.error("Couldn't explain this right now. Please try again.");
+      const { error } = (await r.json().catch(() => ({}))) as { error?: string };
+      toast.error(r.status === 400 && error ? error : "Couldn't explain this right now. Please try again.");
       return;
     }
     setExplain({ loading: false, data: (await r.json()) as Explanation });

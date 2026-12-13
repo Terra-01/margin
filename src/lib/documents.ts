@@ -2,11 +2,13 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { DocKind, Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
-import { DOCX, MAX_DOCUMENTS, MAX_FILE_BYTES, sniffType } from "./limits";
+import { DOCX, MAX_DOCUMENTS, MAX_FILE_BYTES, MAX_STORAGE_BYTES, sniffType } from "./limits";
 import { deleteFiles, putFile } from "./storage";
+import { spend } from "./usage";
 import { currentVersion, liveVersion } from "./versions";
 
-export class UserError extends Error {}
+import { UserError } from "./errors";
+export { UserError };
 
 /** Processing runs after the response; if the server stopped mid-way, don't leave a file "Reading" forever. */
 async function expireStuck(userId: string) {
@@ -70,6 +72,11 @@ export async function createUpload(userId: string, input: UploadInput) {
     const count = await db.document.count({ where: { userId } });
     if (count >= MAX_DOCUMENTS) throw new UserError(`You can keep up to ${MAX_DOCUMENTS} documents for now. Delete one to add another.`);
   }
+  const stored = (await db.documentVersion.aggregate({ where: { userId }, _sum: { sizeBytes: true } }))._sum.sizeBytes ?? 0;
+  if (stored + file.size > MAX_STORAGE_BYTES) {
+    throw new UserError(`Your files take up ${Math.ceil(stored / 1024 / 1024)} MB of the ${MAX_STORAGE_BYTES / 1024 / 1024} MB you can keep for now. Delete a document to make room.`);
+  }
+  await spend(userId, "upload");
   const isNew = !documentId;
   documentId ??= randomUUID();
 
@@ -140,6 +147,7 @@ export async function deleteAllData(userId: string) {
     db.document.deleteMany({ where: { userId } }),
     db.question.deleteMany({ where: { userId } }),
     db.deletionReceipt.deleteMany({ where: { userId } }),
+    db.usageEvent.deleteMany({ where: { userId } }),
   ]);
   await deleteFiles(versions.map((v) => v.fileKey));
 }

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
+import { DAILY_LIMITS } from "@/lib/limits";
 
 export const metadata = { title: "Your data" };
 
@@ -22,8 +23,9 @@ function Row({ title, children, action }: { title: string; children: React.React
   );
 }
 
-export default async function DataPage() {
+export default async function DataPage({ searchParams }: { searchParams: Promise<{ limit?: string }> }) {
   const userId = await requireUserId();
+  const exportLimited = (await searchParams).limit === "export";
   const receipts = await db.deletionReceipt.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 20 });
   return (
     <Page>
@@ -54,8 +56,13 @@ export default async function DataPage() {
             </div>
           )}
         </div>
-        <Row title="Download your data" action={<Button variant="outline" size="xl" asChild><a href="/api/account/export" download><Download />Download</a></Button>}>
+        <Row title="Download your data" action={<Button variant="outline" size="xl" asChild><a href="/api/account/export"><Download />Download</a></Button>}>
           Every file you added, plus your overviews, answers and receipts, in one zip.
+          {exportLimited && (
+            <p role="status" className="mt-1 font-medium text-foreground">
+              You&apos;ve downloaded your data {DAILY_LIMITS.export} times in the last day, the limit for now. Please try again tomorrow.
+            </p>
+          )}
         </Row>
         <Row title="Delete everything" action={<DeleteAccount />}>Your account, every document and every answer. This can&apos;t be undone.</Row>
       </div>

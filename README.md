@@ -59,7 +59,7 @@ npm run lint
 
 ## How it works
 
-- **Upload** (`POST /api/documents`): checks the type (PDF or .docx), size (5 MB) and the 20-document limit, stores the original, and creates a version that is still processing.
+- **Upload** (`POST /api/documents`): checks the type (PDF or .docx), size (4 MB), the 20-document and 100 MB storage limits, and the daily upload limit, stores the original, and creates a version that is still processing.
 - **Processing** (`src/lib/processing`):
   1. Extract the text. PDFs are read page by page with unpdf; Word files keep their headings via mammoth.
   2. Reject scans and files over 50 pages.

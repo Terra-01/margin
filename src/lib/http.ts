@@ -2,7 +2,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { getUserId } from "./auth";
-import { UserError } from "./documents";
+import { UserError } from "./errors";
 
 /** Wraps a route handler: 401 when signed out, friendly 400 for user errors, logged 500 otherwise. */
 export function withUser<C>(handler: (userId: string, req: Request, ctx: C) => Promise<Response>) {
