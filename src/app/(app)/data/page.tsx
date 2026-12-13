@@ -35,14 +35,14 @@ function Row({ icon: Icon, title, children, action, below, danger }: { icon: Luc
   );
 }
 
-export default async function DataPage({ searchParams }: { searchParams: Promise<{ limit?: string }> }) {
+export default async function DataPage() {
   const userId = await requireUserId();
-  const [{ limit }, receipts, cost] = await Promise.all([
-    searchParams,
+  const [receipts, cost] = await Promise.all([
     db.deletionReceipt.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 20 }),
     actionCost(userId, "export"),
   ]);
-  const exportLimited = limit === "export" || cost.usedUp;
+  // Only today's real count decides: a stale ?limit=export (Back, a bookmark) must never block a download.
+  const exportLimited = !!cost.usedUp;
   return (
     <Page>
       <PageTitle title="Your data" sub="Only you can see your documents. I don't learn from them, and nor does anyone else." />

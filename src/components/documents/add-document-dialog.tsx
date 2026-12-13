@@ -132,7 +132,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
     try {
       const r = await fetch("/api/documents", { method: "POST", body: form });
       ok = r.ok;
-      d = r.status >= 500 ? { error: "I couldn't add it. That's on my side, and nothing was changed. Please try again." } : await r.json();
+      d = r.status >= 500 ? { error: "I couldn't add it. That's on my side, and nothing was changed. Please try again." } : await r.json().catch(() => ({}));
     } catch {
       d = { error: "I couldn't add it. Check your connection, then try again." };
     }

@@ -36,10 +36,8 @@ export default async function AnswerPage({ params }: PageProps<"/ask/[id]">) {
   // Each cited change's own name, so its parts are never labelled as pages of the document it changes.
   const changeNames = Object.fromEntries(versionRows.filter((v) => v.role === "amendment").map((v) => [v.id, changeName(v.label, v.fileName)]));
   const changes: DocChanges = {};
-  for (const c of changeRows) {
-    const first = await db.passage.findFirst({ where: { userId, versionId: c.id }, orderBy: { index: "asc" }, select: { id: true } });
-    (changes[c.documentId] ??= []).push({ versionId: c.id, label: versionLabel(c), firstPartId: first?.id ?? null });
-  }
+  const firsts = await Promise.all(changeRows.map((c) => db.passage.findFirst({ where: { userId, versionId: c.id }, orderBy: { index: "asc" }, select: { id: true } })));
+  changeRows.forEach((c, i) => (changes[c.documentId] ??= []).push({ versionId: c.id, label: versionLabel(c), firstPartId: firsts[i]?.id ?? null }));
   const ready = docs.filter((d) => d.status === "ready").map((d) => ({ id: d.id, title: d.title, kind: d.kind }));
   return (
     <Page className="min-h-[calc(100dvh-var(--bottom-nav-h)-4.5rem)] pb-0 md:min-h-dvh md:pb-0">
