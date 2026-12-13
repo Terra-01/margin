@@ -26,6 +26,11 @@ export function splitSentences(text: string): string[] {
 }
 
 const STOP = new Set("the a an and or of to in on for with by at is are be was were this that it as from your you our we any all not may will shall".split(" "));
+/** Plain words, for Postgres full-text search: it stems them itself, the same way it stemmed the documents. */
+export function words(text: string): string[] {
+  return (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w));
+}
+/** Words with plural endings cut, for the offline stand-in. Never feed these to to_tsquery: "fees" becomes "fe". */
 export function keywords(text: string): string[] {
-  return (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/(ies|es|s)$/, (m) => (m === "ies" ? "y" : "")));
+  return words(text).map((w) => w.replace(/(ies|es|s)$/, (m) => (m === "ies" ? "y" : "")));
 }

@@ -12,6 +12,13 @@ export function currentVersion<T extends V>(versions: T[]): T | undefined {
   return [...versions].filter((v) => v.role !== "amendment").sort((a, b) => b.number - a.number)[0];
 }
 
+/** The main version answers come from right now: the current one once it's read, else the older one still in use. */
+export function liveVersion<T extends V>(versions: T[]): T | undefined {
+  const cur = currentVersion(versions);
+  if (cur?.status === "ready") return cur;
+  return versions.filter((v) => v.role !== "amendment" && v.active && v.status === "ready").sort((a, b) => b.number - a.number)[0];
+}
+
 /** Ready amendments that still apply on top of the current version. */
 export function activeAmendments<T extends V>(versions: T[]): T[] {
   return versions.filter((v) => v.role === "amendment" && v.active && v.status === "ready");

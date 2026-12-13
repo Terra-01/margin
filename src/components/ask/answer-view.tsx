@@ -15,7 +15,8 @@ import { RelatedRow } from "./related-row";
 const label = (s: Source) => chipLabel(s.documentTitle, s.kind, s.page, s.heading);
 const STATE = { searched: "Searched every page", reading: "Still being read", unreadable: "Couldn't read" };
 
-export function AnswerView({ payload }: { payload: AnswerPayload }) {
+/** `inUse`: ids of the versions answers use today, so an old answer never calls a replaced version current. */
+export function AnswerView({ payload, inUse }: { payload: AnswerPayload; inUse: Set<string> }) {
   if (payload.status === "source_deleted")
     return (
       <EmptyState icon={FileX} title="The document behind this answer was deleted.">
@@ -80,7 +81,7 @@ export function AnswerView({ payload }: { payload: AnswerPayload }) {
   for (const s of Object.values(sources)) {
     const d = usedDocs.get(s.documentId) ?? { title: s.documentTitle, changes: new Set<string>() };
     if (s.isAmendment) d.changes.add(s.version === "Amendment" ? "an amendment" : `the amendment “${s.version}”`);
-    else d.current = `${s.version} (current)`;
+    else d.current = !s.versionId ? s.version : inUse.has(s.versionId) ? `${s.version} (current)` : `${s.version} (since replaced)`;
     usedDocs.set(s.documentId, d);
   }
   const copyText = [

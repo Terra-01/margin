@@ -4,7 +4,7 @@ import type { DocKind, Prisma } from "@/generated/prisma/client";
 import { db } from "./db";
 import { DOCX, MAX_DOCUMENTS, MAX_FILE_BYTES, sniffType } from "./limits";
 import { deleteFiles, putFile } from "./storage";
-import { currentVersion } from "./versions";
+import { currentVersion, liveVersion } from "./versions";
 
 export class UserError extends Error {}
 
@@ -24,7 +24,8 @@ export async function listDocuments(userId: string) {
     include: { versions: { orderBy: { number: "desc" } } },
   });
   return docs.map((d) => {
-    const cur = currentVersion(d.versions);
+    // A newer copy still being read (or one that failed) doesn't stop the older one answering.
+    const cur = liveVersion(d.versions) ?? currentVersion(d.versions);
     const amendments = d.versions.filter((v) => v.role === "amendment" && v.active).length;
     return {
       id: d.id,
@@ -106,7 +107,7 @@ export async function deleteDocument(userId: string, id: string) {
     "Removed its overview and everything used to search it",
     cited.length ? `Removed it from ${cited.length} past answer${cited.length === 1 ? "" : "s"}. They now say “source deleted”.` : "No past answers used it",
   ];
-  const receipt = await db.$transaction(async (tx) => {
+  const { receipt, fileKeys } = await db.$transaction(async (tx) => {
     await tx.question.updateMany({
       where: { id: { in: cited.map((q) => q.id) } },
       data: { status: "source_deleted", answer: { status: "source_deleted" } as Prisma.InputJsonValue },
@@ -122,20 +123,23 @@ export async function deleteDocument(userId: string, id: string) {
         },
       });
     }
-    await tx.document.delete({ where: { id: doc.id } });
-    return tx.deletionReceipt.create({ data: { userId, title: doc.title, items } });
+    // Read the files here, not from `doc`: a version uploaded since then is deleted with the document too.
+    const fileKeys = (await tx.documentVersion.findMany({ where: { documentId: doc.id, userId }, select: { fileKey: true } })).map((v) => v.fileKey);
+    await tx.document.delete({ where: { id: doc.id, userId } });
+    return { receipt: await tx.deletionReceipt.create({ data: { userId, title: doc.title, items } }), fileKeys };
   });
-  await deleteFiles(doc.versions.map((v) => v.fileKey));
+  await deleteFiles(fileKeys);
   return receipt;
 }
 
 /** Everything the user has, gone. */
 export async function deleteAllData(userId: string) {
   const versions = await db.documentVersion.findMany({ where: { userId }, select: { fileKey: true } });
-  await deleteFiles(versions.map((v) => v.fileKey));
+  // Rows first, then files, so a failure never leaves documents pointing at files that are gone.
   await db.$transaction([
     db.document.deleteMany({ where: { userId } }),
     db.question.deleteMany({ where: { userId } }),
     db.deletionReceipt.deleteMany({ where: { userId } }),
   ]);
+  await deleteFiles(versions.map((v) => v.fileKey));
 }

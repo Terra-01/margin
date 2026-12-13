@@ -19,7 +19,7 @@ import { getDocument } from "@/lib/documents";
 import { KIND_LABEL, type Kind } from "@/lib/domain/kinds";
 import type { Overview } from "@/lib/processing/process";
 import { cn } from "@/lib/utils";
-import { activeAmendments, currentVersion, versionLabel } from "@/lib/versions";
+import { activeAmendments, currentVersion, liveVersion, versionLabel } from "@/lib/versions";
 import { pages } from "@/lib/ui/labels";
 
 const TINT: Record<Kind, string> = {
@@ -41,7 +41,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
   const kind = doc.kind as Kind;
   const cur = currentVersion(doc.versions);
   if (!cur) notFound();
-  const shown = cur.status === "ready" ? cur : doc.versions.find((v) => v.role !== "amendment" && v.status === "ready" && v.active);
+  const shown = liveVersion(doc.versions);
   const amendments = activeAmendments(doc.versions);
   const onVersions = tab === "versions";
 

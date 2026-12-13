@@ -2,7 +2,7 @@ import "server-only";
 import { Prisma } from "@/generated/prisma/client";
 import { ai } from "../ai";
 import { db } from "../db";
-import { keywords } from "../domain/text";
+import { words } from "../domain/text";
 import { fuse } from "../domain/rank";
 import { toVector } from "../vector";
 
@@ -19,7 +19,7 @@ export async function retrieve(userId: string, question: string, scopeDocumentId
   const byMeaning = await db.$queryRaw<{ id: string }[]>`SELECT p."id" ${base} AND p."embedding" IS NOT NULL
     ORDER BY p."embedding" <=> ${toVector(qv)}::vector LIMIT 24`;
 
-  const terms = [...new Set(keywords(question))].slice(0, 12);
+  const terms = [...new Set(words(question))].slice(0, 12);
   const byWords = terms.length
     ? await db.$queryRaw<{ id: string }[]>`SELECT p."id" ${base} AND p."tsv" @@ to_tsquery('english', ${terms.join(" | ")})
         ORDER BY ts_rank(p."tsv", to_tsquery('english', ${terms.join(" | ")})) DESC LIMIT 24`

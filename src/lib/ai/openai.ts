@@ -34,6 +34,6 @@ export function openaiAI(): AI {
       parse<AnswerDraft>(answerInstructions, `Question: ${question}\n\n${passagesBlock(passages)}`, AnswerDraft, "answer"),
     overview: (doc, passages) =>
       parse<OverviewDraft>(overviewInstructions, `Document: ${doc.title} (${doc.kind})\n\n${passagesBlock(passages)}`, OverviewDraft, "overview"),
-    explain: (text) => parse<Explanation>(explainInstructions, `Passage:\n${text}`, Explanation, "explanation"),
+    explain: (text) => parse<Explanation>(explainInstructions, `<passage>\n${text.replace(/<\/?passage/gi, "‹passage")}\n</passage>`, Explanation, "explanation"),
   };
 }

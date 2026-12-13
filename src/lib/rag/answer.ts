@@ -5,12 +5,14 @@ import type { AnswerDraft } from "../ai/types";
 import { db } from "../db";
 import { quoteIsInPassage, splitSentences } from "../domain/text";
 import { env } from "../env";
-import { currentVersion, versionLabel, versionNote } from "../versions";
+import { currentVersion, liveVersion, versionLabel, versionNote } from "../versions";
 import { retrieve, type Retrieved } from "./retrieve";
 
 export type Source = {
   passageId: string; documentId: string; documentTitle: string; kind: string;
   page: number | null; heading: string | null; version: string; isAmendment: boolean; quote: string;
+  /** Missing on answers saved before it was added. */
+  versionId?: string;
 };
 export type AnswerPayload =
   | { status: "source_deleted" }
@@ -26,6 +28,13 @@ export type AnswerPayload =
       engine: "openai" | "offline";
     };
 
+/** A short quote from a passage, checked word for word like every other quote; null if none passes. */
+function excerpt(text: string): string | null {
+  const cut = text.length > 200 ? text.slice(0, text.lastIndexOf(" ", 200)) : text;
+  const sentences = splitSentences(text);
+  return [sentences.find((s) => s.split(" ").length >= 5), sentences[0], cut].find((q) => q && quoteIsInPassage(q, text)) ?? null;
+}
+
 const toAI = (p: Retrieved): PassageForAI => ({
   id: p.id, documentTitle: p.document.title, kind: p.document.kind, page: p.page, heading: p.heading, versionNote: versionNote(p.version), text: p.text,
 });
@@ -37,7 +46,7 @@ export async function answerQuestion(userId: string, question: string, scopeDocu
     db.document.findMany({ where: { userId, ...(scopeDocumentId ? { id: scopeDocumentId } : {}) }, include: { versions: true } }),
   ]);
   const searched = docs.map((d) => {
-    const s = currentVersion(d.versions)?.status;
+    const s = (liveVersion(d.versions) ?? currentVersion(d.versions))?.status;
     return { documentId: d.id, title: d.title, kind: d.kind, state: (s === "ready" ? "searched" : s === "failed" ? "unreadable" : "reading") as "searched" | "reading" | "unreadable" };
   });
 
@@ -61,9 +70,11 @@ export async function answerQuestion(userId: string, question: string, scopeDocu
   // Only warn about a disagreement the answer itself relies on, never one about something else.
   const cited = new Set(claims.flatMap((c) => c.citations.map((ci) => ci.passageId)));
   const c = draft?.conflict;
-  const conflict = answered && c && byId.has(c.appliesPassageId) && byId.has(c.replacedPassageId) && (cited.has(c.appliesPassageId) || cited.has(c.replacedPassageId)) ? c : null;
+  const conflictQuotes = c && byId.has(c.appliesPassageId) && byId.has(c.replacedPassageId) ? [excerpt(byId.get(c.appliesPassageId)!.text), excerpt(byId.get(c.replacedPassageId)!.text)] : [];
+  const conflict = answered && c && conflictQuotes.every(Boolean) && (cited.has(c.appliesPassageId) || cited.has(c.replacedPassageId)) ? c : null;
   const top = passages[0];
-  const closest = !answered && top ? { passageId: top.id, quote: splitSentences(top.text).find((s) => s.split(" ").length >= 5) ?? top.text.slice(0, 200) } : null;
+  const topQuote = !answered && top ? excerpt(top.text) : null;
+  const closest = top && topQuote ? { passageId: top.id, quote: topQuote } : null;
 
   const sources: Record<string, Source> = {};
   const addSource = (id: string, quote: string) => {
@@ -71,14 +82,14 @@ export async function answerQuestion(userId: string, question: string, scopeDocu
     if (!p || sources[id]) return;
     sources[id] = {
       passageId: id, documentId: p.documentId, documentTitle: p.document.title, kind: p.document.kind,
-      page: p.page, heading: p.heading, version: versionLabel(p.version), isAmendment: p.version.role === "amendment", quote,
+      page: p.page, heading: p.heading, version: versionLabel(p.version), versionId: p.versionId, isAmendment: p.version.role === "amendment", quote,
     };
   };
   claims.forEach((c) => c.citations.forEach((ci) => addSource(ci.passageId, ci.quote)));
   related.forEach((r) => addSource(r.passageId, r.quote));
   if (conflict) {
-    addSource(conflict.appliesPassageId, splitSentences(byId.get(conflict.appliesPassageId)!.text)[0]);
-    addSource(conflict.replacedPassageId, splitSentences(byId.get(conflict.replacedPassageId)!.text)[0]);
+    addSource(conflict.appliesPassageId, conflictQuotes[0]!);
+    addSource(conflict.replacedPassageId, conflictQuotes[1]!);
   }
   if (closest) addSource(closest.passageId, closest.quote);
 

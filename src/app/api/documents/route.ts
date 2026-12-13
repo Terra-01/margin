@@ -22,6 +22,6 @@ export const POST = withUser(async (userId, req) => {
   const fields = Fields.safeParse(Object.fromEntries([...form.entries()].filter(([k, v]) => k !== "file" && v !== "")));
   if (!fields.success) throw new UserError("Some details about the file were missing.");
   const { documentId, versionId } = await createUpload(userId, { file, ...fields.data });
-  after(() => processVersion(versionId));
+  after(() => processVersion(userId, versionId));
   return NextResponse.json({ documentId, versionId });
 });
