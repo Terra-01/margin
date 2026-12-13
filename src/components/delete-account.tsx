@@ -40,7 +40,7 @@ export function DeleteAccount() {
           <Input id="confirm-account" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" className="h-11" />
         </div>
         <DialogFooter className="gap-2 sm:gap-2">
-          <Button size="xl" className="bg-destructive text-white hover:bg-destructive/90" disabled={typed.trim().toLowerCase() !== PHRASE || busy} onClick={run}>
+          <Button size="xl" variant="destructive-solid" disabled={typed.trim().toLowerCase() !== PHRASE || busy} onClick={run}>
             {busy && <LoaderCircle className="animate-spin" />}Delete everything
           </Button>
         </DialogFooter>

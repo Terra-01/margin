@@ -2,6 +2,8 @@ import { BookOpen, FileText, Handshake, House, ShieldCheck, type LucideIcon } fr
 import type { Kind } from "@/lib/domain/kinds";
 import { cn } from "@/lib/utils";
 
+/** Each kind in Calwyn's group tints: lease blue, insurance green, contract amber, handbook violet, other grey. The
+ *  tile is the tint with its ink; the dot is the ink alone. */
 export const KIND_STYLE: Record<Kind, { icon: LucideIcon; tile: string; dot: string }> = {
   lease: { icon: House, tile: "bg-kind-lease-tint text-kind-lease", dot: "bg-kind-lease" },
   insurance: { icon: ShieldCheck, tile: "bg-kind-insurance-tint text-kind-insurance", dot: "bg-kind-insurance" },
@@ -15,7 +17,7 @@ const asKind = (k: string): Kind => (k in KIND_STYLE ? (k as Kind) : "other");
 export function KindTile({ kind, size = "md", className }: { kind: string; size?: "sm" | "md" | "lg"; className?: string }) {
   const s = KIND_STYLE[asKind(kind)];
   const Icon = s.icon;
-  const box = { sm: "size-8 rounded-lg [&_svg]:size-4", md: "size-11 rounded-xl [&_svg]:size-5", lg: "size-14 rounded-2xl [&_svg]:size-6" }[size];
+  const box = { sm: "size-8 rounded-md [&_svg]:size-4", md: "size-10 rounded-row [&_svg]:size-[18px]", lg: "size-12 rounded-xl [&_svg]:size-[22px]" }[size];
   return (
     <span aria-hidden className={cn("grid shrink-0 place-items-center", box, s.tile, className)}>
       <Icon strokeWidth={1.8} />

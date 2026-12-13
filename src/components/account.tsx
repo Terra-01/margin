@@ -1,13 +1,14 @@
 import { UserButton } from "@clerk/nextjs";
 import { env } from "@/lib/env";
 
-/** Clerk's account menu when configured; a plain label for the local dev user otherwise. */
+/** Who is signed in: Clerk's avatar and menu when configured; a quiet initial for the local dev user otherwise. People
+ *  are flat round initials, ink 2 on deep (Calwyn). */
 export function Account() {
   if (env.clerk) return <UserButton />;
   return (
-    <span className="flex items-center gap-2.5 text-sm">
-      <span aria-hidden className="grid size-8 place-items-center rounded-full bg-muted font-semibold">D</span>
-      <span className="text-muted-foreground">Local dev user</span>
-    </span>
+    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-deep text-[11.5px] font-medium text-ink-soft">D</span>
   );
 }
+
+/** The account's name as the sidebar's foot says it. */
+export const accountName = () => (env.clerk ? "Your account" : "Local dev user");

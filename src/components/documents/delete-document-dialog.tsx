@@ -51,7 +51,7 @@ export function DeleteDocumentDialog({ documentId, title, versionCount, open, on
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <DialogFooter className="gap-2 sm:gap-2">
           <Button variant="outline" size="xl" onClick={() => onOpenChange(false)}>Keep it</Button>
-          <Button size="xl" className="bg-destructive text-white hover:bg-destructive/90" disabled={!matches || busy} onClick={remove}>
+          <Button size="xl" variant="destructive-solid" disabled={!matches || busy} onClick={remove}>
             {busy && <LoaderCircle className="animate-spin" />}Delete forever
           </Button>
         </DialogFooter>

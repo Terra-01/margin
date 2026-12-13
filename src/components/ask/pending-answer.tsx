@@ -21,7 +21,7 @@ export function PendingAnswer({ question }: { question: string }) {
   }, []);
   const current = STEPS.filter((s) => elapsed >= s.at).length - 1;
   return (
-    <div className="fixed inset-x-0 top-14 bottom-(--bottom-nav-h) z-20 overflow-y-auto bg-background md:top-0 md:bottom-0 md:left-64">
+    <div className="fixed inset-x-0 top-14 bottom-(--bottom-nav-h) z-20 overflow-y-auto bg-background md:top-0 md:bottom-0 md:left-(--sidebar-w)">
       <Page>
         <p className="max-w-[85%] self-end rounded-3xl rounded-br-md bg-muted px-4 py-3 text-pretty">{question}</p>
         <ol aria-live="polite" className="flex flex-col gap-3">
