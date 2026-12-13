@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, ExternalLink, FilePen, Files, FileX, MessageCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, FilePen, Files, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { QuestionButton } from "@/components/ask/question-button";
@@ -12,6 +12,7 @@ import { ProcessingRefresher } from "@/components/documents/processing-refresher
 import { uploadsToday } from "@/components/documents/uploads-used";
 import { SOFT_ROW } from "@/components/documents/soft-row";
 import { shortDay } from "@/components/documents/words";
+import { Art } from "@/components/art";
 import { EmptyState } from "@/components/empty-state";
 import { KindDot } from "@/components/kind";
 import { Page, PageTitle } from "@/components/page";
@@ -78,8 +79,7 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
       {!shown && cur.status === "processing" && <ProcessingCard stage={cur.stage} title={doc.title} />}
       {!shown && cur.status === "failed" && (
         <EmptyState
-          icon={FileX}
-          tone="warning"
+          art={<Art name="couldnt-read" decorative className="w-[168px] max-md:w-[136px]" sizes="168px" />}
           title="I couldn't read this one."
           actions={
             <>

@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
+import { Art } from "@/components/art";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { FocusBoxButton } from "./focus-box-button";
@@ -8,8 +9,9 @@ import { HomeSection } from "./home-section";
 type Step = { title: string; line: string; done: boolean; action: React.ReactNode };
 
 /** The first run, in three steps that tick themselves from what already exists. Gone once all three are done.
- *  `docId`: the document to read (a ready one if there is one); `readyNow`: whether any document is ready to ask. */
-export function GettingStarted({ docId, readyNow, asked, boxShown }: { docId: string | null; readyNow: boolean; asked: boolean; boxShown: boolean }) {
+ *  `docId`: the document to read (a ready one if there is one); `readyNow`: whether any document is ready to ask;
+ *  `art`: show the three-steps picture (off when Home already shows another). */
+export function GettingStarted({ docId, readyNow, asked, boxShown, art = true }: { docId: string | null; readyNow: boolean; asked: boolean; boxShown: boolean; art?: boolean }) {
   const steps: Omit<Step, "action">[] = [
     { title: "Add your first document", line: "A lease, an insurance policy or a contract. PDF or Word.", done: !!docId },
     {
@@ -36,6 +38,7 @@ export function GettingStarted({ docId, readyNow, asked, boxShown }: { docId: st
 
   return (
     <HomeSection title="Getting started" meta={`${done} of 3 done`}>
+      {art && <Art name="home-start" decorative className="mx-auto my-2 w-[264px] max-md:w-[176px]" sizes="264px" />}
       <ol className="flex flex-col">
         {steps.map((s, i) => (
           <li key={s.title} aria-current={i === current ? "step" : undefined} className="flex flex-col gap-3 border-b border-hair py-4 last:border-b-0 sm:flex-row sm:items-center">

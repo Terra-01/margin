@@ -1,5 +1,6 @@
-import { Eye, FileX, Info, Layers, Plus, Scale, SearchX } from "lucide-react";
+import { Eye, FileX, Info, Layers, Plus, Scale } from "lucide-react";
 import Link from "next/link";
+import { Art } from "@/components/art";
 import { EmptyState } from "@/components/empty-state";
 import { KindDot } from "@/components/kind";
 import { CitationChip } from "@/components/sources/citation-chip";
@@ -40,7 +41,7 @@ export function AnswerView({ payload, inUse, changes = {} }: { payload: AnswerPa
     return (
       <div className="flex flex-col gap-6">
         <EmptyState
-          icon={SearchX}
+          art={<Art name="answer-not-found" decorative className="w-[168px] max-md:w-[136px]" sizes="168px" />}
           title="I couldn't find this in your documents."
           className="py-6 md:py-8"
           actions={<Button size="xl" variant="outline" asChild><Link href="/documents?add=1"><Plus />Add a document</Link></Button>}

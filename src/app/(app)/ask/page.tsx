@@ -1,5 +1,6 @@
 import { ChevronRight, CircleCheck, FileWarning, FileX, Scale, SearchX, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { Art } from "@/components/art";
 import { AskComposer } from "@/components/ask/ask-composer";
 import { GettingStarted } from "@/components/ask/getting-started";
 import { HomeSection } from "@/components/ask/home-section";
@@ -37,6 +38,7 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
   const suggestions = (scoped ? [scoped] : ready).flatMap((d) => d.questions.slice(0, scoped ? 3 : 1).map((q) => ({ q, d }))).slice(0, 4);
   const boxShown = docs.length > 0;
   const unreadable = docs.filter((d) => d.status === "failed");
+  const outOfQuestions = boxShown && !!cost.usedUp;
 
   return (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 px-5 pt-8 pb-12 md:pt-16">
@@ -50,9 +52,10 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
           </p>
         </header>
         {boxShown && <AskComposer docs={ready.map((d) => ({ id: d.id, title: d.title, kind: d.kind }))} defaultScope={scoped?.id ?? null} cost={cost} />}
+        {outOfQuestions && <Art name="limit-reached" decorative className="mx-auto w-[200px] max-md:w-[160px]" sizes="200px" />}
       </div>
 
-      <GettingStarted docId={(ready[0] ?? docs[0])?.id ?? null} readyNow={ready.length > 0} asked={recent.length > 0} boxShown={boxShown} />
+      <GettingStarted docId={(ready[0] ?? docs[0])?.id ?? null} readyNow={ready.length > 0} asked={recent.length > 0} boxShown={boxShown} art={!outOfQuestions} />
 
       {unreadable.length > 0 && (
         <HomeSection title="Needs you">

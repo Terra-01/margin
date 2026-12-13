@@ -3,6 +3,7 @@ import { Lock, TextQuote, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Art } from "@/components/art";
 import { Brand } from "@/components/brand";
 import { KindDot } from "@/components/kind";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,7 @@ export default async function Welcome() {
               <Button size="xl" asChild><Link href="/documents">Continue (local development)</Link></Button>
             )}
           </div>
+          <Art name="landing-hero" preload className="mt-10 w-full max-w-[300px] md:mt-14 md:max-w-[440px]" sizes="(max-width: 767px) 300px, 440px" />
         </section>
 
         {/* What an answer looks like: the question, the answer with its page, and the exact words in yellow. */}

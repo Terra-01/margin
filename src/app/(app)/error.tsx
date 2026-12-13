@@ -1,8 +1,9 @@
 "use client";
-import { RotateCw, Unplug } from "lucide-react";
+import { RotateCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { Art } from "@/components/art";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 
@@ -14,7 +15,7 @@ export default function AppError({ error, retry }: { error: unknown; retry: () =
   return (
     <div className="flex min-h-[70dvh] items-center justify-center px-4">
       <EmptyState
-        icon={Unplug}
+        art={<Art name="error" decorative className="w-[168px] max-md:w-[136px]" sizes="168px" />}
         as="h1"
         title="This didn't load."
         actions={

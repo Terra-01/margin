@@ -1,4 +1,5 @@
 import { Download, ReceiptText, Sparkles, SunMoon, Trash2, type LucideIcon } from "lucide-react";
+import { Art, ART_PLATE } from "@/components/art";
 import { actionCost } from "@/components/ask/question-cost";
 import { DeleteAccount } from "@/components/delete-account";
 import { ReceiptRow } from "@/components/documents/receipt";
@@ -45,6 +46,12 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
   return (
     <Page>
       <PageTitle title="Your data" sub="Only you can see your documents. I don't learn from them, and nor does anyone else." />
+      {/* One picture per page: the limit's own, when downloads are used up. */}
+      {!exportLimited && (
+        <div className={cn("flex justify-center rounded-card bg-panel px-6 py-5 ring-1 ring-hair max-md:py-3", ART_PLATE)}>
+          <Art name="your-data" className="w-[240px] max-md:w-[152px]" sizes="240px" />
+        </div>
+      )}
       <div className="flex flex-col divide-y divide-hair border-y border-hair">
         <Row icon={SunMoon} title="Appearance" action={<ThemeToggle withLabels />}>Light, dark, or the same as your device.</Row>
         <Row icon={Sparkles} title="What I send to answer you">
@@ -70,9 +77,10 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
         <Row icon={Download} title="Download your data" action={<Button variant="outline" size="xl" asChild><a href="/api/account/export"><Download />Download</a></Button>}>
           Every file you added, with its summary, your answers and your receipts, in one zip.{!exportLimited && ` ${cost.text}`}
           {exportLimited && (
-            <p role="status" className="mt-2 rounded-row bg-amber-wash px-3 py-2 font-medium text-amber-ink">
-              {usedUp("export")}
-            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-row bg-amber-wash px-3 py-2">
+              <Art name="limit-reached" decorative className="w-[140px] max-md:w-[120px]" sizes="140px" />
+              <p role="status" className="min-w-0 flex-[1_1_12rem] font-medium text-amber-ink">{usedUp("export")}</p>
+            </div>
           )}
         </Row>
         <Row icon={Trash2} danger title="Delete everything" action={<DeleteAccount />}>Your account, every document and every answer. This can&apos;t be undone.</Row>

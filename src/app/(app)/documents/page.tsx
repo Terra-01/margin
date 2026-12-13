@@ -6,6 +6,7 @@ import { ProcessingRefresher } from "@/components/documents/processing-refresher
 import { DeletedBanner } from "@/components/documents/receipt";
 import { uploadsToday } from "@/components/documents/uploads-used";
 import { SOFT_ROW, SOFT_ROW_PRESS } from "@/components/documents/soft-row";
+import { Art } from "@/components/art";
 import { EmptyState } from "@/components/empty-state";
 import { KIND_STYLE, KindTile } from "@/components/kind";
 import { Page, PageTitle } from "@/components/page";
@@ -45,7 +46,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
       {receipt && <DeletedBanner receipt={{ id: receipt.id, title: receipt.title, items: receipt.items as string[], createdAt: receipt.createdAt.toISOString() }} aiProvider={env.openai} />}
       {reading > 0 && <ProcessingRefresher />}
       {docs.length === 0 ? (
-        <EmptyState icon={FolderOpen} title="Start with the document you worry about most." actions={<AddDocumentButton autoOpen={sp.add === "1"} uploadsUsed={uploadsUsed} />}>
+        <EmptyState art={<Art name="documents-empty" className="w-[168px] max-md:w-[136px]" sizes="168px" />} title="Start with the document you worry about most." actions={<AddDocumentButton autoOpen={sp.add === "1"} uploadsUsed={uploadsUsed} />}>
           A lease or an insurance policy is a good first one. I&apos;ll read it, write a short summary, and answer your questions.
         </EmptyState>
       ) : (

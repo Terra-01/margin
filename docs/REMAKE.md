@@ -20,6 +20,7 @@ Source of truth: `Calwyn/docs/DESIGN-SYSTEM.md`, `Calwyn/src/app/globals.css` (t
 - Motion: `--c-ease-out cubic-bezier(0.23,1,0.32,1)`, menus 180ms, dialogs 220ms, sheets 340ms on the drawer curve, nothing over 300ms except sheets, only transform and opacity, full reduced-motion support. No route or mount animations.
 - Icons: Lucide, stroke 1.8, 15-16px. Empty states: one ink line drawing, one heading, one line, one ink button.
 - Not copied: Billu (Calwyn's mascot) and Calwyn's paintings. Margin is its own product.
+- Illustrations (chosen 2026-12-13 from docs/art-directions): flat editorial with grain. Bold simple shapes, ink plus soft sage and blue tints and one highlighter-yellow accent, fine print grain, transparent background, objects only (no people, no text). Files in public/art with MANIFEST.md (prompts and placements). At most one per screen, never above the page title, rendered with next/image.
 
 ### Margin's own meanings inside Calwyn's look
 - Yellow `mark.quote` stays: it is how a person sees the exact words an answer came from.

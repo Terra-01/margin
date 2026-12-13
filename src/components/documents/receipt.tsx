@@ -2,6 +2,7 @@
 import { Check, ChevronRight, Clock, ReceiptText, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Art } from "@/components/art";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -28,6 +29,7 @@ export function ReceiptDialog({ receipt, open, onOpenChange, aiProvider }: { rec
           <DialogTitle>“{receipt.title}” is gone.</DialogTitle>
           <DialogDescription>Receipt · Deleted {day(receipt.createdAt)} at {time(receipt.createdAt)}</DialogDescription>
         </DialogHeader>
+        <Art name="deleted-gone" decorative className="w-[128px] max-md:w-[104px]" sizes="128px" />
         <div className="flex flex-col gap-2">
           <h3 className="text-[13px] text-ink-soft">What I removed</h3>
           <ul className="flex flex-col divide-y divide-hair rounded-card bg-panel px-4 ring-1 ring-hair">

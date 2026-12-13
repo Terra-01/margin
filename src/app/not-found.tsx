@@ -1,6 +1,6 @@
-import { SearchX } from "lucide-react";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
+import { Art } from "@/components/art";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 
@@ -13,7 +13,7 @@ export default function NotFound() {
         <Brand />
       </header>
       <main className="flex flex-1 items-center justify-center px-4 pb-16">
-        <EmptyState icon={SearchX} as="h1" title="This page isn't here." actions={<Button size="xl" asChild><Link href="/">Go home</Link></Button>}>
+        <EmptyState art={<Art name="not-found" decorative className="w-[168px] max-md:w-[136px]" sizes="168px" />} as="h1" title="This page isn't here." actions={<Button size="xl" asChild><Link href="/">Go home</Link></Button>}>
           It may have been deleted, or the link is out of date. Nothing else changed.
         </EmptyState>
       </main>
