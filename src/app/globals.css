@@ -570,6 +570,11 @@ mark.quote {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+/* At night, a real highlighter: bright yellow under dark ink (about 12:1), so it never reads as olive */
+.dark mark.quote {
+  background: oklch(0.87 0.15 96);
+  color: oklch(0.218 0.01 88.8);
+}
 
 /* Toasts: the ink pill at the bottom centre, no tone icon (a loading toast keeps its spinner) */
 [data-sonner-toaster] [data-sonner-toast][data-type]:not([data-type="loading"]) [data-icon] {

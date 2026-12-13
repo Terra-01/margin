@@ -1,4 +1,5 @@
 import { Download, ReceiptText, Sparkles, SunMoon, Trash2, type LucideIcon } from "lucide-react";
+import { actionCost } from "@/components/ask/question-cost";
 import { DeleteAccount } from "@/components/delete-account";
 import { ReceiptRow } from "@/components/documents/receipt";
 import { Page, PageTitle } from "@/components/page";
@@ -7,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
-import { DAILY_LIMITS } from "@/lib/limits";
 import { usedUp } from "@/lib/usage";
 import { cn } from "@/lib/utils";
 
@@ -36,17 +36,21 @@ function Row({ icon: Icon, title, children, action, below, danger }: { icon: Luc
 
 export default async function DataPage({ searchParams }: { searchParams: Promise<{ limit?: string }> }) {
   const userId = await requireUserId();
-  const exportLimited = (await searchParams).limit === "export";
-  const receipts = await db.deletionReceipt.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 20 });
+  const [{ limit }, receipts, cost] = await Promise.all([
+    searchParams,
+    db.deletionReceipt.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 20 }),
+    actionCost(userId, "export"),
+  ]);
+  const exportLimited = limit === "export" || cost.usedUp;
   return (
     <Page>
-      <PageTitle title="Your data" sub="Only you can see your documents. They're never used to train AI." />
+      <PageTitle title="Your data" sub="Only you can see your documents. I don't learn from them, and nor does anyone else." />
       <div className="flex flex-col divide-y divide-hair border-y border-hair">
         <Row icon={SunMoon} title="Appearance" action={<ThemeToggle withLabels />}>Light, dark, or the same as your device.</Row>
-        <Row icon={Sparkles} title="What the AI sees">
+        <Row icon={Sparkles} title="What I send to answer you">
           {env.openai
             ? "When you ask something, I send OpenAI only the parts of your documents I need to answer. They never train on them, and they delete them within 30 days."
-            : "The AI isn't connected yet, so I answer in a simple offline mode and nothing leaves this app."}
+            : "Nothing. I'm in a simple offline mode for now, so nothing leaves this app."}
         </Row>
         <Row
           icon={ReceiptText}
@@ -64,7 +68,7 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
           {receipts.length === 0 ? "Nothing deleted yet. When you delete a document, I keep a receipt of what went." : "When you delete a document, I keep a receipt of what went."}
         </Row>
         <Row icon={Download} title="Download your data" action={<Button variant="outline" size="xl" asChild><a href="/api/account/export"><Download />Download</a></Button>}>
-          Every file you added, with its summary, your answers and your receipts, in one zip.{!exportLimited && ` Uses 1 of your ${DAILY_LIMITS.export} downloads today.`}
+          Every file you added, with its summary, your answers and your receipts, in one zip.{!exportLimited && ` ${cost.text}`}
           {exportLimited && (
             <p role="status" className="mt-2 rounded-row bg-amber-wash px-3 py-2 font-medium text-amber-ink">
               {usedUp("export")}

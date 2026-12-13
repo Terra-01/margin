@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Calwyn's empty place (StatePage): a picture, one heading, one line, one ink button, centred on the ground with no
- *  box around it. Until Margin has its own ink drawings, the picture is a Lucide icon in a soft circle. */
+ *  box around it. The heading is Onest, so it never competes with the page's Sentient title above it. Until Margin has its own ink drawings, the picture is a Lucide icon in a soft circle. */
 export function EmptyState({
   icon: Icon, title, children, actions, tone = "muted", as: Heading = "h2", className,
 }: {
@@ -20,7 +20,7 @@ export function EmptyState({
       <span aria-hidden className={cn("grid size-[72px] place-items-center rounded-full", toneCls)}>
         <Icon className="size-8" strokeWidth={1.6} />
       </span>
-      <Heading className="mt-5 font-display text-2xl leading-tight font-medium tracking-[-0.02em] text-balance text-ink md:text-[28px]">{title}</Heading>
+      <Heading className="mt-5 text-[19px] leading-snug font-semibold tracking-[-0.01em] text-balance text-ink md:text-xl">{title}</Heading>
       {children && <div className="mt-2 text-[15px] leading-relaxed text-ink-soft text-pretty md:text-base">{children}</div>}
       {actions && <div className="mt-6 flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">{actions}</div>}
     </section>

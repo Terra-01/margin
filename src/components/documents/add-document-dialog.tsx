@@ -25,9 +25,27 @@ type Fit = Role | "separate";
 const MB = MAX_FILE_BYTES / 1024 / 1024;
 const size = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 
-/** A choice drawn as a card: the whole card is the press, the picked one wears an ink edge. */
+/** A choice drawn as a card: the whole card is the press, the picked one wears Calwyn's blue (a picked state). */
 const OPTION =
-  "flex min-h-11 cursor-pointer items-start gap-3 rounded-row border border-edge bg-raised p-3.5 text-[15px] leading-snug font-normal transition-colors hover:bg-[var(--c-fill)] has-[[data-state=checked]]:border-ink has-[[data-state=checked]]:shadow-[inset_0_0_0_1px_var(--c-ink)]";
+  "flex min-h-11 cursor-pointer items-start gap-3 rounded-row border border-edge bg-raised p-3.5 text-[15px] leading-snug font-normal transition-colors hover:bg-[var(--c-fill)] has-[[data-state=checked]]:border-blue has-[[data-state=checked]]:bg-blue-soft has-[[data-state=checked]]:shadow-[inset_0_0_0_1px_var(--c-blue)]";
+
+/** A side letter and its like change a document; a year or "new" in the name means a newer copy. Otherwise I don't guess. */
+const CHANGE_NAME = /\b(side ?letters?|amendments?|addend(um|a|ums)|variations?|riders?|endorsements?)\b/i;
+const NEWER_NAME = /\b((19|20)\d\d|new|newer|updated?|renew(al|ed)?|latest)\b/i;
+function guessFit(fileName: string): Role | null {
+  const name = fileName.replace(/\.[a-z0-9]+$/i, "").replace(/[_\-.]+/g, " ");
+  if (CHANGE_NAME.test(name)) return "amendment";
+  if (NEWER_NAME.test(name)) return "replacement";
+  return null;
+}
+
+/** The cost before acting, in the one pattern every limit uses. */
+function costLine(used: number) {
+  const limit = DAILY_LIMITS.upload;
+  if (used >= limit) return `You've used all ${limit} of your uploads today. You can add more tomorrow.`;
+  const left = limit - used - 1;
+  return `This uses 1 of your ${limit} uploads today. ${left === 0 ? "It's the last one until tomorrow." : `${left} left.`}`;
+}
 
 const FITS: { v: Fit; t: string; d: string }[] = [
   { v: "replacement", t: "A newer copy", d: "It takes the old one's place in answers. I'll keep the old one for your records." },
@@ -36,7 +54,7 @@ const FITS: { v: Fit; t: string; d: string }[] = [
 ];
 
 /** The one place files are added: new documents, newer copies and changes, and spotting a newer copy of one you have. */
-export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChange }: { target?: Target; trigger?: React.ReactNode; open?: boolean; onOpenChange?: (o: boolean) => void }) {
+export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChange, uploadsUsed = 0 }: { target?: Target; trigger?: React.ReactNode; open?: boolean; onOpenChange?: (o: boolean) => void; uploadsUsed?: number }) {
   const router = useRouter();
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
@@ -45,7 +63,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [match, setMatch] = useState<Match>(null);
-  const [fit, setFit] = useState<Fit>(target?.role ?? "replacement");
+  const [fit, setFit] = useState<Fit | null>(target?.role ?? null);
   const [kind, setKind] = useState<Kind>(target?.kind ?? "other");
   const [picking, setPicking] = useState(false);
   const [title, setTitle] = useState("");
@@ -54,7 +72,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
   const [dragging, setDragging] = useState(false);
 
   function reset() {
-    setStep("file"); setFile(null); setError(null); setChecking(false); setMatch(null); setFit(target?.role ?? "replacement");
+    setStep("file"); setFile(null); setError(null); setChecking(false); setMatch(null); setFit(target?.role ?? null);
     setKind(target?.kind ?? "other"); setPicking(false); setTitle(""); setLabel(""); setBusy(false);
   }
   const setOpen = (o: boolean) => {
@@ -68,7 +86,10 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
     if (!acceptedType(f)) return setError("I can only read PDF and Word (.docx) files for now. Try a different file.");
     if (f.size > MB * 1024 * 1024) return setError(`This file is ${size(f.size)}, and I can take up to ${MB} MB. Try a smaller copy.`);
     setFile(f);
-    if (target) return setStep("fit");
+    if (target) {
+      setFit(target.role ?? guessFit(f.name));
+      return setStep("fit");
+    }
     setChecking(true);
     let guess: { kind: Kind; title: string; match: Match } = { kind: guessKind(f.name), title: titleFromFileName(f.name), match: null };
     try {
@@ -79,11 +100,11 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
     }
     setChecking(false);
     setKind(guess.kind); setTitle(guess.title); setMatch(guess.match); setPicking(guess.kind === "other");
-    setFit("replacement");
+    setFit(guessFit(f.name));
     setStep(guess.match ? "fit" : "kind");
   }
 
-  const versionOf = target ?? (match && fit !== "separate" ? { documentId: match.id, title: match.title, kind: match.kind } : null);
+  const versionOf = target ?? (match && fit && fit !== "separate" ? { documentId: match.id, title: match.title, kind: match.kind } : null);
   const role: Role = fit === "amendment" ? "amendment" : "replacement";
 
   function back() {
@@ -119,7 +140,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
       setError(d.error ?? "I couldn't add it. Nothing was changed. Please try again.");
       return;
     }
-    toast(versionOf ? (role === "amendment" ? "Added the change. Reading it now." : "Added the newer copy. Reading it now.") : `Added “${title.trim() || file.name}”. Reading it now.`);
+    toast("Added it.");
     setBusy(false);
     setOpen(false);
     router.push(`/documents/${d.documentId}${versionOf ? "?tab=versions" : ""}`);
@@ -136,7 +157,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
       : { title: `This looks like ${aKind(kind)}. Right?`, line: "I guessed from the file name." },
     name: { title: "What should I call it?", line: "This is the name you'll see in your list." },
   };
-  const cost = <p className="text-[13.5px] text-ink-soft">Uses 1 of your {DAILY_LIMITS.upload} uploads today.</p>;
+  const cost = <p className="text-[13.5px] text-ink-soft">{costLine(uploadsUsed)}</p>;
   const backButton = (
     <Button variant="ghost" size="xl" onClick={back} disabled={busy} className="sm:mr-auto">Back</Button>
   );
@@ -187,7 +208,7 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
 
         {step === "fit" && (
           <div className="flex flex-col gap-3">
-            <RadioGroup value={fit} onValueChange={(v) => setFit(v as Fit)} aria-label="What this file is" className="gap-2">
+            <RadioGroup value={fit ?? ""} onValueChange={(v) => setFit(v as Fit)} aria-label="What this file is" className="gap-2">
               {FITS.filter((o) => o.v !== "separate" || !target).map((o) => (
                 <Label key={o.v} htmlFor={`fit-${o.v}`} className={OPTION}>
                   <RadioGroupItem id={`fit-${o.v}`} value={o.v} className="mt-0.5" />
@@ -230,11 +251,11 @@ export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChang
 
         {step === "fit" && (
           <>
-            {fit !== "separate" && cost}
+            {fit && fit !== "separate" && cost}
             <DialogFooter>
               {backButton}
-              {fit === "separate" ? (
-                <Button size="xl" onClick={() => setStep("kind")}>Continue</Button>
+              {fit === null || fit === "separate" ? (
+                <Button size="xl" disabled={!fit} onClick={() => setStep("kind")}>Continue</Button>
               ) : (
                 <Button size="xl" onClick={submit} pending={busy} pendingLabel="Adding…">{fit === "amendment" ? "Add this change" : "Add this copy"}</Button>
               )}

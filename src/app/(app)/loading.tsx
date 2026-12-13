@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Page } from "@/components/page";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 
+const SHOW_AFTER_MS = 400;
 const STILL_LOADING_AFTER_MS = 8_000;
 
 /** Calwyn's StillLoading: after about 8 seconds, one line and Try again in the toasts' place. Never red, never blocking. */
@@ -31,28 +31,24 @@ function StillLoading() {
   );
 }
 
-/** Every app page while it reads: the page head (title and its line) over a list of rows, the shape Home, Documents
- *  and Your data share, so nothing jumps when it arrives. */
+/** Every app page while it opens. Home is a centred column and the other pages a left rail, so no page's shape is
+ *  drawn here (a guessed title would jump). Nothing for a moment, since most pages arrive at once; then one quiet
+ *  line at the top centre, and after 8 seconds a way to try again. */
 export default function Loading() {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setShown(true), SHOW_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <>
-      <Page>
-        <div aria-busy="true" className="flex flex-col gap-2.5">
-          <Skeleton className="h-8 w-48 rounded-lg" />
-          <Skeleton className="h-4 w-72 max-w-full rounded" />
-        </div>
-        <div className="flex flex-col divide-y divide-hair border-y border-hair">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="flex items-center gap-3.5 py-4">
-              <Skeleton className="size-[38px] shrink-0 rounded-full" />
-              <div className="flex-1 space-y-2">
-                <Skeleton className="h-4 w-1/3 rounded" />
-                <Skeleton className="h-3 w-2/3 rounded" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </Page>
+      <div aria-busy="true" className="flex justify-center px-5 pt-16 md:pt-24">
+        {shown && (
+          <p className="flex items-center gap-2 text-[14px] text-muted-foreground">
+            <Spinner className="size-4" />Opening…
+          </p>
+        )}
+      </div>
       <StillLoading />
     </>
   );

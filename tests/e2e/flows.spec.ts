@@ -17,7 +17,7 @@ test("add a document, read its summary, ask, and check the source", async ({ pag
   await expect(page.getByText("In short")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText("What's inside")).toBeVisible();
 
-  await page.getByRole("button", { name: /^Source: p\.\d+/ }).first().click();
+  await page.getByRole("button", { name: /^Source: Page \d+/ }).first().click();
   await expect(page.getByRole("dialog").locator("mark.quote")).toBeVisible();
   await page.keyboard.press("Escape");
 
@@ -76,10 +76,8 @@ test("delete a document for good and keep the receipt", async ({ page, request }
   await page.goto(`/documents/${lease}`);
   await page.getByRole("button", { name: "More actions" }).click();
   await page.getByRole("menuitem", { name: "Delete this lease…" }).click();
-  const forever = page.getByRole("button", { name: "Delete this lease" });
-  await expect(forever).toBeDisabled();
-  await page.getByLabel(/to confirm/).fill("delete");
-  await forever.click();
+  await expect(page.getByRole("button", { name: "Keep it" })).toBeFocused();
+  await page.getByRole("button", { name: "Delete this lease" }).click();
 
   await expect(page).toHaveURL(/\/documents\?deleted=/);
   await expect(page.getByText("“Shop lease” was deleted.", { exact: false })).toBeVisible();

@@ -1,4 +1,4 @@
-import { CircleCheck, FileX, Scale, SearchX, type LucideIcon } from "lucide-react";
+import { ChevronRight, CircleCheck, FileWarning, FileX, Scale, SearchX, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { AskComposer } from "@/components/ask/ask-composer";
 import { GettingStarted } from "@/components/ask/getting-started";
@@ -36,6 +36,7 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
   const scoped = ready.find((d) => d.id === scope);
   const suggestions = (scoped ? [scoped] : ready).flatMap((d) => d.questions.slice(0, scoped ? 3 : 1).map((q) => ({ q, d }))).slice(0, 4);
   const boxShown = docs.length > 0;
+  const unreadable = docs.filter((d) => d.status === "failed");
 
   return (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 px-5 pt-8 pb-12 md:pt-16">
@@ -52,6 +53,24 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
       </div>
 
       <GettingStarted docId={(ready[0] ?? docs[0])?.id ?? null} readyNow={ready.length > 0} asked={recent.length > 0} boxShown={boxShown} />
+
+      {unreadable.length > 0 && (
+        <HomeSection title="Needs you">
+          <ul className="-mx-3 flex flex-col">
+            {unreadable.map((d) => (
+              <li key={d.id}>
+                <Link href={`/documents/${d.id}`} className="flex min-h-14 items-center gap-3 rounded-row px-3 py-2.5 outline-none transition-colors duration-150 hover:bg-[var(--c-fill)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue active:bg-[var(--c-fill-2)]">
+                  <FileWarning className="size-4 shrink-0 text-[color:var(--c-amber-ink)]" strokeWidth={1.8} aria-hidden />
+                  <span className="min-w-0 flex-1 text-[15px] text-ink text-pretty">
+                    I couldn&apos;t read “{d.title}” · <span className="font-medium underline decoration-[color:var(--c-edge-hover)] underline-offset-[3px]">Try a different file</span>
+                  </span>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.8} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </HomeSection>
+      )}
 
       {suggestions.length > 0 && (
         <HomeSection title="Try asking">
@@ -84,7 +103,7 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
         </HomeSection>
       )}
 
-      {boxShown && <p className="text-center text-[13px] text-muted-foreground text-pretty">Answers are drafted by AI from your documents. Not legal, insurance or financial advice.</p>}
+      {boxShown && <p className="text-center text-[13px] text-muted-foreground text-pretty">I&apos;m an AI, not a lawyer. I only use your documents, and I show you the page every time.</p>}
     </div>
   );
 }

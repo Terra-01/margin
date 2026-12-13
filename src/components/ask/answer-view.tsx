@@ -6,8 +6,9 @@ import { CitationChip } from "@/components/sources/citation-chip";
 import type { SourceRef } from "@/components/sources/source-context";
 import { Button } from "@/components/ui/button";
 import type { AnswerPayload, Source } from "@/lib/rag/answer";
-import { chipLabel, unnamedChange } from "@/lib/ui/labels";
+import { changeNote, chipLabel, unnamedChange } from "@/lib/ui/labels";
 import { cn } from "@/lib/utils";
+import { ChangeNote } from "./change-note";
 import { CompareButton } from "./compare-button";
 import { CopyAnswer } from "./copy-answer";
 import { RelatedRow } from "./related-row";
@@ -20,8 +21,12 @@ const LABEL = "text-[13px] text-muted-foreground";
 /** A change's name in plain words: “Notice period”, or just "a change" when it has none. */
 const changeName = (s: Source) => (unnamedChange(s.version) ? "a change" : `the change “${s.version}”`);
 
-/** `inUse`: ids of the copies answers use today, so an old answer never calls a replaced copy the newest. */
-export function AnswerView({ payload, inUse }: { payload: AnswerPayload; inUse: Set<string> }) {
+/** Per document, the changes in use on top of its main copy, each with its first part. */
+export type DocChanges = Record<string, { label: string; firstPartId: string | null }[]>;
+
+/** `inUse`: ids of the copies answers use today, so an old answer never calls a replaced copy the newest.
+ *  `changes`: documents with a change in use, so a point citing the main copy says the change wins (no AI needed). */
+export function AnswerView({ payload, inUse, changes = {} }: { payload: AnswerPayload; inUse: Set<string>; changes?: DocChanges }) {
   if (payload.status === "source_deleted")
     return (
       <EmptyState icon={FileX} title="The document behind this answer was deleted.">
@@ -38,12 +43,7 @@ export function AnswerView({ payload, inUse }: { payload: AnswerPayload; inUse: 
           icon={SearchX}
           title="I couldn't find this in your documents."
           className="py-6 md:py-8"
-          actions={
-            <>
-              <Button size="xl" variant="outline" asChild><Link href="/documents?add=1"><Plus />Add a document</Link></Button>
-              <Button size="xl" variant="outline" asChild><Link href="/ask">Ask something else</Link></Button>
-            </>
-          }
+          actions={<Button size="xl" variant="outline" asChild><Link href="/documents?add=1"><Plus />Add a document</Link></Button>}
         >
           None of the parts I read answer it, so rather than guess, I&apos;m stopping here.
         </EmptyState>
@@ -102,6 +102,13 @@ export function AnswerView({ payload, inUse }: { payload: AnswerPayload; inUse: 
     "Sources:",
     ...list.map((r) => `- “${r.quote}” (${sources[r.passageId] ? label(sources[r.passageId]) : ""})`),
   ].join("\n");
+  // A point that cites a document's main copy, when that document has a change it doesn't also cite.
+  const changedDocs = (citations: { passageId: string }[]) => {
+    const cited = citations.map((ci) => sources[ci.passageId]).filter(Boolean);
+    return [...new Set(cited.filter((s) => !s.isAmendment && changes[s.documentId]).map((s) => s.documentId))]
+      .filter((id) => !cited.some((s) => s.isAmendment && s.documentId === id))
+      .map((id) => ({ id, title: cited.find((s) => s.documentId === id)!.documentTitle, list: changes[id] }));
+  };
   const conflict = payload.conflict;
   const applies = conflict && sources[conflict.appliesPassageId];
   const replaced = conflict && sources[conflict.replacedPassageId];
@@ -122,6 +129,9 @@ export function AnswerView({ payload, inUse }: { payload: AnswerPayload; inUse: 
                     return s ? <CitationChip key={ci.passageId} refTo={{ passageId: ci.passageId, quote: ci.quote }} list={list} kind={s.kind} label={label(s)} /> : null;
                   })}
                 </div>
+                {changedDocs(c.citations).map((d) => (
+                  <ChangeNote key={d.id} text={changeNote(d.title, d.list.map((x) => x.label))} firstPartId={d.list[0].firstPartId} />
+                ))}
               </li>
             ))}
           </ul>
@@ -171,10 +181,10 @@ export function AnswerView({ payload, inUse }: { payload: AnswerPayload; inUse: 
       <div className="-ml-3 flex flex-wrap items-center gap-2"><CopyAnswer text={copyText} /></div>
       <p className="flex items-start gap-2 px-1 text-[13px] leading-snug text-muted-foreground">
         <Info className="mt-0.5 size-3.5 shrink-0" strokeWidth={1.8} aria-hidden />
-        Not legal, insurance or financial advice. For a big decision, check with a professional.
+        I&apos;m an AI, not a lawyer or an adviser. For a big decision, check with a professional.
       </p>
       {payload.engine === "offline" && (
-        <p className="rounded-row bg-[var(--c-fill)] p-3 text-[13px] text-ink-soft">I&apos;m in offline mode: the AI isn&apos;t connected yet, so this answer is a simple word match. Every quote is still checked word for word.</p>
+        <p className="rounded-row bg-[var(--c-fill)] p-3 text-[13px] text-ink-soft">I&apos;m in a simple offline mode for now, so this answer is a word match. Every quote is still checked word for word.</p>
       )}
     </div>
   );

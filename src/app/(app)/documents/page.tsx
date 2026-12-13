@@ -4,6 +4,7 @@ import { AddDocumentButton } from "@/components/documents/add-document-button";
 import { DocStatus } from "@/components/documents/doc-status";
 import { ProcessingRefresher } from "@/components/documents/processing-refresher";
 import { DeletedBanner } from "@/components/documents/receipt";
+import { uploadsToday } from "@/components/documents/uploads-used";
 import { SOFT_ROW, SOFT_ROW_PRESS } from "@/components/documents/soft-row";
 import { EmptyState } from "@/components/empty-state";
 import { KIND_STYLE, KindTile } from "@/components/kind";
@@ -23,9 +24,10 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export default async function DocumentsPage({ searchParams }: PageProps<"/documents">) {
   const userId = await requireUserId();
   const sp = (await searchParams) as { kind?: string; deleted?: string; add?: string };
-  const [docs, receipt] = await Promise.all([
+  const [docs, receipt, uploadsUsed] = await Promise.all([
     listDocuments(userId),
     sp.deleted ? db.deletionReceipt.findFirst({ where: { id: sp.deleted, userId } }) : null,
+    uploadsToday(userId),
   ]);
   const kindsPresent = KINDS.filter((k) => docs.some((d) => d.kind === k));
   const filter = kindsPresent.includes(sp.kind as Kind) ? (sp.kind as Kind) : null;
@@ -39,11 +41,11 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
 
   return (
     <Page wide>
-      <PageTitle title="Documents" sub={sub} action={docs.length > 0 && <AddDocumentButton autoOpen={sp.add === "1"} />} />
+      <PageTitle title="Documents" sub={sub} action={docs.length > 0 && <AddDocumentButton autoOpen={sp.add === "1"} uploadsUsed={uploadsUsed} />} />
       {receipt && <DeletedBanner receipt={{ id: receipt.id, title: receipt.title, items: receipt.items as string[], createdAt: receipt.createdAt.toISOString() }} aiProvider={env.openai} />}
       {reading > 0 && <ProcessingRefresher />}
       {docs.length === 0 ? (
-        <EmptyState icon={FolderOpen} title="Start with the document you worry about most." actions={<AddDocumentButton autoOpen={sp.add === "1"} />}>
+        <EmptyState icon={FolderOpen} title="Start with the document you worry about most." actions={<AddDocumentButton autoOpen={sp.add === "1"} uploadsUsed={uploadsUsed} />}>
           A lease or an insurance policy is a good first one. I&apos;ll read it, write a short summary, and answer your questions.
         </EmptyState>
       ) : (
@@ -91,7 +93,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/docume
                       ].filter(Boolean).join(" · ")}
                     </span>
                   </span>
-                  <DocStatus status={d.status} />
+                  {d.status !== "ready" && <DocStatus status={d.status} />}
                   <ChevronRight className="size-[18px] shrink-0 text-faint max-md:hidden" aria-hidden />
                 </Link>
               </li>

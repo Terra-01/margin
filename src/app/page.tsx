@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { env } from "@/lib/env";
 
 const PROMISES = [
-  { icon: Lock, title: "Only you see your documents.", text: "No one at Margin can open them, and they never train AI." },
+  { icon: Lock, title: "Only you see your documents.", text: "No one at Margin can open them, and I never learn from them." },
   { icon: TextQuote, title: "Every answer shows its page.", text: "Tap an answer to see the exact words it came from, highlighted." },
   { icon: Trash2, title: "Delete means gone.", text: "No trash folder, no archive. It goes right away." },
 ];
@@ -71,7 +71,7 @@ export default async function Welcome() {
           ))}
         </section>
 
-        <p className="mx-auto max-w-[680px] text-center text-[13px] text-ink-soft">Answers are written by AI, using only your documents. They aren&apos;t legal advice.</p>
+        <p className="mx-auto max-w-[680px] text-center text-[13px] text-ink-soft">I&apos;m an AI, not a lawyer. I only use your documents, and I show you the page every time.</p>
       </main>
     </div>
   );

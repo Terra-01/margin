@@ -6,8 +6,10 @@ import { AddDocumentButton } from "@/components/documents/add-document-button";
 import { DeleteButton } from "@/components/documents/delete-button";
 import { DocStatus } from "@/components/documents/doc-status";
 import { DocumentMenu } from "@/components/documents/document-menu";
+import { DocumentTabs } from "@/components/documents/document-tabs";
 import { ProcessingCard } from "@/components/documents/processing-card";
 import { ProcessingRefresher } from "@/components/documents/processing-refresher";
+import { uploadsToday } from "@/components/documents/uploads-used";
 import { SOFT_ROW } from "@/components/documents/soft-row";
 import { shortDay } from "@/components/documents/words";
 import { EmptyState } from "@/components/empty-state";
@@ -16,10 +18,9 @@ import { Page, PageTitle } from "@/components/page";
 import { CitationChip } from "@/components/sources/citation-chip";
 import type { SourceRef } from "@/components/sources/source-context";
 import { Button } from "@/components/ui/button";
-import { TRACK, TRACK_ITEM } from "@/components/ui/track-classes";
 import { requireUserId } from "@/lib/auth";
 import { getDocument } from "@/lib/documents";
-import { KIND_LABEL, type Kind } from "@/lib/domain/kinds";
+import { KIND_LABEL, titleFromFileName, type Kind } from "@/lib/domain/kinds";
 import type { Overview } from "@/lib/processing/process";
 import { cn } from "@/lib/utils";
 import { activeAmendments, currentVersion, liveVersion } from "@/lib/versions";
@@ -35,17 +36,18 @@ export async function generateMetadata({ params }: PageProps<"/documents/[id]">)
   return { title: doc?.title ?? "Document" };
 }
 
-export default async function DocumentPage({ params, searchParams }: PageProps<"/documents/[id]">) {
+export default async function DocumentPage({ params }: PageProps<"/documents/[id]">) {
   const userId = await requireUserId();
-  const doc = await getDocument(userId, (await params).id);
+  const [doc, uploadsUsed] = await Promise.all([
+    getDocument(userId, (await params).id),
+    uploadsToday(userId),
+  ]);
   if (!doc) notFound();
-  const { tab } = (await searchParams) as { tab?: string };
   const kind = doc.kind as Kind;
   const cur = currentVersion(doc.versions);
   if (!cur) notFound();
   const shown = liveVersion(doc.versions);
   const changes = activeAmendments(doc.versions);
-  const onCopies = tab === "versions";
   const target = { documentId: doc.id, title: doc.title, kind };
 
   return (
@@ -68,7 +70,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                 <Link href={`/ask?scope=${doc.id}`}><MessageCircle />Ask about this</Link>
               </Button>
             )}
-            <DocumentMenu documentId={doc.id} title={doc.title} kind={kind} versionCount={doc.versions.length} />
+            <DocumentMenu documentId={doc.id} title={doc.title} kind={kind} versionCount={doc.versions.length} uploadsUsed={uploadsUsed} />
           </div>
         }
       />
@@ -81,7 +83,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
           title="I couldn't read this one."
           actions={
             <>
-              <AddDocumentButton target={{ ...target, role: "replacement" }} label="Try a different file" />
+              <AddDocumentButton target={{ ...target, role: "replacement" }} label="Try a different file" uploadsUsed={uploadsUsed} />
               <DeleteButton documentId={doc.id} title={doc.title} kind={kind} versionCount={doc.versions.length} />
             </>
           }
@@ -108,38 +110,27 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
       )}
 
       {shown && (
-        <>
-          <nav aria-label="Document sections" className={cn(TRACK, "w-full sm:w-fit")}>
-            {[
-              { href: `/documents/${doc.id}`, label: "Summary", on: !onCopies },
-              { href: `/documents/${doc.id}?tab=versions`, label: "Copies and changes", on: onCopies, count: doc.versions.length },
-            ].map((t) => (
-              <Link key={t.label} href={t.href} scroll={false} aria-current={t.on ? "page" : undefined} data-state={t.on ? "active" : undefined} className={cn(TRACK_ITEM, "sm:px-4")}>
-                {t.label}
-                {t.count != null && <span className="text-[13px] text-ink-soft tabular-nums">{t.count}</span>}
-              </Link>
-            ))}
-          </nav>
-          {!onCopies ? (
-            <SummaryTab documentId={doc.id} kind={kind} overview={shown.overview as Overview | null} changes={changes.map((c) => c.label)} />
-          ) : (
+        <DocumentTabs
+          count={doc.versions.length}
+          summary={<SummaryTab documentId={doc.id} kind={kind} overview={shown.overview as Overview | null} changes={changes.map((c) => c.label)} />}
+          copies={
             <section aria-label="Copies and changes" className="flex flex-col gap-5">
               <div className={cn(CARD, "flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5")}>
                 <div className="flex min-w-0 flex-[1_1_14rem] flex-col gap-0.5">
                   <p className="text-[15px] font-medium text-ink">Got a newer copy, or a change?</p>
                   <p className="text-[14px] text-ink-soft text-pretty">Answers use the newest copy, plus any changes to it.</p>
                 </div>
-                <AddDocumentButton target={target} variant="outline" />
+                <AddDocumentButton target={target} variant="outline" uploadsUsed={uploadsUsed} />
               </div>
               <ol className="flex flex-col gap-2">
                 {doc.versions.map((v) => {
                   const isChange = v.role === "amendment";
                   const inUse = v.id === shown.id;
                   const newer = !isChange && v.number > shown.number;
-                  const name = isChange ? v.label || "Change" : inUse ? (cur.id === shown.id ? "Newest copy" : "Copy in use") : newer ? "Newer copy" : "Older copy";
+                  const name = isChange ? v.label || titleFromFileName(v.fileName) : inUse ? (cur.id === shown.id ? "Newest copy" : "Copy in use") : newer ? "Newer copy" : "Older copy";
                   const line =
                     v.status !== "ready" ? null
-                    : isChange ? [v.label && "Change", v.active ? "wins where they disagree" : "made to an older copy, kept for your records"].filter(Boolean).join(" · ")
+                    : isChange ? ["Change", v.active ? "wins where they disagree" : "made to an older copy, kept for your records"].join(" · ")
                     : inUse ? "Used for answers"
                     : "Kept for your records";
                   const Mark = isChange ? FilePen : Files;
@@ -161,7 +152,7 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                         {v.status === "failed" && (
                           <div className="mt-2 flex flex-col items-start gap-2.5">
                             <p className="text-[14px] text-ink-soft text-pretty">{v.error}</p>
-                            <AddDocumentButton target={{ ...target, role: isChange ? "amendment" : "replacement" }} label="Try a different file" variant="outline" />
+                            <AddDocumentButton target={{ ...target, role: isChange ? "amendment" : "replacement" }} label="Try a different file" variant="outline" uploadsUsed={uploadsUsed} />
                           </div>
                         )}
                         {v.status === "processing" && <ProcessingRefresher />}
@@ -177,8 +168,8 @@ export default async function DocumentPage({ params, searchParams }: PageProps<"
                 })}
               </ol>
             </section>
-          )}
-        </>
+          }
+        />
       )}
     </Page>
   );
@@ -215,7 +206,7 @@ function SummaryTab({ documentId, kind, overview, changes }: { documentId: strin
     ...overview.terms.filter((t) => t.passageId && t.quote).map((t) => ref(t.passageId!, t.quote!)),
   ];
   const chip = (passageId: string, quote: string | null, page: number | null, from?: string) => (
-    <CitationChip refTo={{ passageId, quote: quote ?? undefined }} list={list} kind={kind} label={[from, page ? `p.${page}` : from ? null : "See where"].filter(Boolean).join(" · ")} />
+    <CitationChip refTo={{ passageId, quote: quote ?? undefined }} list={list} kind={kind} label={[from, page ? `Page ${page}` : from ? null : "See where"].filter(Boolean).join(" · ")} />
   );
   return (
     <div className="flex flex-col gap-8">

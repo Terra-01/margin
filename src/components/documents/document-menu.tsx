@@ -9,7 +9,7 @@ import { AddDocumentDialog } from "./add-document-dialog";
 import { DeleteDocumentDialog } from "./delete-document-dialog";
 import { KIND_NOUN } from "./words";
 
-export function DocumentMenu({ documentId, title, kind, versionCount }: { documentId: string; title: string; kind: Kind; versionCount: number }) {
+export function DocumentMenu({ documentId, title, kind, versionCount, uploadsUsed }: { documentId: string; title: string; kind: Kind; versionCount: number; uploadsUsed?: number }) {
   const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState(false);
   return (
@@ -25,7 +25,7 @@ export function DocumentMenu({ documentId, title, kind, versionCount }: { docume
           <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}><Trash />Delete this {KIND_NOUN[kind]}…</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <AddDocumentDialog target={{ documentId, title, kind }} open={adding} onOpenChange={setAdding} />
+      <AddDocumentDialog target={{ documentId, title, kind }} open={adding} onOpenChange={setAdding} uploadsUsed={uploadsUsed} />
       <DeleteDocumentDialog documentId={documentId} title={title} kind={kind} versionCount={versionCount} open={deleting} onOpenChange={setDeleting} />
     </>
   );

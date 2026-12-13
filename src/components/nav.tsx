@@ -31,7 +31,7 @@ function NavIcon({ icon: Icon, label, className }: { icon: LucideIcon; label: st
 /** What is left, in words, and the bar that shows it. */
 export function allowance(count: number, limit: number) {
   const left = Math.max(0, limit - count);
-  const words = left === 0 ? "No room for more documents" : `${left} ${left === 1 ? "document" : "documents"} left`;
+  const words = `${left} of ${limit} documents left`;
   const tone = left === 0 ? "spent" : count / limit >= 0.8 ? "near" : "calm";
   return { left, words, tone, fraction: limit > 0 ? left / limit : 0 } as const;
 }

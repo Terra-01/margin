@@ -1,24 +1,29 @@
 "use client";
-import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Copy, ExternalLink } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, Copy, ExternalLink, Layers } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { KIND_NOUN } from "@/components/documents/words";
 import { KindTile } from "@/components/kind";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Spinner } from "@/components/ui/spinner";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { unnamedChange } from "@/lib/ui/labels";
+import type { Kind } from "@/lib/domain/kinds";
+import { changeNote, unnamedChange } from "@/lib/ui/labels";
 import { cn } from "@/lib/utils";
 import { copyWithReceipt } from "./copy";
 import { Highlighted } from "./highlight";
 import type { SourceRef } from "./source-context";
 
+/** A change in use on top of the copy a part comes from, with its first part (null if it has none). */
+type Change = { versionId: string; label: string; firstPartId: string | null };
 type Passage = {
   id: string; page: number | null; pageCount: number | null; heading: string | null;
   document: { id: string; title: string; kind: string };
   version: { id: string; label: string; role: string; active: boolean; isCurrent: boolean };
   blocks: { id: string; text: string; heading: string | null; isTarget: boolean }[];
+  changes: Change[];
 };
 type Explanation = { headline: string; body: string };
 
@@ -64,9 +69,31 @@ function PageCard({ passage, quote }: { passage: Passage; quote?: string }) {
   );
 }
 
+/** The start of a change, opened from the note on the page it changes. Nothing is marked: no answer quoted it. */
+function ChangePage({ change, onBack }: { change: Change; onBack: () => void }) {
+  const data = usePassage(change.firstPartId ?? undefined);
+  return (
+    <div className="flex flex-col gap-4">
+      <Button variant="ghost" size="xl" className="-ml-3 self-start" onClick={onBack}>
+        <ArrowLeft />Back to the page
+      </Button>
+      <p className="text-[13.5px] leading-snug text-ink-soft">{unnamedChange(change.label) ? "The change, from its first page." : `The change “${change.label}”, from its first page.`}</p>
+      {!data && <p className="flex items-center gap-2 text-[14px] text-muted-foreground"><Spinner className="size-4" />Opening the page…</p>}
+      {data?.error && <p className="text-[14px] text-muted-foreground">{data.error}</p>}
+      {data?.passage && <PageCard passage={data.passage} />}
+      <Button variant="outline" size="xl" asChild>
+        <a href={`/api/versions/${change.versionId}/file`} target="_blank" rel="noopener">
+          <ExternalLink />Open the change&apos;s file
+        </a>
+      </Button>
+    </div>
+  );
+}
+
 function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; index: number; total: number; onIndex: (i: number) => void }) {
   const data = usePassage(refTo.passageId);
   const [explain, setExplain] = useState<{ loading: boolean; data?: Explanation } | null>(null);
+  const [change, setChange] = useState<Change | null>(null);
   const p = data?.passage;
   const note = p && copyNote(p);
 
@@ -99,7 +126,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
       {total > 1 && (
         <nav aria-label="The sources of this answer" className="flex items-center justify-between gap-2 border-b border-hair px-3 py-2">
           <Button variant="ghost" size="xl" aria-label="Previous part" disabled={index === 0} onClick={() => onIndex(index - 1)}>
-            <ChevronLeft />Back
+            <ChevronLeft />Previous
           </Button>
           <span aria-live="polite" className="text-[14px] font-medium text-ink tabular-nums">Part {index + 1} of {total}</span>
           <Button variant="ghost" size="xl" aria-label="Next part" disabled={index === total - 1} onClick={() => onIndex(index + 1)}>
@@ -111,9 +138,31 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
       <div className="flex-1 overflow-y-auto bg-background px-4 py-5">
         {!data && <p className="flex items-center gap-2 text-[14px] text-muted-foreground"><Spinner className="size-4" />Opening the page…</p>}
         {data?.error && <p className="text-[14px] text-muted-foreground">{data.error}</p>}
-        {p && !explain?.data && (
+        {p && change && <ChangePage change={change} onBack={() => setChange(null)} />}
+        {p && !change && !explain?.data && (
           <div className="flex flex-col gap-4">
-            <p className="text-[13.5px] leading-snug text-ink-soft">The words the answer came from are marked in yellow.</p>
+            {refTo.quote && <p className="text-[13.5px] leading-snug text-ink-soft">The words the answer came from are marked in yellow.</p>}
+            {p.changes.length > 0 && (
+              <section aria-label="This document has a change" className="flex flex-col gap-3 rounded-card border border-hair bg-panel p-4">
+                <p className="flex items-start gap-2.5 text-[15px] leading-snug font-medium text-ink text-pretty">
+                  <Layers className="mt-0.5 size-4 shrink-0" strokeWidth={1.8} aria-hidden />
+                  {changeNote(`This ${KIND_NOUN[p.document.kind as Kind] ?? "document"}`, p.changes.map((c) => c.label))}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {p.changes.map((c) =>
+                    c.firstPartId ? (
+                      <Button key={c.versionId} variant="outline" size="xl" onClick={() => setChange(c)}>
+                        {p.changes.length > 1 && !unnamedChange(c.label) ? `Open “${c.label}”` : "Open the change"}
+                      </Button>
+                    ) : (
+                      <Button key={c.versionId} variant="outline" size="xl" asChild>
+                        <a href={`/api/versions/${c.versionId}/file`} target="_blank" rel="noopener"><ExternalLink />Open the change</a>
+                      </Button>
+                    ),
+                  )}
+                </div>
+              </section>
+            )}
             <PageCard passage={p} quote={refTo.quote} />
             <div className="grid grid-cols-2 gap-2 [&>*]:min-w-0">
               <Button variant="outline" size="xl" className="col-span-2" onClick={runExplain} pending={explain?.loading} pendingLabel="Explaining…">
@@ -130,7 +179,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
             </div>
           </div>
         )}
-        {p && explain?.data && (
+        {p && !change && explain?.data && (
           <div className="flex flex-col gap-4">
             <Button variant="ghost" size="xl" className="-ml-3 self-start" onClick={() => setExplain(null)}>
               <ArrowLeft />Back to the page
@@ -139,13 +188,13 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
               <mark className="quote">{quoted(p, refTo.quote)}</mark>
               <span className="mt-2 block text-[12.5px] text-muted-foreground">{p.document.title} · {where(p)}</span>
             </blockquote>
-            <section className="flex flex-col gap-2 rounded-card bg-explain-tint p-5">
-              <p className="flex items-center gap-2 text-[12.5px] font-medium text-explain">
+            <section className="flex flex-col gap-2 rounded-card border border-hair bg-panel p-5">
+              <p className="flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground">
                 <BookOpen className="size-4" strokeWidth={1.8} aria-hidden />General explanation · not from your documents
               </p>
               <p className="text-[18px] leading-snug font-medium text-ink">{explain.data.headline}</p>
               <p className="text-[15px] leading-relaxed text-ink">{explain.data.body}</p>
-              <p className="text-[13.5px] text-explain">This says what the words usually mean, not how your document applies to you. For that, ask a question.</p>
+              <p className="text-[13.5px] text-ink-soft">This says what the words usually mean, not how your document applies to you. For that, ask a question.</p>
             </section>
           </div>
         )}
