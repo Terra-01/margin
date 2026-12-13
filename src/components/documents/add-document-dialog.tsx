@@ -1,211 +1,267 @@
 "use client";
-import { FileUp, Layers, LoaderCircle, X } from "lucide-react";
+import { FileUp, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
-import { KindDot, KindTile } from "@/components/kind";
+import { KindTile } from "@/components/kind";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { KIND_LABEL, KINDS, type Kind } from "@/lib/domain/kinds";
-import { MAX_FILE_BYTES, acceptedType } from "@/lib/limits";
+import { Spinner } from "@/components/ui/spinner";
+import { KIND_LABEL, KINDS, guessKind, titleFromFileName, type Kind } from "@/lib/domain/kinds";
+import { DAILY_LIMITS, MAX_FILE_BYTES, MAX_PAGES, acceptedType } from "@/lib/limits";
 import { cn } from "@/lib/utils";
+import { aKind } from "./words";
 
-type Target = { documentId: string; title: string; kind: Kind; role?: "replacement" | "amendment" };
+type Role = "replacement" | "amendment";
+type Target = { documentId: string; title: string; kind: Kind; role?: Role };
 type Match = { id: string; title: string; kind: Kind } | null;
+/** One decision per screen: the file, how it fits a document you have, what kind it is, its name. */
+type Step = "file" | "fit" | "kind" | "name";
+type Fit = Role | "separate";
 
-const OPTION = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border bg-background p-3.5 font-normal leading-snug";
-const OPTION_ON = "border-foreground bg-muted";
-const RING = "border-foreground/40";
-
+const MB = MAX_FILE_BYTES / 1024 / 1024;
 const size = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 
-function RoleChoice({ role, setRole, label, setLabel }: { role: "replacement" | "amendment"; setRole: (r: "replacement" | "amendment") => void; label: string; setLabel: (s: string) => void }) {
-  return (
-    <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 font-medium">What is the new file?</legend>
-      <RadioGroup value={role} onValueChange={(v) => setRole(v as "replacement" | "amendment")} className="gap-2">
-        {[
-          { v: "replacement", t: "A replacement", d: "A renewed or re-signed copy. It becomes the current version." },
-          { v: "amendment", t: "An amendment", d: "A side letter or a change to part of it. Both are kept, and the amendment wins where they disagree." },
-        ].map((o) => (
-          <Label key={o.v} htmlFor={`role-${o.v}`} className={cn(OPTION, "items-start", role === o.v && OPTION_ON)}>
-            <RadioGroupItem id={`role-${o.v}`} value={o.v} className={cn(RING, "mt-0.5")} />
-            <span className="flex flex-col gap-0.5">
-              <span className="font-medium">{o.t}</span>
-              <span className="text-sm text-muted-foreground">{o.d}</span>
-            </span>
-          </Label>
-        ))}
-      </RadioGroup>
-      {role === "amendment" && (
-        <div className="mt-1 flex flex-col gap-1.5">
-          <Label htmlFor="amend-label">What does it change? (optional)</Label>
-          <Input id="amend-label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Notice period" className="h-11" maxLength={80} />
-        </div>
-      )}
-    </fieldset>
-  );
-}
+/** A choice drawn as a card: the whole card is the press, the picked one wears an ink edge. */
+const OPTION =
+  "flex min-h-11 cursor-pointer items-start gap-3 rounded-row border border-edge bg-raised p-3.5 text-[15px] leading-snug font-normal transition-colors hover:bg-[var(--c-fill)] has-[[data-state=checked]]:border-ink has-[[data-state=checked]]:shadow-[inset_0_0_0_1px_var(--c-ink)]";
 
-/** The one place files are added: new documents, new versions, and spotting a newer copy of an existing one. */
+const FITS: { v: Fit; t: string; d: string }[] = [
+  { v: "replacement", t: "A newer copy", d: "It takes the old one's place in answers. I'll keep the old one for your records." },
+  { v: "amendment", t: "A change to it", d: "Like a side letter. I'll keep both, and the change wins where they disagree." },
+  { v: "separate", t: "A different document", d: "I'll keep it on its own." },
+];
+
+/** The one place files are added: new documents, newer copies and changes, and spotting a newer copy of one you have. */
 export function AddDocumentDialog({ target, trigger, open: openProp, onOpenChange }: { target?: Target; trigger?: React.ReactNode; open?: boolean; onOpenChange?: (o: boolean) => void }) {
   const router = useRouter();
   const [openState, setOpenState] = useState(false);
   const open = openProp ?? openState;
-  const setOpen = (o: boolean) => {
-    (onOpenChange ?? setOpenState)(o);
-    if (!o) reset();
-  };
-  const input = useRef<HTMLInputElement>(null);
+  const [step, setStep] = useState<Step>("file");
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [match, setMatch] = useState<Match>(null);
-  const [asVersion, setAsVersion] = useState(true);
+  const [fit, setFit] = useState<Fit>(target?.role ?? "replacement");
   const [kind, setKind] = useState<Kind>(target?.kind ?? "other");
+  const [picking, setPicking] = useState(false);
   const [title, setTitle] = useState("");
-  const [role, setRole] = useState<"replacement" | "amendment">(target?.role ?? "replacement");
   const [label, setLabel] = useState("");
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
 
   function reset() {
-    setFile(null); setError(null); setMatch(null); setAsVersion(true); setTitle(""); setRole(target?.role ?? "replacement"); setLabel(""); setBusy(false);
+    setStep("file"); setFile(null); setError(null); setChecking(false); setMatch(null); setFit(target?.role ?? "replacement");
+    setKind(target?.kind ?? "other"); setPicking(false); setTitle(""); setLabel(""); setBusy(false);
   }
+  const setOpen = (o: boolean) => {
+    if (busy && !o) return;
+    (onOpenChange ?? setOpenState)(o);
+  };
 
   async function pick(f: File | undefined) {
     if (!f) return;
     setError(null);
-    if (!acceptedType(f)) return setError("Only PDF and Word (.docx) files can be read for now. Spreadsheets and scans are coming later.");
-    if (f.size > MAX_FILE_BYTES) return setError(`This file is ${size(f.size)}. The limit is ${MAX_FILE_BYTES / 1024 / 1024} MB for now.`);
+    if (!acceptedType(f)) return setError("I can only read PDF and Word (.docx) files for now. Try a different file.");
+    if (f.size > MB * 1024 * 1024) return setError(`This file is ${size(f.size)}, and I can take up to ${MB} MB. Try a smaller copy.`);
     setFile(f);
-    if (target) return;
+    if (target) return setStep("fit");
     setChecking(true);
+    let guess: { kind: Kind; title: string; match: Match } = { kind: guessKind(f.name), title: titleFromFileName(f.name), match: null };
     try {
       const r = await fetch("/api/documents/match", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileName: f.name }) });
-      const d = (await r.json()) as { kind: Kind; title: string; match: Match };
-      setKind(d.kind); setTitle(d.title); setMatch(d.match); setAsVersion(!!d.match);
-    } finally {
-      setChecking(false);
+      if (r.ok) guess = (await r.json()) as typeof guess;
+    } catch {
+      // The guess is a help, not a must: carry on with the file name's.
     }
+    setChecking(false);
+    setKind(guess.kind); setTitle(guess.title); setMatch(guess.match); setPicking(guess.kind === "other");
+    setFit("replacement");
+    setStep(guess.match ? "fit" : "kind");
   }
 
-  const versionOf = target ?? (match && asVersion ? { documentId: match.id, title: match.title, kind: match.kind } : null);
+  const versionOf = target ?? (match && fit !== "separate" ? { documentId: match.id, title: match.title, kind: match.kind } : null);
+  const role: Role = fit === "amendment" ? "amendment" : "replacement";
+
+  function back() {
+    setError(null);
+    if (step === "name") return setStep("kind");
+    if (step === "kind" && match) return setStep("fit");
+    setFile(null); setMatch(null); setStep("file");
+  }
 
   async function submit() {
     if (!file) return;
     setBusy(true);
+    setError(null);
     const form = new FormData();
     form.set("file", file);
     form.set("kind", versionOf?.kind ?? kind);
     if (versionOf) {
       form.set("documentId", versionOf.documentId);
       form.set("role", role);
-      if (role === "amendment" && label) form.set("label", label);
+      if (role === "amendment" && label.trim()) form.set("label", label.trim());
     } else if (title.trim()) form.set("title", title.trim());
-    const r = await fetch("/api/documents", { method: "POST", body: form });
-    const d = (await r.json()) as { documentId?: string; error?: string };
-    if (!r.ok || !d.documentId) {
+    let d: { documentId?: string; error?: string } = {};
+    let ok = false;
+    try {
+      const r = await fetch("/api/documents", { method: "POST", body: form });
+      ok = r.ok;
+      d = r.status >= 500 ? { error: "I couldn't add it. That's on my side, and nothing was changed. Please try again." } : await r.json();
+    } catch {
+      d = { error: "I couldn't add it. Check your connection, then try again." };
+    }
+    if (!ok || !d.documentId) {
       setBusy(false);
-      setError(d.error ?? "The upload didn't work. Please try again.");
+      setError(d.error ?? "I couldn't add it. Nothing was changed. Please try again.");
       return;
     }
-    toast.success(versionOf ? "Added. Reading the new version now." : "Added. Reading it now.");
+    toast(versionOf ? (role === "amendment" ? "Added the change. Reading it now." : "Added the newer copy. Reading it now.") : `Added “${title.trim() || file.name}”. Reading it now.`);
+    setBusy(false);
     setOpen(false);
     router.push(`/documents/${d.documentId}${versionOf ? "?tab=versions" : ""}`);
     router.refresh();
   }
 
+  const head: Record<Step, { title: string; line: string }> = {
+    file: { title: target ? `Add to “${target.title}”` : "Add a document", line: `PDF or Word, up to ${MAX_PAGES} pages and ${MB} MB. Only you can see it.` },
+    fit: target
+      ? { title: "Is this a newer copy, or a change?", line: `It goes with “${target.title}”.` }
+      : { title: `Is this a newer copy of “${match?.title}”?`, line: "Its name is close to one you already have." },
+    kind: picking
+      ? { title: "What kind of document is it?", line: "Pick the closest one." }
+      : { title: `This looks like ${aKind(kind)}. Right?`, line: "I guessed from the file name." },
+    name: { title: "What should I call it?", line: "This is the name you'll see in your list." },
+  };
+  const cost = <p className="text-[13.5px] text-ink-soft">Uses 1 of your {DAILY_LIMITS.upload} uploads today.</p>;
+  const backButton = (
+    <Button variant="ghost" size="xl" onClick={back} disabled={busy} className="sm:mr-auto">Back</Button>
+  );
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
+      <DialogContent className="sm:max-w-lg md:max-w-[34rem]" onCloseAutoFocus={reset}>
         <DialogHeader>
-          <DialogTitle>{target ? `New version of ${target.title}` : "Add a document"}</DialogTitle>
-          <DialogDescription>PDF or Word · up to 50 pages · only you can see it</DialogDescription>
+          <DialogTitle>{head[step].title}</DialogTitle>
+          <DialogDescription>{head[step].line}</DialogDescription>
         </DialogHeader>
 
-        {!file && (
+        {step === "file" && !checking && (
           <label
             htmlFor="file-input"
             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
             onDragLeave={() => setDragging(false)}
             onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files[0]); }}
-            className={cn("flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed bg-muted/40 px-4 py-9 text-center transition-colors", dragging && "border-foreground bg-muted")}
+            className={cn(
+              "flex cursor-pointer flex-col items-center gap-3 rounded-card border-[1.5px] border-dashed border-edge bg-panel px-4 py-9 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue",
+              dragging && "border-ink bg-wash",
+            )}
           >
-            <span className="grid size-14 place-items-center rounded-full bg-background text-foreground shadow-sm"><FileUp className="size-6" strokeWidth={1.7} aria-hidden /></span>
-            <span className="font-medium">Drop a file here</span>
-            <span className="inline-flex h-11 items-center rounded-full bg-primary px-5 text-[0.95rem] font-medium text-primary-foreground">Choose a file</span>
-            <input id="file-input" ref={input} type="file" className="sr-only" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => pick(e.target.files?.[0])} />
+            <span aria-hidden className="grid size-14 place-items-center rounded-full bg-raised text-ink shadow-[var(--sh-sm)]"><FileUp className="size-6" strokeWidth={1.7} /></span>
+            <span className="text-[15px] font-medium text-ink max-md:hidden">Drop a file here, or</span>
+            <span className="inline-flex h-[var(--control-height)] items-center rounded-[var(--control-radius)] bg-[var(--control-action-fill)] px-4 text-[14px] font-medium text-[var(--control-action-text)]">Choose a file</span>
+            <input id="file-input" type="file" className="sr-only" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
         )}
 
         {file && (
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-3 rounded-xl border p-3">
-              <KindTile kind={versionOf?.kind ?? kind} />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-medium">{file.name}</span>
-                <span className="text-sm text-muted-foreground">{size(file.size)}</span>
-              </span>
-              <Button variant="ghost" size="icon-xl" aria-label="Choose a different file" onClick={() => { setFile(null); setMatch(null); }}>
+          <div className="flex items-center gap-3 rounded-row bg-panel p-2.5 pl-3 ring-1 ring-hair">
+            <KindTile kind={versionOf?.kind ?? kind} size="sm" />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-[14.5px] font-medium text-ink">{file.name}</span>
+              <span className="text-[13px] text-ink-soft">{size(file.size)}</span>
+            </span>
+            {checking ? (
+              <span role="status" className="flex items-center gap-2 pr-2 text-[13.5px] text-ink-soft"><Spinner />Checking what this is…</span>
+            ) : (
+              <Button variant="ghost" size="icon" aria-label="Choose a different file" disabled={busy} onClick={() => { setFile(null); setMatch(null); setStep("file"); setError(null); }}>
                 <X />
               </Button>
-            </div>
-
-            {checking && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />Checking what this is…</p>}
-
-            {!target && match && !checking && (
-              <div className="flex flex-col gap-3 rounded-xl border p-4">
-                <p className="flex items-start gap-2.5 font-medium"><Layers className="mt-0.5 size-5 shrink-0" aria-hidden />This looks like a newer copy of “{match.title}”.</p>
-                <RadioGroup value={asVersion ? "version" : "separate"} onValueChange={(v) => setAsVersion(v === "version")} className="gap-2">
-                  {[{ v: "version", t: "Add it as a new version (answers will use it)" }, { v: "separate", t: "Keep it as a separate document" }].map((o) => (
-                    <Label key={o.v} htmlFor={`as-${o.v}`} className={cn(OPTION, (asVersion ? "version" : "separate") === o.v && OPTION_ON)}>
-                      <RadioGroupItem id={`as-${o.v}`} value={o.v} className={RING} />{o.t}
-                    </Label>
-                  ))}
-                </RadioGroup>
-              </div>
-            )}
-
-            {versionOf && !checking && <RoleChoice role={role} setRole={setRole} label={label} setLabel={setLabel} />}
-
-            {!versionOf && !checking && (
-              <>
-                <div className="flex flex-col gap-2">
-                  <span className="font-medium" id="kind-label">What is it?</span>
-                  <ToggleGroup type="single" variant="outline" value={kind} onValueChange={(v) => v && setKind(v as Kind)} aria-labelledby="kind-label" className="flex flex-wrap justify-start gap-2">
-                    {KINDS.map((k) => (
-                      <ToggleGroupItem key={k} value={k} className="h-10 gap-2 rounded-full! border px-3.5 data-[state=on]:bg-foreground data-[state=on]:text-background">
-                        <KindDot kind={k} />{KIND_LABEL[k]}
-                      </ToggleGroupItem>
-                    ))}
-                  </ToggleGroup>
-                  <p className="text-sm text-muted-foreground">I guessed from the file name. Change it if I got it wrong.</p>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <Label htmlFor="doc-title">Name</Label>
-                  <Input id="doc-title" value={title} onChange={(e) => setTitle(e.target.value)} className="h-11" maxLength={140} />
-                </div>
-              </>
             )}
           </div>
         )}
 
-        {error && <p role="alert" className="rounded-xl bg-warning-tint p-3 text-sm text-warning">{error}</p>}
+        {step === "fit" && (
+          <div className="flex flex-col gap-3">
+            <RadioGroup value={fit} onValueChange={(v) => setFit(v as Fit)} aria-label="What this file is" className="gap-2">
+              {FITS.filter((o) => o.v !== "separate" || !target).map((o) => (
+                <Label key={o.v} htmlFor={`fit-${o.v}`} className={OPTION}>
+                  <RadioGroupItem id={`fit-${o.v}`} value={o.v} className="mt-0.5" />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="font-medium text-ink">{o.t}</span>
+                    <span className="text-[14px] text-ink-soft">{o.d}</span>
+                  </span>
+                </Label>
+              ))}
+            </RadioGroup>
+            {fit === "amendment" && (
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="amend-label">What does it change? (optional)</Label>
+                <Input id="amend-label" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="For example, notice period" maxLength={80} />
+              </div>
+            )}
+          </div>
+        )}
 
-        {file && (
-          <DialogFooter className="gap-2 sm:gap-2">
-            <Button variant="outline" size="xl" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button size="xl" onClick={submit} disabled={busy || checking}>
-              {busy && <LoaderCircle className="animate-spin" />}
-              {busy ? "Uploading…" : versionOf ? `Add to ${versionOf.title.length > 24 ? "this document" : versionOf.title}` : "Add document"}
-            </Button>
+        {step === "kind" && picking && (
+          <RadioGroup value={kind} onValueChange={(v) => setKind(v as Kind)} aria-label="Kind of document" className="grid-cols-2 gap-2">
+            {KINDS.map((k) => (
+              <Label key={k} htmlFor={`kind-${k}`} className={cn(OPTION, "items-center")}>
+                <RadioGroupItem id={`kind-${k}`} value={k} />
+                <KindTile kind={k} size="sm" />
+                <span className="font-medium text-ink">{KIND_LABEL[k]}</span>
+              </Label>
+            ))}
+          </RadioGroup>
+        )}
+
+        {step === "name" && (
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="doc-title">Name</Label>
+            <Input id="doc-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={140} autoFocus />
+          </div>
+        )}
+
+        {error && <p role="alert" className="rounded-row bg-amber-wash p-3 text-[14px] text-amber-ink text-pretty">{error}</p>}
+
+        {step === "fit" && (
+          <>
+            {fit !== "separate" && cost}
+            <DialogFooter>
+              {backButton}
+              {fit === "separate" ? (
+                <Button size="xl" onClick={() => setStep("kind")}>Continue</Button>
+              ) : (
+                <Button size="xl" onClick={submit} pending={busy} pendingLabel="Adding…">{fit === "amendment" ? "Add this change" : "Add this copy"}</Button>
+              )}
+            </DialogFooter>
+          </>
+        )}
+        {step === "kind" && (
+          <DialogFooter>
+            {backButton}
+            {picking ? (
+              <Button size="xl" onClick={() => setStep("name")}>Continue</Button>
+            ) : (
+              <>
+                <Button variant="outline" size="xl" onClick={() => setPicking(true)}>Not quite</Button>
+                <Button size="xl" onClick={() => setStep("name")}>Yes</Button>
+              </>
+            )}
           </DialogFooter>
+        )}
+        {step === "name" && (
+          <>
+            {cost}
+            <DialogFooter>
+              {backButton}
+              <Button size="xl" onClick={submit} pending={busy} pendingLabel="Adding…" disabled={!title.trim()}>Add this document</Button>
+            </DialogFooter>
+          </>
         )}
       </DialogContent>
     </Dialog>

@@ -1,11 +1,12 @@
-import { KIND_LABEL, type Kind } from "../domain/kinds";
-
-/** Short chip label: "Lease · p.13". Long titles fall back to the kind's name; the colour dot carries identity. */
-export function chipLabel(title: string, kind: string, page: number | null, heading?: string | null): string {
-  const name = title.length <= 18 ? title : (KIND_LABEL[kind as Kind] ?? "Document");
-  if (page) return `${name} · p.${page}`;
-  if (heading) return `${name} · ${heading.length > 22 ? heading.slice(0, 21) + "…" : heading}`;
-  return name;
+/** Where a quote is, in plain words: "Page 4 of Shop lease", or "Staff handbook · Holiday" when there are no pages. */
+export function chipLabel(title: string, page: number | null, heading?: string | null): string {
+  if (page) return `Page ${page} of ${title}`;
+  if (heading) return `${title} · ${heading.length > 28 ? heading.slice(0, 27) + "…" : heading}`;
+  return title;
 }
 
 export const pages = (n: number) => `${n} page${n === 1 ? "" : "s"}`;
+
+/** Whether a change has no name of its own: `versionLabel` (src/lib/versions.ts) calls it "Change", and answers saved
+ *  before the remake call it "Amendment". */
+export const unnamedChange = (label: string) => label === "Change" || label === "Amendment";

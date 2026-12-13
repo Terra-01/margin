@@ -82,7 +82,7 @@ export function mockAI(): AI {
     async explain() {
       return {
         headline: "Plain-language explanations need the AI to be connected.",
-        body: "Add your OpenAI key to turn this on. Until then, the passage above is shown exactly as written.",
+        body: "Add your OpenAI key to turn this on. Until then, the words above are shown exactly as written.",
       };
     },
   };

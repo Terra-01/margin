@@ -1,13 +1,16 @@
 "use client";
-import { LoaderCircle, Trash, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import type { Kind } from "@/lib/domain/kinds";
+import { KIND_NOUN } from "./words";
 
-export function DeleteDocumentDialog({ documentId, title, versionCount, open, onOpenChange }: { documentId: string; title: string; versionCount: number; open: boolean; onOpenChange: (o: boolean) => void }) {
+/** Confirm what can't be undone: a question, one sentence of what goes, the act and the safe choice (focused). */
+export function DeleteDocumentDialog({ documentId, title, kind = "other", versionCount, open, onOpenChange }: { documentId: string; title: string; kind?: Kind; versionCount: number; open: boolean; onOpenChange: (o: boolean) => void }) {
   const router = useRouter();
+  const keep = useRef<HTMLButtonElement>(null);
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -16,11 +19,18 @@ export function DeleteDocumentDialog({ documentId, title, versionCount, open, on
   async function remove() {
     setBusy(true);
     setError(null);
-    const r = await fetch(`/api/documents/${documentId}`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: typed }) });
-    const d = (await r.json()) as { receiptId?: string; error?: string };
-    if (!r.ok || !d.receiptId) {
+    let d: { receiptId?: string; error?: string } = {};
+    let ok = false;
+    try {
+      const r = await fetch(`/api/documents/${documentId}`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ confirm: typed }) });
+      ok = r.ok;
+      d = r.status >= 500 ? { error: "I couldn't delete it. That's on my side, and nothing was removed. Please try again." } : await r.json();
+    } catch {
+      d = { error: "I couldn't delete it. Check your connection, then try again. Nothing was removed." };
+    }
+    if (!ok || !d.receiptId) {
       setBusy(false);
-      setError(d.error ?? "That didn't work. Please try again.");
+      setError(d.error ?? "I couldn't delete it. Nothing was removed. Please try again.");
       return;
     }
     onOpenChange(false);
@@ -28,31 +38,32 @@ export function DeleteDocumentDialog({ documentId, title, versionCount, open, on
     router.refresh();
   }
 
+  const files = versionCount > 2 ? `all ${versionCount} of its files` : versionCount === 2 ? "both of its files" : "the file";
   return (
-    <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) { setTyped(""); setError(null); } }}>
-      <DialogContent className="sm:max-w-md" onOpenAutoFocus={(e) => e.preventDefault()}>
-        <DialogHeader className="gap-3">
-          <span className="grid size-11 place-items-center rounded-full bg-destructive/10 text-destructive"><Trash className="size-5" aria-hidden /></span>
-          <DialogTitle className="text-xl">Delete “{title}” for good?</DialogTitle>
-          <DialogDescription className="text-[0.95rem]">There&apos;s no trash or archive. Once it&apos;s gone, it&apos;s gone.</DialogDescription>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        if (busy) return;
+        onOpenChange(o);
+        if (!o) { setTyped(""); setError(null); }
+      }}
+    >
+      <DialogContent className="md:max-w-[30rem]" onOpenAutoFocus={(e) => { e.preventDefault(); keep.current?.focus(); }}>
+        <DialogHeader>
+          <DialogTitle>Delete “{title}”?</DialogTitle>
+          <DialogDescription>
+            This removes {files}, its summary and its quotes in past answers, for good. There&apos;s no undo.
+          </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">This removes</p>
-          <ul className="flex flex-col gap-2 text-[0.95rem]">
-            {[versionCount > 1 ? `All ${versionCount} files: every version and amendment` : "The file", "Its overview and everything used to search it", "Its quotes in past answers. They'll say “source deleted”."].map((t) => (
-              <li key={t} className="flex gap-2.5"><X className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden />{t}</li>
-            ))}
-          </ul>
-        </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="confirm-delete" className="block text-sm font-medium">Type <strong className="font-semibold">delete</strong> to confirm</label>
-          <Input id="confirm-delete" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" className="h-11" />
+          <label htmlFor="confirm-delete" className="text-sm font-medium text-ink">Type <strong className="font-semibold">delete</strong> to confirm</label>
+          <Input id="confirm-delete" value={typed} onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && matches && !busy) remove(); }} autoComplete="off" autoCapitalize="off" spellCheck={false} />
         </div>
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <DialogFooter className="gap-2 sm:gap-2">
-          <Button variant="outline" size="xl" onClick={() => onOpenChange(false)}>Keep it</Button>
-          <Button size="xl" variant="destructive-solid" disabled={!matches || busy} onClick={remove}>
-            {busy && <LoaderCircle className="animate-spin" />}Delete forever
+        {error && <p role="alert" className="rounded-row bg-bad-wash p-3 text-[14px] text-bad-ink text-pretty">{error}</p>}
+        <DialogFooter>
+          <Button ref={keep} variant="outline" size="xl" disabled={busy} onClick={() => onOpenChange(false)}>Keep it</Button>
+          <Button size="xl" variant="destructive-solid" disabled={!matches} pending={busy} pendingLabel="Deleting…" onClick={remove}>
+            Delete this {KIND_NOUN[kind]}
           </Button>
         </DialogFooter>
       </DialogContent>

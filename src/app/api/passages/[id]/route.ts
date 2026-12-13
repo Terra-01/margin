@@ -6,7 +6,7 @@ import { currentVersion, versionLabel } from "@/lib/versions";
 /** A cited passage with the text around it, for the source panel. */
 export const GET = withUser<{ params: Promise<{ id: string }> }>(async (userId, _req, { params }) => {
   const p = await db.passage.findFirst({ where: { id: (await params).id, userId }, include: { document: { include: { versions: true } }, version: true } });
-  if (!p) return NextResponse.json({ error: "This passage no longer exists. Its document may have been deleted." }, { status: 404 });
+  if (!p) return NextResponse.json({ error: "I can’t find this page any more. Its document may have been deleted." }, { status: 404 });
   const around = await db.passage.findMany({
     where: { versionId: p.versionId, userId, index: { gte: p.index - 1, lte: p.index + 1 }, ...(p.page != null ? { page: p.page } : {}) },
     orderBy: { index: "asc" },

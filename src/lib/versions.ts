@@ -2,9 +2,10 @@ import type { DocumentVersion } from "@/generated/prisma/client";
 
 type V = Pick<DocumentVersion, "number" | "role" | "label" | "status" | "active" | "createdAt">;
 
+/** How a person sees one file of a document: "Copy 2", or a change's own name ("Notice period"), else "Change". */
 export function versionLabel(v: Pick<V, "number" | "role" | "label">): string {
-  if (v.role === "amendment") return v.label || "Amendment";
-  return v.label ? `v${v.number} · ${v.label}` : `v${v.number}`;
+  if (v.role === "amendment") return v.label || "Change";
+  return v.label ? `Copy ${v.number} · ${v.label}` : `Copy ${v.number}`;
 }
 
 /** The main version answers come from: the newest active original/replacement. */

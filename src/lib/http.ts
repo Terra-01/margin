@@ -13,9 +13,9 @@ export function withUser<C>(handler: (userId: string, req: Request, ctx: C) => P
       return await handler(userId, req, ctx);
     } catch (err) {
       if (err instanceof UserError) return NextResponse.json({ error: err.message }, { status: 400 });
-      if (err instanceof ZodError || err instanceof SyntaxError) return NextResponse.json({ error: "That request wasn’t valid." }, { status: 400 });
+      if (err instanceof ZodError || err instanceof SyntaxError) return NextResponse.json({ error: "I didn’t understand that. Please try again." }, { status: 400 });
       console.error(err);
-      return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+      return NextResponse.json({ error: "That’s on our side. Your documents are safe. Please try again." }, { status: 500 });
     }
   };
 }

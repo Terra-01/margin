@@ -15,7 +15,7 @@ export function AddDocumentButton({ autoOpen = false, target, label, variant = "
       trigger={
         <Button size="xl" variant={variant}>
           {target ? <Upload /> : <Plus />}
-          {label ?? (target ? "Upload new version" : "Add a document")}
+          {label ?? (target ? "Add a newer copy or change" : "Add a document")}
         </Button>
       }
     />
