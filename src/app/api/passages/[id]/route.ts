@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { withUser } from "@/lib/http";
+import { changeName } from "@/lib/ui/labels";
 import { activeAmendments, currentVersion, versionLabel } from "@/lib/versions";
 
 /** A cited passage with the text around it, for the source panel. */
@@ -32,6 +33,8 @@ export const GET = withUser<{ params: Promise<{ id: string }> }>(async (userId, 
     document: { id: p.document.id, title: p.document.title, kind: p.document.kind },
     version: {
       id: p.version.id, label: versionLabel(p.version), role: p.version.role, active: p.version.active,
+      // A change is named by itself (its label, else its file name), so its page 1 is never shown as the document's.
+      name: p.version.role === "amendment" ? changeName(p.version.label, p.version.fileName) : null,
       isCurrent: p.version.role === "amendment" ? p.version.active : cur?.id === p.version.id,
     },
     changes,

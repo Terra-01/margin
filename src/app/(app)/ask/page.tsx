@@ -6,6 +6,7 @@ import { GettingStarted } from "@/components/ask/getting-started";
 import { HomeSection } from "@/components/ask/home-section";
 import { QuestionButton } from "@/components/ask/question-button";
 import { questionCost } from "@/components/ask/question-cost";
+import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { listDocuments } from "@/lib/documents";
@@ -28,10 +29,11 @@ const STATUS: Record<string, { icon: LucideIcon; label: string }> = {
 export default async function HomePage({ searchParams }: PageProps<"/ask">) {
   const userId = await requireUserId();
   const { scope } = (await searchParams) as { scope?: string };
-  const [docs, recent, cost] = await Promise.all([
+  const [docs, recent, cost, receipt] = await Promise.all([
     listDocuments(userId),
     db.question.findMany({ where: { userId }, orderBy: { createdAt: "desc" }, take: 6, select: { id: true, question: true, status: true } }),
     questionCost(userId),
+    db.deletionReceipt.findFirst({ where: { userId }, select: { id: true } }),
   ]);
   const ready = docs.filter((d) => d.status === "ready");
   const scoped = ready.find((d) => d.id === scope);
@@ -39,6 +41,9 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
   const boxShown = docs.length > 0;
   const unreadable = docs.filter((d) => d.status === "failed");
   const outOfQuestions = boxShown && !!cost.usedUp;
+  // Someone who has asked a question or deleted a document has been here before: no first run for them, even with
+  // no documents left ("Delete everything" clears both, so that starts over).
+  const returning = recent.length > 0 || !!receipt;
 
   return (
     <div className="mx-auto flex w-full max-w-[680px] flex-col gap-10 px-5 pt-8 pb-12 md:pt-16">
@@ -48,14 +53,19 @@ export default async function HomePage({ searchParams }: PageProps<"/ask">) {
           <p className="max-w-[32rem] text-[15.5px] leading-[1.5] text-ink-soft text-pretty">
             {boxShown
               ? "Ask me anything about your documents. I answer only from them, and show you the page every answer comes from."
-              : "I answer questions from your own documents, and show you the page every answer comes from. Three short steps to start."}
+              : returning
+                ? "You have no documents right now. Add one and ask me anything about it."
+                : "I answer questions from your own documents, and show you the page every answer comes from. Three short steps to start."}
           </p>
+          {!boxShown && returning && (
+            <Button size="xl" asChild className="mt-4 max-sm:w-full"><Link href="/documents?add=1">Add a document</Link></Button>
+          )}
         </header>
         {boxShown && <AskComposer docs={ready.map((d) => ({ id: d.id, title: d.title, kind: d.kind }))} defaultScope={scoped?.id ?? null} cost={cost} />}
         {outOfQuestions && <Art name="limit-reached" decorative className="mx-auto w-[200px] max-md:w-[160px]" sizes="200px" />}
       </div>
 
-      <GettingStarted docId={(ready[0] ?? docs[0])?.id ?? null} readyNow={ready.length > 0} asked={recent.length > 0} boxShown={boxShown} art={!outOfQuestions} />
+      {!returning && <GettingStarted docId={(ready[0] ?? docs[0])?.id ?? null} readyNow={ready.length > 0} asked={recent.length > 0} boxShown={boxShown} art={!outOfQuestions} />}
 
       {unreadable.length > 0 && (
         <HomeSection title="Needs you">

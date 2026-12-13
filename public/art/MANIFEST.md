@@ -2,6 +2,10 @@
 
 Direction: 3 — flat-grain (see docs/art-directions/PROMPTS.md), re-generated with a fully transparent background so each image works on light and dark screens. All 12 made with ChatGPT image generation in one chat, 2026-12-13. Downloaded as RGBA PNG; anything over 1280px on the long side scaled down with `sips -Z 1280`, then to 1024px with `sips -Z 1024`. Every file was checked: corner pixels are fully transparent (alpha 0) and 42–72% of pixels are fully transparent.
 
+**Night versions (public/art/dark/).** Each picture has a dark-theme twin of the same name, made by `node scripts/art-dark.mjs` (sharp, already a Next dependency). It moves only the low-saturation neutrals, along one line: near-black ink becomes the dark theme's ink (#ECE9E3) and cream paper becomes a dark warm panel (#2A2823), so grain and soft edges carry over and solid ink shapes read as light ones. Sage, dusty blue and the yellow highlight keep their hue (sage and blue about 10% darker, yellow at full light so it still glows); alpha is kept. `Art` (src/components/art.tsx) renders both and the `.dark` class shows one; both stay lazy, so only the visible one loads. Re-run the script after changing or adding a picture.
+
+**Alpha cleanup (2026-12-13).** The same script checks each picture for haze: pixels with alpha under 60 that are more than 3px from anything solid. home-start.png had it over 33% of the picture (a faint box and glow behind the objects) and was cleared to alpha 0; every other picture has under 2%, which is anti-aliasing and intended soft detail, and was left alone. home-start.png was also cropped to its objects (1024 × 682 → 1024 × 384) so the strip can span a phone's column.
+
 Shared style line (the PROMPTS.md flat-grain line, with the cream background swapped for transparency and the grain kept on the shapes; aspect varies per image):
 
 > modern flat editorial vector spot illustration, bold simple geometric shapes, limited palette of warm near-black ink #1C1A15 on a fully TRANSPARENT background (PNG with alpha channel: no backdrop, no background colour, no paper square, no shadow plate), soft sage green and soft dusty blue tints, plus one small highlighter-yellow #F5D547 accent; subtle print grain / noise texture on the shapes themselves, slight flat offset shadows, crisp edges, contemporary premium SaaS editorial feel, not childish, not cartoonish. No text, letters, numbers or symbols anywhere (pages show only abstract horizontal lines). No logos, no people, no faces. Single centered subject with generous empty space around it.
@@ -40,7 +44,7 @@ Revision (one round, this is the version used):
 
 - **Screen / placement:** Home, getting-started list
 - **Alt text:** A page going into a tray, a short summary card, and a speech bubble with a page behind it.
-- **Size:** 1024 × 682 px
+- **Size:** 1024 × 384 px (cropped from 1024 × 682, and haze cleared; see above)
 - **Alpha:** yes (transparent background)
 - **Prompt:**
 

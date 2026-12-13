@@ -67,7 +67,7 @@ test("spot a newer copy of an existing document", async ({ page, request }) => {
   await upload(request, "Business insurance policy.pdf", "insurance", { title: "Business insurance policy" });
   await page.goto("/documents?add=1");
   await page.locator("#file-input").setInputFiles({ name: "Business insurance policy 2027.pdf", mimeType: "application/pdf", buffer: readFileSync("tests/fixtures/Business insurance policy.pdf") });
-  await expect(page.getByText("Is this a newer copy of “Business insurance policy”?")).toBeVisible();
+  await expect(page.getByText("How does this go with “Business insurance policy”?")).toBeVisible();
   await expect(page.getByRole("radio", { name: /A newer copy/ })).toBeChecked();
 });
 
@@ -113,7 +113,10 @@ test("download your data as one zip", async ({ page, request }) => {
 test("after the daily export limit, the data page explains instead of downloading", async ({ page, request }) => {
   for (let i = 0; i < 10; i++) expect((await request.get("/api/account/export", { maxRedirects: 0 })).status()).toBe(200);
   await page.goto("/data");
-  await page.getByRole("link", { name: "Download" }).click();
+  await expect(page.getByRole("button", { name: "Available tomorrow" })).toBeDisabled();
+  await expect(page.getByRole("status")).toContainText(/You.ve downloaded your data 10 times in the last day/);
+  // A stale link or a second tab still lands back here with the note, not a JSON error.
+  await page.goto("/api/account/export");
   await expect(page).toHaveURL(/\/data\?limit=export$/);
   await expect(page.getByRole("status")).toContainText(/You.ve downloaded your data 10 times in the last day/);
 });

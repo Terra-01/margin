@@ -5,7 +5,19 @@ export function chipLabel(title: string, page: number | null, heading?: string |
   return title;
 }
 
-export const pages = (n: number) => `${n} page${n === 1 ? "" : "s"}`;
+/** A change's own name: the label it was given, else its file name without the extension ("Shop lease side letter"). */
+export const changeName = (label: string | null, fileName: string) => label?.trim() || fileName.replace(/\.[^./]+$/, "");
+
+/** A change in plain words: the change “Notice period”, or "a change" when its name is unknown. */
+export const theChange = (name: string | null) => (name ? `the change “${name}”` : "a change");
+
+/** Where a quote from a change is, named by the change, never by the document it changes (its page 1 is not the
+ *  document's page 1). Short for the chip: "Page 1 of the change “Notice period”". `full` adds what it changes, for the
+ *  accessible name and the source panel: "Page 1 of the change “Notice period” to Shop lease". */
+export const changeLabel = (name: string | null, title: string, page: number | null, heading?: string | null, full = false) =>
+  chipLabel(full ? `${theChange(name)} to ${title}` : theChange(name), page, heading);
+
+export const pages =(n: number) => `${n} page${n === 1 ? "" : "s"}`;
 
 /** Whether a change has no name of its own: `versionLabel` (src/lib/versions.ts) calls it "Change", and answers saved
  *  before the remake call it "Amendment". */

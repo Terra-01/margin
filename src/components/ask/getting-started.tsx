@@ -8,7 +8,8 @@ import { HomeSection } from "./home-section";
 
 type Step = { title: string; line: string; done: boolean; action: React.ReactNode };
 
-/** The first run, in three steps that tick themselves from what already exists. Gone once all three are done.
+/** The first run, in three steps that tick themselves from what already exists. Gone once all three are done, and
+ *  never shown to someone returning (Home decides that).
  *  `docId`: the document to read (a ready one if there is one); `readyNow`: whether any document is ready to ask;
  *  `art`: show the three-steps picture (off when Home already shows another). */
 export function GettingStarted({ docId, readyNow, asked, boxShown, art = true }: { docId: string | null; readyNow: boolean; asked: boolean; boxShown: boolean; art?: boolean }) {
@@ -38,7 +39,7 @@ export function GettingStarted({ docId, readyNow, asked, boxShown, art = true }:
 
   return (
     <HomeSection title="Getting started" meta={`${done} of 3 done`}>
-      {art && <Art name="home-start" decorative className="mx-auto my-2 w-[264px] max-md:w-[176px]" sizes="264px" />}
+      {art && <Art name="home-start" decorative className="mx-auto my-2 w-full max-w-[400px]" sizes="(max-width: 767px) 100vw, 400px" />}
       <ol className="flex flex-col">
         {steps.map((s, i) => (
           <li key={s.title} aria-current={i === current ? "step" : undefined} className="flex flex-col gap-3 border-b border-hair py-4 last:border-b-0 sm:flex-row sm:items-center">

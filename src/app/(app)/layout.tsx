@@ -2,12 +2,12 @@ import { Account, accountName } from "@/components/account";
 import { Sidebar, TabBar, TopBar } from "@/components/nav";
 import { SourceProvider } from "@/components/sources/source-context";
 import { requireUserId } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { countKeptDocuments } from "@/lib/documents";
 import { MAX_DOCUMENTS } from "@/lib/limits";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const userId = await requireUserId();
-  const count = await db.document.count({ where: { userId } });
+  const count = await countKeptDocuments(userId);
   return (
     <SourceProvider>
       <div data-app-shell="" className="flex min-h-dvh bg-canvas">

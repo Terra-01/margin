@@ -10,6 +10,7 @@ import { requireUserId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { listDocuments } from "@/lib/documents";
 import type { AnswerPayload } from "@/lib/rag/answer";
+import { changeName } from "@/lib/ui/labels";
 import { versionLabel } from "@/lib/versions";
 
 export const metadata = { title: "Answer" };
@@ -23,19 +24,21 @@ export default async function AnswerPage({ params }: PageProps<"/ask/[id]">) {
   const versionIds = payload.status === "source_deleted" ? [] : Object.values(payload.sources).flatMap((s) => (s.versionId ? [s.versionId] : []));
   // Documents cited from their main copy that have a change in use: the answer says so under the points that cite them.
   const mainDocIds = payload.status === "source_deleted" ? [] : [...new Set(Object.values(payload.sources).filter((s) => !s.isAmendment).map((s) => s.documentId))];
-  const [inUseRows, changeRows] = await Promise.all([
-    db.documentVersion.findMany({ where: { userId, id: { in: versionIds }, active: true }, select: { id: true } }),
+  const [versionRows, changeRows] = await Promise.all([
+    db.documentVersion.findMany({ where: { userId, id: { in: versionIds } }, select: { id: true, active: true, role: true, label: true, fileName: true } }),
     db.documentVersion.findMany({
       where: { userId, documentId: { in: mainDocIds }, role: "amendment", active: true, status: "ready" },
       orderBy: { number: "asc" },
       select: { id: true, documentId: true, number: true, role: true, label: true },
     }),
   ]);
-  const inUse = new Set(inUseRows.map((v) => v.id));
+  const inUse = new Set(versionRows.filter((v) => v.active).map((v) => v.id));
+  // Each cited change's own name, so its parts are never labelled as pages of the document it changes.
+  const changeNames = Object.fromEntries(versionRows.filter((v) => v.role === "amendment").map((v) => [v.id, changeName(v.label, v.fileName)]));
   const changes: DocChanges = {};
   for (const c of changeRows) {
     const first = await db.passage.findFirst({ where: { userId, versionId: c.id }, orderBy: { index: "asc" }, select: { id: true } });
-    (changes[c.documentId] ??= []).push({ label: versionLabel(c), firstPartId: first?.id ?? null });
+    (changes[c.documentId] ??= []).push({ versionId: c.id, label: versionLabel(c), firstPartId: first?.id ?? null });
   }
   const ready = docs.filter((d) => d.status === "ready").map((d) => ({ id: d.id, title: d.title, kind: d.kind }));
   return (
@@ -47,7 +50,7 @@ export default async function AnswerPage({ params }: PageProps<"/ask/[id]">) {
         <p className="text-[13px] text-muted-foreground">You asked</p>
         <h1 className="font-display text-[26px] leading-[1.2] font-light tracking-[-0.03em] text-balance text-ink md:text-[30px]">{q.question}</h1>
       </div>
-      <AnswerView payload={payload} inUse={inUse} changes={changes} />
+      <AnswerView payload={payload} inUse={inUse} changes={changes} changeNames={changeNames} />
       <div className="sticky bottom-(--bottom-nav-h) z-10 mt-auto bg-background pt-2 pb-3 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-linear-to-t before:from-background before:to-transparent md:bottom-0 md:pb-6">
         <AskComposer docs={ready} defaultScope={q.scopeDocumentId} placeholder="Ask a follow-up" showScope={false} cost={cost} />
       </div>

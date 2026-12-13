@@ -1,5 +1,5 @@
 import { Download, ReceiptText, Sparkles, SunMoon, Trash2, type LucideIcon } from "lucide-react";
-import { Art, ART_PLATE } from "@/components/art";
+import { Art } from "@/components/art";
 import { actionCost } from "@/components/ask/question-cost";
 import { DeleteAccount } from "@/components/delete-account";
 import { ReceiptRow } from "@/components/documents/receipt";
@@ -48,7 +48,7 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
       <PageTitle title="Your data" sub="Only you can see your documents. I don't learn from them, and nor does anyone else." />
       {/* One picture per page: the limit's own, when downloads are used up. */}
       {!exportLimited && (
-        <div className={cn("flex justify-center rounded-card bg-panel px-6 py-5 ring-1 ring-hair max-md:py-3", ART_PLATE)}>
+        <div className="flex justify-center rounded-card bg-panel px-6 py-5 ring-1 ring-hair max-md:py-3">
           <Art name="your-data" className="w-[240px] max-md:w-[152px]" sizes="240px" />
         </div>
       )}
@@ -74,12 +74,22 @@ export default async function DataPage({ searchParams }: { searchParams: Promise
         >
           {receipts.length === 0 ? "Nothing deleted yet. When you delete a document, I keep a receipt of what went." : "When you delete a document, I keep a receipt of what went."}
         </Row>
-        <Row icon={Download} title="Download your data" action={<Button variant="outline" size="xl" asChild><a href="/api/account/export"><Download />Download</a></Button>}>
+        <Row
+          icon={Download}
+          title="Download your data"
+          action={
+            exportLimited ? (
+              <Button variant="outline" size="xl" disabled aria-describedby="export-limit">Available tomorrow</Button>
+            ) : (
+              <Button variant="outline" size="xl" asChild><a href="/api/account/export"><Download />Download</a></Button>
+            )
+          }
+        >
           Every file you added, with its summary, your answers and your receipts, in one zip.{!exportLimited && ` ${cost.text}`}
           {exportLimited && (
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-row bg-amber-wash px-3 py-2">
               <Art name="limit-reached" decorative className="w-[140px] max-md:w-[120px]" sizes="140px" />
-              <p role="status" className="min-w-0 flex-[1_1_12rem] font-medium text-amber-ink">{usedUp("export")}</p>
+              <p id="export-limit" role="status" className="min-w-0 flex-[1_1_12rem] font-medium text-amber-ink">{usedUp("export")}</p>
             </div>
           )}
         </Row>

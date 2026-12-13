@@ -5,21 +5,26 @@ import { useState } from "react";
 import { Art } from "@/components/art";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { shortDay } from "./words";
 
 export type Receipt = { id: string; title: string; items: string[]; createdAt: string };
 
-/** A receipt's lines in plain words, as a list of what went. Older receipts were stored in older words, so both are read. */
+/** A receipt's lines in plain words, as a list of what went. Older receipts were stored in older words, so those are
+ *  said the new way here: the items are kept as text. */
+const files = (n: string) => `${n === "2" ? "Both files" : `All ${n} files`}: every copy and every change`;
 function plain(item: string) {
   return item
     .replace(/^Removed the file$/, "The file")
-    .replace(/^Removed all (\d+) files \(every (?:version and amendment|copy and change)\)$/, "All $1 files: every copy and every change")
+    .replace(/^Removed all (\d+) files \(every (?:version and amendment|copy and change)\)$/, (_, n: string) => files(n))
     .replace(/^Removed its (?:overview|summary) and everything used to search it$/, "Its summary, and everything I used to search it")
-    .replace(/^Removed it from (\d+) past answers?\. They now say “source deleted”\.$/, (_, n: string) => `Its quotes in ${n} past ${n === "1" ? "answer" : "answers"}. ${n === "1" ? "It now says" : "They now say"} “source deleted”.`)
+    .replace(/^Removed it from (\d+) past answers?\. They now say “source deleted”\.$/, (_, n: string) =>
+      `Its quotes in ${n === "1" ? "1 past answer. It now says" : `${n} past answers. They now say`} “The document behind this answer was deleted.”`)
     .replace(/^No past answers used it$/, "No past answers used it, so none changed");
 }
 
-const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-const time = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+/** Calwyn's house date, "Sun 13 Dec", and its 24-hour time where the moment matters: "Sun 13 Dec, 23:46". */
+const day = (iso: string) => shortDay(new Date(iso));
+const dayTime = (iso: string) => `${day(iso)}, ${new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false })}`;
 
 export function ReceiptDialog({ receipt, open, onOpenChange, aiProvider }: { receipt: Receipt; open: boolean; onOpenChange: (o: boolean) => void; aiProvider: boolean }) {
   return (
@@ -27,7 +32,7 @@ export function ReceiptDialog({ receipt, open, onOpenChange, aiProvider }: { rec
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>“{receipt.title}” is gone.</DialogTitle>
-          <DialogDescription>Receipt · Deleted {day(receipt.createdAt)} at {time(receipt.createdAt)}</DialogDescription>
+          <DialogDescription>Receipt · Deleted {dayTime(receipt.createdAt)}</DialogDescription>
         </DialogHeader>
         <Art name="deleted-gone" decorative className="w-[128px] max-md:w-[104px]" sizes="128px" />
         <div className="flex flex-col gap-2">
@@ -83,8 +88,11 @@ export function ReceiptRow({ receipt, aiProvider }: { receipt: Receipt; aiProvid
         className="flex min-h-11 w-full items-center gap-3 rounded-row px-2 py-2 text-left outline-none transition-colors hover:bg-wash focus-visible:outline-2 focus-visible:outline-blue"
       >
         <ReceiptText className="size-4 shrink-0 text-ink-soft" strokeWidth={1.8} aria-hidden />
-        <span className="min-w-0 flex-1 truncate text-[14.5px] text-ink">“{receipt.title}”</span>
-        <span className="shrink-0 text-[13px] text-ink-soft tabular-nums">Deleted {day(receipt.createdAt)}</span>
+        {/* On a phone the date sits under the name, so the name keeps the row's width. */}
+        <span className="flex min-w-0 flex-1 flex-col md:flex-row md:items-center md:gap-3">
+          <span className="min-w-0 truncate text-[14.5px] text-ink md:flex-1">“{receipt.title}”</span>
+          <span className="text-[13px] text-ink-soft tabular-nums md:shrink-0">Deleted {day(receipt.createdAt)}</span>
+        </span>
         <ChevronRight className="size-4 shrink-0 text-ghost" strokeWidth={1.8} aria-hidden />
       </button>
       <ReceiptDialog receipt={receipt} open={open} onOpenChange={setOpen} aiProvider={aiProvider} />

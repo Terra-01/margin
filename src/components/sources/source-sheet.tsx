@@ -10,7 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Spinner } from "@/components/ui/spinner";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import type { Kind } from "@/lib/domain/kinds";
-import { changeNote, unnamedChange } from "@/lib/ui/labels";
+import { changeLabel, changeNote, chipLabel, theChange, unnamedChange } from "@/lib/ui/labels";
 import { cn } from "@/lib/utils";
 import { copyWithReceipt } from "./copy";
 import { Highlighted } from "./highlight";
@@ -21,7 +21,7 @@ type Change = { versionId: string; label: string; firstPartId: string | null };
 type Passage = {
   id: string; page: number | null; pageCount: number | null; heading: string | null;
   document: { id: string; title: string; kind: string };
-  version: { id: string; label: string; role: string; active: boolean; isCurrent: boolean };
+  version: { id: string; label: string; role: string; active: boolean; isCurrent: boolean; name: string | null };
   blocks: { id: string; text: string; heading: string | null; isTarget: boolean }[];
   changes: Change[];
 };
@@ -45,16 +45,21 @@ function usePassage(id: string | undefined) {
 
 /** Where the page is, in plain words: "Page 4 of 12", or its heading when it has no pages. */
 const where = (p: Passage) => (p.page ? `Page ${p.page}${p.pageCount ? ` of ${p.pageCount}` : ""}` : (p.heading ?? "From the document"));
+const isChange = (p: Passage) => p.version.role === "amendment";
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A part from a change is named by the change ("The change “Notice period”"), never as the document's own page. */
+const title = (p: Passage) => (isChange(p) ? cap(theChange(p.version.name)) : p.document.title);
+/** The same, saying what the change changes: "The change “Notice period” to Shop lease". */
+const from = (p: Passage) => (isChange(p) ? `${title(p)} to ${p.document.title}` : p.document.title);
 /** Which copy it is from, said only when it isn't the main, newest one. */
-const copyNote = (p: Passage) =>
-  p.version.role === "amendment" ? (unnamedChange(p.version.label) ? "A change to the document" : `A change: “${p.version.label}”`) : !p.version.isCurrent ? "An older copy" : null;
+const copyNote = (p: Passage) => (isChange(p) ? `A change to ${p.document.title}` : !p.version.isCurrent ? "An older copy" : null);
 const quoted = (p: Passage, quote?: string) => quote ?? p.blocks.find((b) => b.isTarget)?.text ?? "";
 
 function PageCard({ passage, quote }: { passage: Passage; quote?: string }) {
   return (
     <article className="rounded-card border border-hair bg-raised p-5 text-[16px] leading-[1.7] text-ink sm:p-7">
       <p className="mb-3 flex justify-between gap-3 text-[12.5px] text-muted-foreground">
-        <span className="truncate">{passage.document.title}</span>
+        <span className="truncate">{from(passage)}</span>
         {passage.page && <span className="shrink-0 tabular-nums">Page {passage.page}</span>}
       </p>
       <div className="flex flex-col gap-3">
@@ -116,11 +121,11 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
         <div className="flex items-center gap-3">
           {p ? <KindTile kind={p.document.kind} size="sm" /> : <span className="size-8 rounded-md bg-deep" />}
           <div className="min-w-0">
-            <SheetTitle className="truncate text-[16px] leading-tight font-medium">{p?.document.title ?? "Opening the page…"}</SheetTitle>
+            <SheetTitle className="line-clamp-2 text-[16px] leading-tight font-medium">{p ? title(p) : "Opening the page…"}</SheetTitle>
             <SheetDescription className="text-[13.5px]">{p ? [where(p), note].filter(Boolean).join(" · ") : " "}</SheetDescription>
           </div>
         </div>
-        {p && p.version.role !== "amendment" && !p.version.isCurrent && <Badge variant="outline" className="mt-2 w-fit">An older copy: I don&apos;t use it for new answers</Badge>}
+        {p && !isChange(p) && !p.version.isCurrent && <Badge variant="outline" className="mt-2 w-fit">An older copy: I don&apos;t use it for new answers</Badge>}
       </SheetHeader>
 
       {total > 1 && (
@@ -168,7 +173,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
               <Button variant="outline" size="xl" className="col-span-2" onClick={runExplain} pending={explain?.loading} pendingLabel="Explaining…">
                 <BookOpen />Explain in plain words
               </Button>
-              <Button variant="outline" size="xl" onClick={() => copyWithReceipt(`“${quoted(p, refTo.quote)}” (${p.document.title}, ${where(p)})`, "Copied, with its source.")}>
+              <Button variant="outline" size="xl" onClick={() => copyWithReceipt(`“${quoted(p, refTo.quote)}” (${from(p)}, ${where(p)})`, "Copied, with its source.")}>
                 <Copy />Copy
               </Button>
               <Button variant="outline" size="xl" asChild>
@@ -186,7 +191,7 @@ function SinglePassage({ refTo, index, total, onIndex }: { refTo: SourceRef; ind
             </Button>
             <blockquote className="rounded-card border border-hair bg-raised p-4 text-[16px] leading-relaxed text-ink">
               <mark className="quote">{quoted(p, refTo.quote)}</mark>
-              <span className="mt-2 block text-[12.5px] text-muted-foreground">{p.document.title} · {where(p)}</span>
+              <span className="mt-2 block text-[12.5px] text-muted-foreground">{from(p)} · {where(p)}</span>
             </blockquote>
             <section className="flex flex-col gap-2 rounded-card border border-hair bg-panel p-5">
               <p className="flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground">
@@ -209,7 +214,7 @@ function ComparePane({ refTo, tag }: { refTo: SourceRef; tag: { label: string; t
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[15px] font-medium text-ink">{p ? (p.page ? `Page ${p.page} of ${p.document.title}` : p.document.title) : "Opening the page…"}</span>
+        <span className="text-[15px] font-medium text-ink">{p ? (isChange(p) ? cap(changeLabel(p.version.name, p.document.title, p.page, null, true)) : chipLabel(p.document.title, p.page)) : "Opening the page…"}</span>
         <Badge className={tag.tone === "applies" ? "bg-[var(--c-tint-green)] text-[color:var(--c-tint-green-ink)]" : "bg-[var(--c-tint-grey)] text-[color:var(--c-tint-grey-ink)]"}>{tag.label}</Badge>
       </div>
       {data?.error && <p className="text-[14px] text-muted-foreground">{data.error}</p>}

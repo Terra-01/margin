@@ -186,7 +186,7 @@ function SummaryTab({ documentId, kind, overview, changes }: { documentId: strin
             ? changes[0] ? `A change, “${changes[0]}”, applies to this document.` : "A change applies to this document."
             : `${changes.length} changes apply to this document.`}{" "}
           Where they disagree, the change wins.{" "}
-          <Link href={`/documents/${documentId}?tab=versions`} className="text-ink underline decoration-edge underline-offset-4 hover:decoration-current">See {changes.length === 1 ? "it" : "them"}</Link>
+          <Link href={`/documents/${documentId}?tab=versions`} className="relative text-ink underline decoration-edge underline-offset-4 hover:decoration-current pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3.5 pointer-coarse:after:content-['']">See {changes.length === 1 ? "it" : "them"}</Link>
         </span>
       </p>
     );

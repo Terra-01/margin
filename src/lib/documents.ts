@@ -49,6 +49,12 @@ export async function getDocument(userId: string, id: string) {
   return db.document.findFirst({ where: { id, userId }, include: { versions: { orderBy: { number: "desc" } } } });
 }
 
+/** Documents that take one of the MAX_DOCUMENTS slots: a file I couldn't read doesn't, so only documents with at
+ *  least one copy that isn't failed count. */
+export function countKeptDocuments(userId: string) {
+  return db.document.count({ where: { userId, versions: { some: { status: { not: "failed" } } } } });
+}
+
 type UploadInput = { file: File; kind: DocKind; title?: string; documentId?: string; role?: "replacement" | "amendment"; label?: string };
 
 /** Store an uploaded file as a new document, or as a new version of an existing one. */
@@ -69,7 +75,7 @@ export async function createUpload(userId: string, input: UploadInput) {
     number = Math.max(0, ...doc.versions.map((v) => v.number)) + 1;
     role = input.role ?? "replacement";
   } else {
-    const count = await db.document.count({ where: { userId } });
+    const count = await countKeptDocuments(userId);
     if (count >= MAX_DOCUMENTS) throw new UserError(`You can keep up to ${MAX_DOCUMENTS} documents for now. Delete one to add another.`);
   }
   const stored = (await db.documentVersion.aggregate({ where: { userId }, _sum: { sizeBytes: true } }))._sum.sizeBytes ?? 0;
@@ -109,10 +115,13 @@ export async function deleteDocument(userId: string, id: string) {
   const citesIt = (a: unknown) => Object.values((a as { sources?: Record<string, { documentId: string }> } | null)?.sources ?? {}).some((s) => s.documentId === id);
   const cited = mentioning.filter((q) => citesIt(q.answer));
   const searchedOnly = mentioning.filter((q) => !citesIt(q.answer));
+  const files = doc.versions.length;
   const items = [
-    `Removed ${doc.versions.length === 1 ? "the file" : `all ${doc.versions.length} files (every copy and change)`}`,
-    "Removed its summary and everything used to search it",
-    cited.length ? `Removed it from ${cited.length} past answer${cited.length === 1 ? "" : "s"}. They now say “source deleted”.` : "No past answers used it",
+    files === 1 ? "The file" : `${files === 2 ? "Both files" : `All ${files} files`}: every copy and every change`,
+    "Its summary, and everything I used to search it",
+    cited.length
+      ? `Its quotes in ${cited.length === 1 ? "1 past answer. It now says" : `${cited.length} past answers. They now say`} “The document behind this answer was deleted.”`
+      : "No past answers used it, so none changed",
   ];
   const { receipt, fileKeys } = await db.$transaction(async (tx) => {
     await tx.question.updateMany({

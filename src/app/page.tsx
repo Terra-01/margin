@@ -42,22 +42,25 @@ export default async function Welcome() {
               <Button size="xl" asChild><Link href="/documents">Continue (local development)</Link></Button>
             )}
           </div>
-          <Art name="landing-hero" preload className="mt-10 w-full max-w-[300px] md:mt-14 md:max-w-[440px]" sizes="(max-width: 767px) 300px, 440px" />
         </section>
 
-        {/* What an answer looks like: the question, the answer with its page, and the exact words in yellow. */}
-        <figure aria-label="An example answer" className="mx-auto flex w-full max-w-[560px] flex-col gap-4 rounded-card bg-panel p-5 ring-1 ring-hair md:p-6">
-          <p className="max-w-[85%] self-end rounded-[18px] rounded-br-md bg-raised px-4 py-2.5 text-[15px] text-ink shadow-sm">Who fixes the boiler if it breaks?</p>
-          <p className="text-[17px] leading-relaxed text-ink">
-            <strong className="font-semibold">Your landlord does.</strong> Your lease says they look after the heating and hot water.
-            <span className="ml-1.5 inline-flex h-6 items-center gap-1.5 rounded-tag bg-raised px-2 align-[0.1em] text-[13px] font-medium text-ink-soft ring-1 ring-hair">
-              <KindDot kind="lease" />Lease, page 13
-            </span>
-          </p>
-          <figcaption className="border-t border-hair pt-3 text-[14px] leading-relaxed text-ink-soft">
-            <mark className="quote">“The Landlord shall keep the heating and hot water systems in good repair.”</mark> Lease, page 13
-          </figcaption>
-        </figure>
+        {/* What an answer looks like: the question, the answer with its page, and the exact words in yellow. It comes
+            first, right under the buttons; the picture sits beside it on a computer and, smaller, below it on a phone. */}
+        <div className="mx-auto flex w-full max-w-[960px] flex-col items-center gap-8 md:flex-row md:gap-12">
+          <figure aria-label="An example answer" className="flex w-full max-w-[560px] flex-col gap-4 rounded-card bg-panel p-5 ring-1 ring-hair md:p-6">
+            <p className="max-w-[85%] self-end rounded-[18px] rounded-br-md bg-raised px-4 py-2.5 text-[15px] text-ink shadow-sm">Who fixes the boiler if it breaks?</p>
+            <p className="text-[17px] leading-relaxed text-ink">
+              <strong className="font-semibold">Your landlord does.</strong> Your lease says they look after the heating and hot water.
+              <span className="ml-1.5 inline-flex h-6 items-center gap-1.5 rounded-tag bg-raised px-2 align-[0.1em] text-[13px] font-medium text-ink-soft ring-1 ring-hair">
+                <KindDot kind="lease" />Lease, page 13
+              </span>
+            </p>
+            <figcaption className="border-t border-hair pt-3 text-[14px] leading-relaxed text-ink-soft">
+              <mark className="quote">“The Landlord shall keep the heating and hot water systems in good repair.”</mark> Lease, page 13
+            </figcaption>
+          </figure>
+          <Art name="landing-hero" className="w-full max-w-[220px] md:max-w-[340px] md:flex-1" sizes="(max-width: 767px) 220px, 340px" />
+        </div>
 
         <section aria-label="Three promises" className="mx-auto grid w-full max-w-[1040px] gap-3 md:grid-cols-3 md:gap-4">
           {PROMISES.map(({ icon: Icon, title, text }) => (
