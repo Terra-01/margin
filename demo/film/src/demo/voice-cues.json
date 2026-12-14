@@ -1,0 +1,375 @@
+{
+ "file": "sound/demo/narration-1.wav",
+ "gainDb": 20.9,
+ "lines": [
+  {
+   "text": "Important information lives in documents: contracts, policies, reports.",
+   "from": 0.0,
+   "to": 5.461,
+   "speech": [
+    0.0,
+    5.15
+   ],
+   "at": 0.6,
+   "speaks": [
+    0.6,
+    5.75
+   ]
+  },
+  {
+   "text": "Finding one answer usually means reading all of them.",
+   "from": 5.461,
+   "to": 9.543,
+   "speech": [
+    5.771,
+    9.187
+   ],
+   "at": 6.061,
+   "speaks": [
+    6.371,
+    9.787
+   ]
+  },
+  {
+   "text": "With Margin, you upload your documents and just ask.",
+   "from": 9.543,
+   "to": 13.496,
+   "speech": [
+    9.899,
+    13.152
+   ],
+   "at": 10.143,
+   "speaks": [
+    10.499,
+    13.752
+   ]
+  },
+  {
+   "text": "Let me show you with three US government reports about AI data centers and water.",
+   "from": 13.496,
+   "to": 18.953,
+   "speech": [
+    13.839,
+    18.639
+   ],
+   "at": 14.096,
+   "speaks": [
+    14.439,
+    19.239
+   ]
+  },
+  {
+   "text": "That's over 100 pages, full of tables.",
+   "from": 18.953,
+   "to": 22.482,
+   "speech": [
+    19.266,
+    22.168
+   ],
+   "at": 19.553,
+   "speaks": [
+    19.866,
+    22.768
+   ]
+  },
+  {
+   "text": "I add them, and Margin reads every page.",
+   "from": 22.482,
+   "to": 25.95,
+   "speech": [
+    22.797,
+    25.538
+   ],
+   "at": 23.082,
+   "speaks": [
+    23.397,
+    26.138
+   ]
+  },
+  {
+   "text": "Many documents were written by someone else, so Margin starts each one with a short summary and a few questions worth asking.",
+   "from": 25.95,
+   "to": 33.393,
+   "speech": [
+    26.362,
+    32.971
+   ],
+   "at": 26.55,
+   "speaks": [
+    26.962,
+    33.571
+   ]
+  },
+  {
+   "text": "Now I ask in plain words:",
+   "from": 33.393,
+   "to": 35.874,
+   "speech": [
+    33.816,
+    35.603
+   ],
+   "at": 33.993,
+   "speaks": [
+    34.416,
+    36.203
+   ]
+  },
+  {
+   "text": "How much water do US data centers use?",
+   "from": 35.874,
+   "to": 39.129,
+   "speech": [
+    36.146,
+    38.723
+   ],
+   "at": 36.474,
+   "speaks": [
+    36.746,
+    39.323
+   ]
+  },
+  {
+   "text": "The answer shows the page it came from.",
+   "from": 39.129,
+   "to": 41.653,
+   "speech": [
+    39.536,
+    41.35
+   ],
+   "at": 39.729,
+   "speaks": [
+    40.136,
+    41.95
+   ]
+  },
+  {
+   "text": "Open it, and the exact sentence is highlighted.",
+   "from": 41.653,
+   "to": 45.084,
+   "speech": [
+    41.957,
+    44.764
+   ],
+   "at": 42.253,
+   "speaks": [
+    42.557,
+    45.364
+   ]
+  },
+  {
+   "text": "It works with tables, too.",
+   "from": 45.084,
+   "to": 47.154,
+   "speech": [
+    45.404,
+    46.769
+   ],
+   "at": 45.684,
+   "speaks": [
+    46.004,
+    47.369
+   ]
+  },
+  {
+   "text": "If the reports don't have the answer, Margin says so, instead of guessing.",
+   "from": 47.154,
+   "to": 52.095,
+   "speech": [
+    47.538,
+    51.7
+   ],
+   "at": 47.754,
+   "speaks": [
+    48.138,
+    52.3
+   ]
+  },
+  {
+   "text": "Documents get updated.",
+   "from": 52.095,
+   "to": 54.233,
+   "speech": [
+    52.49,
+    53.902
+   ],
+   "at": 52.695,
+   "speaks": [
+    53.09,
+    54.502
+   ]
+  },
+  {
+   "text": "The older edition of this report says up to 12% of US electricity by 2028.",
+   "from": 54.233,
+   "to": 60.694,
+   "speech": [
+    54.564,
+    60.348
+   ],
+   "at": 54.833,
+   "speaks": [
+    55.164,
+    60.948
+   ]
+  },
+  {
+   "text": "Once I upload the newer edition, Margin answers only from that one.",
+   "from": 60.694,
+   "to": 65.23,
+   "speech": [
+    61.04,
+    64.956
+   ],
+   "at": 61.294,
+   "speaks": [
+    61.64,
+    65.556
+   ]
+  },
+  {
+   "text": "And since it doesn't give that number, neither does Margin.",
+   "from": 65.23,
+   "to": 68.639,
+   "speech": [
+    65.503,
+    68.231
+   ],
+   "at": 65.83,
+   "speaks": [
+    66.103,
+    68.831
+   ]
+  },
+  {
+   "text": "Your documents stay private. Only you can see them, and they're never used to train AI.",
+   "from": 68.639,
+   "to": 75.012,
+   "speech": [
+    69.046,
+    74.668
+   ],
+   "at": 69.239,
+   "speaks": [
+    69.646,
+    75.268
+   ]
+  },
+  {
+   "text": "When you delete one, it's really gone, even from past answers.",
+   "from": 75.012,
+   "to": 79.463,
+   "speech": [
+    75.355,
+    79.208
+   ],
+   "at": 75.612,
+   "speaks": [
+    75.955,
+    79.808
+   ]
+  },
+  {
+   "text": "And you get a receipt.",
+   "from": 79.463,
+   "to": 81.355,
+   "speech": [
+    79.718,
+    81.02
+   ],
+   "at": 80.063,
+   "speaks": [
+    80.318,
+    81.62
+   ]
+  },
+  {
+   "text": "The choice I care about most.",
+   "from": 81.355,
+   "to": 83.726,
+   "speech": [
+    81.691,
+    83.431
+   ],
+   "at": 82.755,
+   "speaks": [
+    83.091,
+    84.831
+   ]
+  },
+  {
+   "text": "Margin only shows quotes it can prove.",
+   "from": 83.726,
+   "to": 86.741,
+   "speech": [
+    84.02,
+    86.322
+   ],
+   "at": 85.126,
+   "speaks": [
+    85.42,
+    87.722
+   ]
+  },
+  {
+   "text": "Every quote is checked word for word against its page before you see it.",
+   "from": 86.741,
+   "to": 91.825,
+   "speech": [
+    87.161,
+    91.504
+   ],
+   "at": 88.141,
+   "speaks": [
+    88.561,
+    92.904
+   ]
+  },
+  {
+   "text": "If nothing can be proven, Margin says it couldn't find an answer.",
+   "from": 91.825,
+   "to": 96.031,
+   "speech": [
+    92.145,
+    95.682
+   ],
+   "at": 93.225,
+   "speaks": [
+    93.545,
+    97.082
+   ]
+  },
+  {
+   "text": "It might sometimes say \"I don't know\" when a guess was right,",
+   "from": 96.031,
+   "to": 100.11,
+   "speech": [
+    96.38,
+    99.811
+   ],
+   "at": 97.431,
+   "speaks": [
+    97.78,
+    101.211
+   ]
+  },
+  {
+   "text": "but when people make real decisions, a wrong answer is worse than none.",
+   "from": 100.11,
+   "to": 104.72,
+   "speech": [
+    100.409,
+    104.524
+   ],
+   "at": 101.51,
+   "speaks": [
+    101.809,
+    105.924
+   ]
+  }
+ ],
+ "music": {
+  "file": "sound/demo/music-bed.wav",
+  "lufs": -13.2,
+  "duration": 100.998
+ }
+}

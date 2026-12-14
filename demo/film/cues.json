@@ -1,0 +1,187 @@
+{
+  "version": "v3 (gate 5): picture fitted to music B and voice 2",
+  "source": "src/film.tsx (P, CLOSE, END, TOTAL) and public/sound/voice/voice.json (sound/place.py). 112 BPM, one beat = 0.5357 s, 60 fps. Music B measured at 112.00 BPM, first downbeat at 0.006 s (cut copy: 0.004 s); bars every 4 beats from 0.",
+  "fps": 60,
+  "bpm": 112,
+  "beatSeconds": 0.5357,
+  "totalBeats": 82,
+  "totalSeconds": 43.929,
+  "totalFrames": 2636,
+  "music": {
+    "file": "public/sound/music.wav",
+    "cut": "bars 13 and 14 played twice (two bars added at 15); the take's resolve (its bar 17) now on beat 76, under the end card",
+    "duckDb": -8,
+    "duckIn": 0.15,
+    "duckOut": 0.3
+  },
+  "joins": [
+    {
+      "to": "01",
+      "kind": "flood",
+      "beat": 12,
+      "seconds": 6.429,
+      "frame": 386,
+      "contentLandsFrame": 450
+    },
+    {
+      "to": "02",
+      "kind": "flood",
+      "beat": 26,
+      "seconds": 13.929,
+      "frame": 836,
+      "contentLandsFrame": 900
+    },
+    {
+      "to": "03",
+      "kind": "flood",
+      "beat": 40,
+      "seconds": 21.429,
+      "frame": 1286,
+      "contentLandsFrame": 1350
+    },
+    {
+      "to": "04",
+      "kind": "flood",
+      "beat": 54,
+      "seconds": 28.929,
+      "frame": 1736,
+      "contentLandsFrame": 1800
+    },
+    {
+      "to": "close",
+      "kind": "flood back to cream",
+      "beat": 68,
+      "seconds": 36.429,
+      "frame": 2186
+    },
+    {
+      "to": "end card",
+      "kind": "cut",
+      "beat": 76,
+      "seconds": 40.714,
+      "frame": 2443
+    }
+  ],
+  "voice": [
+    {
+      "scene": "open",
+      "line": "Three government reports on AI and water. A hundred and ten pages.",
+      "file": "public/sound/voice/line-0.wav",
+      "start": {
+        "seconds": 0.504,
+        "frame": 30
+      },
+      "end": {
+        "seconds": 5.558,
+        "frame": 333
+      },
+      "sync": {
+        "what": "“pages” as the count lands on 110",
+        "word": "pages",
+        "beat": 9,
+        "seconds": 4.821,
+        "frame": 289
+      }
+    },
+    {
+      "scene": "01",
+      "line": "It reads every page, and writes you the short version.",
+      "file": "public/sound/voice/line-1.wav",
+      "start": {
+        "seconds": 7.057,
+        "frame": 423
+      },
+      "end": {
+        "seconds": 10.001,
+        "frame": 600
+      },
+      "sync": {
+        "what": "“short version” as the summary lead starts typing",
+        "word": "short",
+        "beat": 17,
+        "seconds": 9.107,
+        "frame": 546
+      }
+    },
+    {
+      "scene": "02",
+      "line": "Ask in your own words. The answer comes from the reports, nothing else.",
+      "file": "public/sound/voice/line-2.wav",
+      "start": {
+        "seconds": 16.113,
+        "frame": 967
+      },
+      "end": {
+        "seconds": 20.507,
+        "frame": 1230
+      },
+      "sync": {
+        "what": "“The answer” as the answer's lead lands",
+        "word": "The answer",
+        "beat": 33,
+        "seconds": 17.679,
+        "frame": 1061
+      }
+    },
+    {
+      "scene": "03",
+      "line": "Every answer shows the page, with the exact words marked.",
+      "file": "public/sound/voice/line-3.wav",
+      "start": {
+        "seconds": 22.784,
+        "frame": 1367
+      },
+      "end": {
+        "seconds": 26.241,
+        "frame": 1574
+      },
+      "sync": {
+        "what": "“marked” as the highlight reaches “17 billion”",
+        "word": "marked",
+        "beat": 48,
+        "seconds": 25.714,
+        "frame": 1543
+      }
+    },
+    {
+      "scene": "04",
+      "line": "And when the reports don't say, it tells you, instead of guessing.",
+      "file": "public/sound/voice/line-4.wav",
+      "start": {
+        "seconds": 29.368,
+        "frame": 1762
+      },
+      "end": {
+        "seconds": 32.923,
+        "frame": 1975
+      },
+      "sync": {
+        "what": "“instead of guessing” as “I couldn't find this in your documents.” lands",
+        "word": "instead",
+        "beat": 59.5,
+        "seconds": 31.875,
+        "frame": 1912
+      }
+    },
+    {
+      "scene": "close",
+      "line": "That's four. What will you ask first?",
+      "file": "public/sound/voice/line-5.wav",
+      "start": {
+        "seconds": 36.696,
+        "frame": 2202
+      },
+      "end": {
+        "seconds": 38.994,
+        "frame": 2340
+      },
+      "sync": null
+    }
+  ],
+  "endCard": {
+    "startFrame": 2443,
+    "nameLandsFrame": 2491,
+    "lineLandsFrame": 2523,
+    "lastFrame": 2635
+  }
+}

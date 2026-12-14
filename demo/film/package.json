@@ -1,0 +1,22 @@
+{
+  "name": "margin-demo-film",
+  "private": true,
+  "description": "Margin's demo film, \"Four things Margin does\": its own Remotion project (see script-v1.md).",
+  "scripts": {
+    "studio": "remotion studio",
+    "stills": "node stills.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.518",
+    "@remotion/cli": "4.0.518",
+    "@remotion/renderer": "4.0.518",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.518"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,919 @@
+{
+  "recordedAt": "2026-12-13T18:54:41.764Z",
+  "docs": [
+    {
+      "id": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+      "title": "Data Centers and Water",
+      "pageCount": 42,
+      "overview": {
+        "lead": {
+          "page": 8,
+          "text": "The report estimates that public water systems supplied 97% of U.S. data centers’ on-site water needs as of 2025.",
+          "quote": "As of 2025, U.S. data centers relied on municipal water systems, so-called public water systems, for an estimated 97% of their on-site water needs, according to one analysis.",
+          "passageId": "164d962a-ec85-4895-8dc7-a1554775e565"
+        },
+        "terms": [
+          {
+            "page": 2,
+            "term": "Water consumption",
+            "quote": "water consumption means water withdrawn and no longer available for reuse",
+            "meaning": "Water taken from a source and no longer available for reuse.",
+            "passageId": "8cfd1691-3b71-4a18-8f6d-4423f6d89249"
+          },
+          {
+            "page": 2,
+            "term": "Reclaimed water",
+            "quote": "treated wastewater (commonly referred to as reclaimed water)",
+            "meaning": "Treated wastewater.",
+            "passageId": "8cfd1691-3b71-4a18-8f6d-4423f6d89249"
+          },
+          {
+            "page": 7,
+            "term": "Water use effectiveness",
+            "quote": "typically defined as the total water consumption of the data center divided by the electricity demand of the IT equipment",
+            "meaning": "A measure comparing a data center’s water consumption with its IT equipment’s electricity demand.",
+            "passageId": "3d4f949d-79be-41f5-875b-9f4a9063a903"
+          }
+        ],
+        "summary": [
+          {
+            "page": 6,
+            "text": "This FAQ covers direct water use by data centers, not water used in off-site power generation.",
+            "quote": "The questions in this report pertain to direct water use by data centers; a discussion of indirect use, such as the use of water in offsite power generation, is beyond the scope of this report.",
+            "passageId": "6c391d3d-9fd7-4745-99db-f3066309ea0b"
+          },
+          {
+            "page": 3,
+            "text": "It discusses cooling, water sources and the state and federal roles in water supply.",
+            "quote": "Data Center Water Use",
+            "passageId": "99cebccc-408a-4d59-9172-ce3c7952bb7b"
+          },
+          {
+            "page": 2,
+            "text": "It also covers wastewater, possible water-quality impacts and bills introduced in Congress.",
+            "quote": "To address data centers and water, some Members have introduced bills in the 119th Congress.",
+            "passageId": "b1d5b0d8-58c6-4650-b40a-ad4993dcc1be"
+          },
+          {
+            "page": 2,
+            "text": "The effect on local water resources depends on local supplies and other water demands.",
+            "quote": "depends on the water conditions and supply options available locally and/or regionally, as well as other demands for water",
+            "passageId": "8cfd1691-3b71-4a18-8f6d-4423f6d89249"
+          }
+        ],
+        "sections": [
+          {
+            "page": 5,
+            "title": "Introduction",
+            "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e"
+          },
+          {
+            "page": 6,
+            "title": "What Are Data Centers?",
+            "passageId": "6c391d3d-9fd7-4745-99db-f3066309ea0b"
+          },
+          {
+            "page": 6,
+            "title": "Data Center Water Use",
+            "passageId": "136fa6a0-b0c5-45ff-b9cd-51396b437efa"
+          },
+          {
+            "page": 8,
+            "title": "Water Sources and Authorities",
+            "passageId": "164d962a-ec85-4895-8dc7-a1554775e565"
+          },
+          {
+            "page": 3,
+            "title": "Water Quality Impacts from Data Center Discharges",
+            "passageId": "99cebccc-408a-4d59-9172-ce3c7952bb7b"
+          },
+          {
+            "page": 3,
+            "title": "Congressional Action",
+            "passageId": "36910294-0167-4960-9a38-368e86bd814d"
+          },
+          {
+            "page": 4,
+            "title": "Appendix: Selected Bills",
+            "passageId": "04d078ae-af5f-465e-b73f-2812d50eb411"
+          }
+        ],
+        "questions": [
+          "How do data centers use water?",
+          "Where do they get their water?",
+          "Could a data center affect my local water supply?"
+        ]
+      }
+    },
+    {
+      "id": "89f5303d-ada9-4517-a62d-d36842c616f3",
+      "title": "Data Centers and Their Energy Use",
+      "pageCount": 20,
+      "overview": {
+        "lead": {
+          "page": 2,
+          "text": "The report estimates that U.S. data centers used about 4.4% of the country’s electricity in 2023, excluding cryptocurrency.",
+          "quote": "approximately 4.4% of U.S. annual electricity consumption that year",
+          "passageId": "29672460-2923-4654-a304-20b3c52178c2"
+        },
+        "terms": [
+          {
+            "page": 4,
+            "term": "Colocation data center",
+            "quote": "rent a space, equipment, or services within a colocation data center",
+            "meaning": "A facility owned by another company where organizations can rent space, equipment or services.",
+            "passageId": "b87cfa61-6534-45fc-bea1-d2a20c8ae7c6"
+          },
+          {
+            "page": 8,
+            "term": "Power usage effectiveness",
+            "quote": "the ratio of all the power used by the data center to the power used by just the IT equipment",
+            "meaning": "A comparison of all power used by a data center with power used by its IT equipment.",
+            "passageId": "298c38d2-e8bb-4065-8985-5034e0712bea"
+          },
+          {
+            "page": 7,
+            "term": "Thermal throttling",
+            "quote": "reduces the chip performance to prevent overheating and protect the hardware",
+            "meaning": "A safety feature that slows a chip to prevent overheating.",
+            "passageId": "df561a1f-bfe8-4cd4-8bab-9689fab8afbd"
+          }
+        ],
+        "summary": [
+          {
+            "page": 4,
+            "text": "This Congressional Research Service report explains what data centers are and how they use energy.",
+            "quote": "a data center is a physical facility that houses and runs large computer systems",
+            "passageId": "8e243207-1ce6-4f53-8d7b-fc9ce98920ff"
+          },
+          {
+            "page": 2,
+            "text": "It describes cooling methods and their water use.",
+            "quote": "Exchanging the heat with the environment can happen faster with methods that directly consume water.",
+            "passageId": "8dd9bf5c-29da-48ae-8730-c093cf2091d6"
+          },
+          {
+            "page": 2,
+            "text": "It says there are no binding federal energy standards explicitly for operating private-sector data centers, although the Department of Energy regulates the efficiency of one type of cooling equipment.",
+            "quote": "Currently, there are no legally binding energy standards that apply explicitly to operation of data centers in the private sector.",
+            "passageId": "a46980c2-e681-4f22-8e4c-e13417e8a031"
+          },
+          {
+            "page": 15,
+            "text": "It discusses possible effects on electricity prices and limits in federal energy-use data.",
+            "quote": "these were limited by sample size or were curtailed",
+            "passageId": "6e026549-850b-4e2b-ab17-0da38ce3fc75"
+          }
+        ],
+        "sections": [
+          {
+            "page": 4,
+            "title": "Introduction and what data centers are",
+            "passageId": "8e243207-1ce6-4f53-8d7b-fc9ce98920ff"
+          },
+          {
+            "page": 5,
+            "title": "Data center sizes and federal definitions",
+            "passageId": "3aaf3c7f-e15b-499e-8b0a-5426c5edafdf"
+          },
+          {
+            "page": 6,
+            "title": "Energy needs and equipment",
+            "passageId": "a19d16cb-15ec-4130-bec9-482542dba93b"
+          },
+          {
+            "page": 9,
+            "title": "Cooling methods and water use",
+            "passageId": "077a8068-7ad1-4aa7-a963-e7ff5c37409b"
+          },
+          {
+            "page": 12,
+            "title": "Federal energy regulations",
+            "passageId": "a36a4164-7a05-4c62-8c5c-297a060b76e4"
+          },
+          {
+            "page": 13,
+            "title": "Electricity prices and affordability",
+            "passageId": "251bd458-6ee0-4db4-8a0d-0e3db806b583"
+          },
+          {
+            "page": 15,
+            "title": "Reports on data center energy use",
+            "passageId": "269dd76a-6888-4b69-8a16-ace85e51c6f7"
+          },
+          {
+            "page": 16,
+            "title": "Federal information collection procedures",
+            "passageId": "8f70e57e-e40b-4772-8496-0ebf13d4c510"
+          },
+          {
+            "page": 18,
+            "title": "Special considerations for energy information",
+            "passageId": "def0cd04-c3b9-4528-8cbd-f1321b34686a"
+          }
+        ],
+        "questions": [
+          "How much electricity do data centers use?",
+          "How much water does cooling use?",
+          "Could a data center affect my electricity bill?"
+        ]
+      }
+    },
+    {
+      "id": "8edad223-3184-46f2-bcf9-043f17e65776",
+      "title": "Energy-Efficient Data Center Design",
+      "pageCount": 48,
+      "overview": {
+        "lead": {
+          "page": 10,
+          "text": "The guide puts reducing energy use first, while keeping equipment within its thermal guidelines to protect reliability.",
+          "quote": "Maximize compute entering temperature to maximize energy efficiency while ensuring information technology (IT) equipment thermal guidelines are met to avoid overheating or compromising reliability.",
+          "passageId": "7c5d139a-b5d4-4670-99e3-f6ba89134099"
+        },
+        "terms": [
+          {
+            "page": 14,
+            "term": "Virtualization",
+            "quote": "Virtualization is a method of running multiple independent virtual operating systems on a single physical computer.",
+            "meaning": "Running multiple independent virtual operating systems on one physical computer.",
+            "passageId": "f898ce25-e077-4a42-af93-f01ae684cff2"
+          },
+          {
+            "page": 11,
+            "term": "Colocation",
+            "quote": "Colocation facilities, on the other hand, provide rental of space, power, and cooling to customers along with network service to connect customer owned and managed IT systems.",
+            "meaning": "Renting space, power, cooling and network service for your own IT systems.",
+            "passageId": "7ce7b32c-c398-473e-be9e-2d2fafdfec57"
+          },
+          {
+            "page": 12,
+            "term": "Thin provisioning",
+            "quote": "Thin provisioning technology, in contrast, is a method of maximizing storage capacity utilization by drawing from a common pool of purchased shared storage on an as-needed basis",
+            "meaning": "Giving users storage from a shared pool as they need it.",
+            "passageId": "0f306f1e-db7d-4650-b018-13af40d80d7f"
+          }
+        ],
+        "summary": [
+          {
+            "page": 6,
+            "text": "This guide covers energy-efficient data center hardware, air management, cooling, electrical systems and heat recovery.",
+            "quote": "This guide provides an overview of best practices for energy-efficient data center design which spans the categories of information technology (IT) systems and their environmental conditions, data center air management, cooling and electrical systems, and heat recovery.",
+            "passageId": "3b7ace6d-589f-46f3-8ec2-e11253be4df1"
+          },
+          {
+            "page": 6,
+            "text": "It also describes measures for evaluating a data center’s energy efficiency.",
+            "quote": "This guide concludes with a section on metrics and benchmarking values by which a data center and its systems energy efficiency can be evaluated.",
+            "passageId": "3b7ace6d-589f-46f3-8ec2-e11253be4df1"
+          },
+          {
+            "page": 6,
+            "text": "The suggestions apply to a range of situations; the guide does not offer one most-efficient design.",
+            "quote": "No design guide can offer “the most energy- efficient” data center design but the guidelines that follow offer suggestions that provide efficiency benefits for a wide variety of data center scenarios.",
+            "passageId": "3b7ace6d-589f-46f3-8ec2-e11253be4df1"
+          }
+        ],
+        "sections": [
+          {
+            "page": 10,
+            "title": "1. Background",
+            "passageId": "bf096ab4-a33a-40bb-8a60-26b3177daf33"
+          },
+          {
+            "page": 11,
+            "title": "2. Information Technology Systems",
+            "passageId": "63401dec-09b8-4dc9-bc24-8c5f2f7358a5"
+          },
+          {
+            "page": 15,
+            "title": "3. Environmental Conditions",
+            "passageId": "76a6cfc4-443a-4be5-8cf2-2a746ffb5e78"
+          },
+          {
+            "page": 18,
+            "title": "4. Air Management",
+            "passageId": "80c8e8c3-0442-4fda-ac4d-4c027c2d6f62"
+          },
+          {
+            "page": 23,
+            "title": "5. Cooling Systems",
+            "passageId": "5238b8f5-6594-4441-b09c-da2868f714bd"
+          },
+          {
+            "page": 7,
+            "title": "6. Electrical Systems (contents listing)",
+            "passageId": "db31175d-c46f-4f24-99e4-4fafa6fd8e64"
+          },
+          {
+            "page": 7,
+            "title": "7. Use of Waste Heat for Energy-Efficient Design (contents listing)",
+            "passageId": "db31175d-c46f-4f24-99e4-4fafa6fd8e64"
+          },
+          {
+            "page": 7,
+            "title": "8. Benchmarking (contents listing)",
+            "passageId": "db31175d-c46f-4f24-99e4-4fafa6fd8e64"
+          },
+          {
+            "page": 8,
+            "title": "9. Conclusion (contents listing)",
+            "passageId": "49c9588d-8bd4-4e87-bf6c-f102304b302c"
+          },
+          {
+            "page": 8,
+            "title": "10. Bibliography and Resources (contents listing)",
+            "passageId": "49c9588d-8bd4-4e87-bf6c-f102304b302c"
+          }
+        ],
+        "questions": [
+          "How can I cut my data center’s energy use?",
+          "How should I manage hot and cold air around my servers?",
+          "How can I measure my data center’s efficiency?"
+        ]
+      }
+    }
+  ],
+  "answers": [
+    {
+      "id": "cmxm7cqwl0004y3w6pi15ff7n",
+      "question": "How much water do US data centers use?",
+      "status": "answered",
+      "answer": {
+        "lead": "About 17 billion gallons directly in 2023, according to one study.",
+        "claims": [
+          {
+            "text": "The same study estimated direct use at 5.6 billion gallons in 2014.",
+            "citations": [
+              {
+                "quote": "One study estimates that in 2023, U.S. data centers directly used approximately 17 billion gallons of water, compared with 5.6 billion gallons in 2014.",
+                "passageId": "3d4f949d-79be-41f5-875b-9f4a9063a903"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "The estimate covers direct use, not water used off-site to generate power or make equipment and building materials.",
+            "quote": "water used or consumed at the data center for thermal regulation, not indirect use of water used for off-site power generation or further up the supply chain for manufacturing computer hardware or building materials",
+            "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e"
+          },
+          {
+            "text": "Water-use data are limited, so comprehensive figures are difficult to establish.",
+            "quote": "The availability of sector-specific or facility-specific water usage data (e.g., that of a data center) is limited.",
+            "passageId": "de691a09-ba24-4f1a-a7f7-3443ef052df8"
+          }
+        ],
+        "sources": {
+          "3d4f949d-79be-41f5-875b-9f4a9063a903": {
+            "kind": "other",
+            "page": 7,
+            "quote": "One study estimates that in 2023, U.S. data centers directly used approximately 17 billion gallons of water, compared with 5.6 billion gallons in 2014.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "3d4f949d-79be-41f5-875b-9f4a9063a903",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "725c155c-7dab-4f27-ab9d-d61228199d3e": {
+            "kind": "other",
+            "page": 5,
+            "quote": "water used or consumed at the data center for thermal regulation, not indirect use of water used for off-site power generation or further up the supply chain for manufacturing computer hardware or building materials",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "de691a09-ba24-4f1a-a7f7-3443ef052df8": {
+            "kind": "other",
+            "page": 17,
+            "quote": "The availability of sector-specific or facility-specific water usage data (e.g., that of a data center) is limited.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "de691a09-ba24-4f1a-a7f7-3443ef052df8",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "89f5303d-ada9-4517-a62d-d36842c616f3"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "8edad223-3184-46f2-bcf9-043f17e65776"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmxm7cyzl0006y3w67g2moqjz",
+      "question": "Why does AI make data centers use more water?",
+      "status": "answered",
+      "answer": {
+        "lead": "AI increases computing and cooling needs.",
+        "claims": [
+          {
+            "text": "The report says computing equipment generates heat, and some cooling systems use water to remove it.",
+            "citations": [
+              {
+                "quote": "Processing units and other computing and networking devices and systems within a data center generate heat. Thermal regulation of the hardware removes excess heat and maintains system function.",
+                "passageId": "136fa6a0-b0c5-45ff-b9cd-51396b437efa"
+              },
+              {
+                "quote": "Some of these systems may use water.",
+                "passageId": "136fa6a0-b0c5-45ff-b9cd-51396b437efa"
+              }
+            ]
+          },
+          {
+            "text": "Training and using AI increase demand for computing and cooling.",
+            "citations": [
+              {
+                "quote": "As computing demands increase for AI training and inference (inference is when the AI system stops training and starts “doing” or producing output), cooling needs are also increasing.",
+                "passageId": "e7c12a8a-f820-4a3b-baa2-090c46bbf108"
+              }
+            ]
+          },
+          {
+            "text": "AI has also contributed to the development of more and larger data centers.",
+            "citations": [
+              {
+                "quote": "Paired with the expansion of computationally intensive portions of the economy (e.g., AI, cryptocurrency), these factors have driven an increase in the number and scale of these facilities.",
+                "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "Water use varies by cooling technology, facility size, computing load and local conditions.",
+            "quote": "Characteristics of a data center such as size, computing load, local climate conditions, and access and availability of water for cooling purposes can influence the type of technology or technologies selected for use.",
+            "passageId": "e7c12a8a-f820-4a3b-baa2-090c46bbf108"
+          }
+        ],
+        "sources": {
+          "136fa6a0-b0c5-45ff-b9cd-51396b437efa": {
+            "kind": "other",
+            "page": 6,
+            "quote": "Processing units and other computing and networking devices and systems within a data center generate heat. Thermal regulation of the hardware removes excess heat and maintains system function.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "136fa6a0-b0c5-45ff-b9cd-51396b437efa",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "725c155c-7dab-4f27-ab9d-d61228199d3e": {
+            "kind": "other",
+            "page": 5,
+            "quote": "Paired with the expansion of computationally intensive portions of the economy (e.g., AI, cryptocurrency), these factors have driven an increase in the number and scale of these facilities.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "e7c12a8a-f820-4a3b-baa2-090c46bbf108": {
+            "kind": "other",
+            "page": 7,
+            "quote": "As computing demands increase for AI training and inference (inference is when the AI system stops training and starts “doing” or producing output), cooling needs are also increasing.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "e7c12a8a-f820-4a3b-baa2-090c46bbf108",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "89f5303d-ada9-4517-a62d-d36842c616f3"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "8edad223-3184-46f2-bcf9-043f17e65776"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmxm7d3r80008y3w6d377n2o1",
+      "question": "Which places are most at risk?",
+      "status": "answered",
+      "answer": {
+        "lead": "Areas with constrained water supplies and competing demands are most exposed to data centers’ water use.",
+        "claims": [
+          {
+            "text": "The report does not name or rank specific places; it says the impact depends on local or regional water conditions, supply options and other demands.",
+            "citations": [
+              {
+                "quote": "depends on the water conditions and supply options available locally or regionally, as well as other demands for water",
+                "passageId": "4eccde20-12a8-43a9-9919-4e9f6c4fc82d"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "The timing matters: data center demand may peak when other users’ demand is also high or supplies are especially constrained.",
+            "quote": "if it occurs simultaneously to other users’ peak demands, or when supplies are particularly constrained",
+            "passageId": "4eccde20-12a8-43a9-9919-4e9f6c4fc82d"
+          },
+          {
+            "text": "In some areas with many data centers, wastewater treatment facilities may lack capacity to handle their combined flows.",
+            "quote": "In some areas with higher densities of data centers, POTWs may not have the capacity to handle the flows sent to the facility by all the data centers within the sewershed.",
+            "passageId": "b4eee57e-d8f2-410f-b699-39aea336a5c2"
+          }
+        ],
+        "sources": {
+          "4eccde20-12a8-43a9-9919-4e9f6c4fc82d": {
+            "kind": "other",
+            "page": 14,
+            "quote": "depends on the water conditions and supply options available locally or regionally, as well as other demands for water",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "4eccde20-12a8-43a9-9919-4e9f6c4fc82d",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "b4eee57e-d8f2-410f-b699-39aea336a5c2": {
+            "kind": "other",
+            "page": 28,
+            "quote": "In some areas with higher densities of data centers, POTWs may not have the capacity to handle the flows sent to the facility by all the data centers within the sewershed.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "b4eee57e-d8f2-410f-b699-39aea336a5c2",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "89f5303d-ada9-4517-a62d-d36842c616f3"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "8edad223-3184-46f2-bcf9-043f17e65776"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmxm7d9sh000ay3w6eficjol8",
+      "question": "What can data centers do to use less water?",
+      "status": "answered",
+      "answer": {
+        "lead": "Data centers can reduce water use through their cooling choices.",
+        "claims": [
+          {
+            "text": "The report says closed-loop water cooling uses less water than open-loop water cooling.",
+            "citations": [
+              {
+                "quote": "open-loop water-based cooling systems require more water than closed- loop water-based cooling systems",
+                "passageId": "5ad12a5b-5077-47c0-9665-8c90601af615"
+              }
+            ]
+          },
+          {
+            "text": "They can also reuse suitable water on-site, potentially cycling it through evaporative cooling more than once.",
+            "citations": [
+              {
+                "quote": "water with levels of dissolved solids below a certain concentration can be reused on-site, possibly cycling through an evaporative cooling technology multiple times",
+                "passageId": "eadda8bc-f60d-4e55-9065-7a74ce438187"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "Reused cooling water must be discharged once dissolved solids reach a certain level.",
+            "quote": "When the dissolved solids reach a specific threshold, the water can no longer be used for cooling and is discharged.",
+            "passageId": "eadda8bc-f60d-4e55-9065-7a74ce438187"
+          },
+          {
+            "text": "Local temperatures also matter: cooling generally needs more water during hotter periods.",
+            "quote": "Data centers generally require more water for cooling during the hotter parts of the day and of the year.",
+            "passageId": "5ad12a5b-5077-47c0-9665-8c90601af615"
+          },
+          {
+            "text": "The common water-use measure generally excludes water used to generate electricity off-site.",
+            "quote": "WUE generally measures direct water usage at the facility level and does not measure indirect water use, such as water consumed during the off-site generation of electricity that powers data center operations.",
+            "passageId": "3d4f949d-79be-41f5-875b-9f4a9063a903"
+          }
+        ],
+        "sources": {
+          "3d4f949d-79be-41f5-875b-9f4a9063a903": {
+            "kind": "other",
+            "page": 7,
+            "quote": "WUE generally measures direct water usage at the facility level and does not measure indirect water use, such as water consumed during the off-site generation of electricity that powers data center operations.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "3d4f949d-79be-41f5-875b-9f4a9063a903",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "5ad12a5b-5077-47c0-9665-8c90601af615": {
+            "kind": "other",
+            "page": 9,
+            "quote": "open-loop water-based cooling systems require more water than closed- loop water-based cooling systems",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "5ad12a5b-5077-47c0-9665-8c90601af615",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "eadda8bc-f60d-4e55-9065-7a74ce438187": {
+            "kind": "other",
+            "page": 10,
+            "quote": "water with levels of dissolved solids below a certain concentration can be reused on-site, possibly cycling through an evaporative cooling technology multiple times",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "eadda8bc-f60d-4e55-9065-7a74ce438187",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "89f5303d-ada9-4517-a62d-d36842c616f3"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "8edad223-3184-46f2-bcf9-043f17e65776"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmxm7dbdi000cy3w6p12uoypx",
+      "question": "How much water does one ChatGPT question use?",
+      "status": "not_found",
+      "answer": {
+        "lead": "",
+        "claims": [],
+        "engine": "openai",
+        "status": "not_found",
+        "closest": {
+          "quote": "62 Public Utility Commission of Texas, “Frequently Asked Questions: Energy and Water Use Survey for Data Center and Virtual Currency Mining Facilities (Project No.",
+          "passageId": "19927487-6421-497d-991e-fcc5ce4b8a64"
+        },
+        "related": [],
+        "sources": {
+          "19927487-6421-497d-991e-fcc5ce4b8a64": {
+            "kind": "other",
+            "page": 18,
+            "quote": "62 Public Utility Commission of Texas, “Frequently Asked Questions: Energy and Water Use Survey for Data Center and Virtual Currency Mining Facilities (Project No.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "19927487-6421-497d-991e-fcc5ce4b8a64",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "89f5303d-ada9-4517-a62d-d36842c616f3"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "8edad223-3184-46f2-bcf9-043f17e65776"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cmxm7dqvo000ey3w6119c2szu",
+      "question": "Why are data centers in Arizona a concern for water?",
+      "status": "answered",
+      "answer": {
+        "lead": "Data centers can put pressure on local water supplies, especially when cooling demand is high.",
+        "claims": [
+          {
+            "text": "The report says data centers use water for cooling and generally need more during hotter parts of the day and year.",
+            "citations": [
+              {
+                "quote": "water used or consumed at the data center for thermal regulation",
+                "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e"
+              },
+              {
+                "quote": "Data centers generally require more water for cooling during the hotter parts of the day and of the year.",
+                "passageId": "5ad12a5b-5077-47c0-9665-8c90601af615"
+              }
+            ]
+          },
+          {
+            "text": "A 2026 study found 66 data centers completed or under construction in Central Arizona. Some were in areas served by cities that get a significant share of their water from the Colorado River.",
+            "citations": [
+              {
+                "quote": "a 2026 study found that 66 data centers were completed or under construction in Central Arizona.",
+                "passageId": "5196d288-b11a-4a11-8bdb-98a6af8de8a4"
+              },
+              {
+                "quote": "All of these municipalities receive a significant portion of their water supplies from the federally managed Colorado River, through the Central Arizona Project.",
+                "passageId": "5196d288-b11a-4a11-8bdb-98a6af8de8a4"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "The effect depends on local water availability, other users’ needs and whether peak demands occur at the same time.",
+            "quote": "the timing of peak water demand for data centers (e.g., hot days) may also be a factor if it occurs simultaneously to other users’ peak demands, or when supplies are particularly constrained.",
+            "passageId": "4eccde20-12a8-43a9-9919-4e9f6c4fc82d"
+          },
+          {
+            "text": "Water demand also varies with a facility’s size and cooling technology.",
+            "quote": "several factors drive a data center’s demand for water, including the size of a facility and its specific cooling technology.",
+            "passageId": "5ad12a5b-5077-47c0-9665-8c90601af615"
+          },
+          {
+            "text": "Marana bars its water department from supplying drinking water for data center cooling and similar operations. A proposed center there is expected to receive non-drinking water from an irrigation district.",
+            "quote": "The Marana water department will not provide potable water to a data center (principal or accessory use) for its cooling system, humidity control, and other similar operations",
+            "passageId": "0e8e5e6e-7405-484a-b31a-22143ed5ac68"
+          }
+        ],
+        "sources": {
+          "0e8e5e6e-7405-484a-b31a-22143ed5ac68": {
+            "kind": "other",
+            "page": 13,
+            "quote": "The Marana water department will not provide potable water to a data center (principal or accessory use) for its cooling system, humidity control, and other similar operations",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "0e8e5e6e-7405-484a-b31a-22143ed5ac68",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "4eccde20-12a8-43a9-9919-4e9f6c4fc82d": {
+            "kind": "other",
+            "page": 14,
+            "quote": "the timing of peak water demand for data centers (e.g., hot days) may also be a factor if it occurs simultaneously to other users’ peak demands, or when supplies are particularly constrained.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "4eccde20-12a8-43a9-9919-4e9f6c4fc82d",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "5196d288-b11a-4a11-8bdb-98a6af8de8a4": {
+            "kind": "other",
+            "page": 15,
+            "quote": "a 2026 study found that 66 data centers were completed or under construction in Central Arizona.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "5196d288-b11a-4a11-8bdb-98a6af8de8a4",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "5ad12a5b-5077-47c0-9665-8c90601af615": {
+            "kind": "other",
+            "page": 9,
+            "quote": "Data centers generally require more water for cooling during the hotter parts of the day and of the year.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "5ad12a5b-5077-47c0-9665-8c90601af615",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "725c155c-7dab-4f27-ab9d-d61228199d3e": {
+            "kind": "other",
+            "page": 5,
+            "quote": "water used or consumed at the data center for thermal regulation",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "725c155c-7dab-4f27-ab9d-d61228199d3e",
+            "versionId": "d866020c-f453-4ca0-82da-938d22158dc6",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "8f77cf65-4127-4c21-b92e-fe0a0e539a17"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "89f5303d-ada9-4517-a62d-d36842c616f3"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "8edad223-3184-46f2-bcf9-043f17e65776"
+          }
+        ]
+      }
+    }
+  ]
+}
