@@ -1,0 +1,13 @@
+node_modules/
+out/
+.cache/
+*.mp4
+*.mov
+*.wav
+# Review stills and the takes that weren't picked stay local.
+refs/
+public/sound/takes/music-a.mp3
+public/sound/takes/music-c.mp3
+public/sound/takes/voice-1.mp3
+public/sound/demo/voice-demo-*.mp3
+public/sound/demo/narration-2.mp3

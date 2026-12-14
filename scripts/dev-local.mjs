@@ -12,8 +12,9 @@ const server = new PGLiteSocketServer({ db, host: "127.0.0.1", port: 5433, maxCo
 await server.start();
 console.log("Local Postgres (PGlite + pgvector) on 127.0.0.1:5433");
 
-// Fully offline, whatever .env.local holds: set values win over env files, and empty ones turn a service off.
-const off = ["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "CLERK_SECRET_KEY", "OPENAI_API_KEY", "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"];
+// Fully offline, whatever .env.local holds (except MARGIN_REAL_AI=1, below): set values win over env files, and empty ones turn a service off.
+// MARGIN_REAL_AI=1 keeps the OpenAI key from .env.local, for recording real answers locally (it costs a little).
+const off = ["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "CLERK_SECRET_KEY", ...(process.env.MARGIN_REAL_AI === "1" ? [] : ["OPENAI_API_KEY"]), "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"];
 const env = { ...process.env, ...Object.fromEntries(off.map((k) => [k, ""])), DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5433/postgres?sslmode=disable" };
 
 // Must not block: this same process is serving the database.

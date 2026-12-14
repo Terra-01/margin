@@ -1,0 +1,92 @@
+[
+ {
+  "id": "v1-open",
+  "s": 8.0,
+  "title": "0 · papers, the exact sentence marked",
+  "voice": "Finding one answer usually means reading all of them."
+ },
+ {
+  "id": "v1-landing",
+  "s": 15.9,
+  "title": "1 · the landing page, as it runs locally",
+  "voice": "Let me show you with three US government reports"
+ },
+ {
+  "id": "v1-add",
+  "s": 23.6,
+  "title": "1 · Add this document, then reading",
+  "voice": "I add them, and Margin reads every page."
+ },
+ {
+  "id": "v1-summary",
+  "s": 31.6,
+  "title": "2 · the summary card",
+  "voice": "so Margin starts each one with a short summary"
+ },
+ {
+  "id": "v1-typed",
+  "s": 38.0,
+  "title": "3 · the question typed",
+  "voice": "How much water do US data centers use?"
+ },
+ {
+  "id": "v1-highlight",
+  "s": 45.2,
+  "title": "3 · the exact sentence highlighted",
+  "voice": "Open it, and the exact sentence is highlighted."
+ },
+ {
+  "id": "v1-table",
+  "s": 47.8,
+  "title": "3 · page 32, the bills table",
+  "voice": "It works with tables, too."
+ },
+ {
+  "id": "v1-notfound",
+  "s": 51.2,
+  "title": "4 · I couldn't find this",
+  "voice": "Margin says so, instead of guessing."
+ },
+ {
+  "id": "v1-12pct",
+  "s": 58.5,
+  "title": "5 · up to 12%, the old copy",
+  "voice": "The older edition of this report says up to 12%"
+ },
+ {
+  "id": "v1-neither",
+  "s": 68.4,
+  "title": "5 · the newer copy: not found",
+  "voice": "neither does Margin."
+ },
+ {
+  "id": "v1-receipt",
+  "s": 81.6,
+  "title": "6 · the receipt",
+  "voice": "And you get a receipt."
+ },
+ {
+  "id": "v1-choice",
+  "s": 84.4,
+  "title": "7 · the choice",
+  "voice": "The choice I care about most."
+ },
+ {
+  "id": "v1-check",
+  "s": 92.4,
+  "title": "7 · quote 2 fails (Illustration)",
+  "voice": "Every quote is checked word for word against its page"
+ },
+ {
+  "id": "v1-code",
+  "s": 100.5,
+  "title": "7 · quoteIsInPassage",
+  "voice": "It might sometimes say \"I don't know\" when a guess was right,"
+ },
+ {
+  "id": "v1-end",
+  "s": 108.5,
+  "title": "8 · end card",
+  "voice": ""
+ }
+]

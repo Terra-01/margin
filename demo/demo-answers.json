@@ -1,0 +1,1069 @@
+{
+  "recordedAt": "2026-12-13T20:47:32.197Z",
+  "ids": {
+    "energy": "d4187509-bd4f-4d91-8d4d-2e896b805ff4",
+    "water": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+    "guide": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+  },
+  "docs": [
+    {
+      "id": "d4187509-bd4f-4d91-8d4d-2e896b805ff4",
+      "title": "Data Centers and Their Energy Use",
+      "versionId": "07558852-3859-4514-840d-55ca851d38c6",
+      "number": 1,
+      "role": "original",
+      "active": false,
+      "fileName": "crs-data-centers-energy-2025-08.pdf",
+      "pageCount": 14,
+      "overview": {
+        "lead": {
+          "page": 2,
+          "text": "The report estimates that U.S. data centers used 4.4% of the country’s electricity in 2023, excluding cryptocurrency.",
+          "quote": "U.S. data center annual energy use in 2023 (not accounting for cryptocurrency) was approximately 176 terawatt-hours (TWh), approximately 4.4% of U.S. annual electricity consumption that year",
+          "passageId": "28bafcf1-cb06-4b73-8a69-f0ba7e1eab56"
+        },
+        "terms": [
+          {
+            "page": 4,
+            "term": "Colocation data center",
+            "quote": "rent a space, equipment, or services within a colocation data center (also known as a “managed data center”) owned and operated by a third-party company",
+            "meaning": "A facility owned and run by another company where organizations can rent space, equipment, or services.",
+            "passageId": "1ad79e75-e85d-4289-881f-62d902471277"
+          },
+          {
+            "page": 8,
+            "term": "Power utilization effectiveness",
+            "quote": "the ratio of all the power used by the data center to the power used by just the IT equipment",
+            "meaning": "A measure comparing a data center’s total power use with the power used by its IT equipment.",
+            "passageId": "dc1c2451-c53c-427e-a291-55cd9842c936"
+          },
+          {
+            "page": 11,
+            "term": "Free cooling",
+            "quote": "known as free cooling, imports water chilled passively by environmental conditions",
+            "meaning": "Cooling that uses water chilled naturally by outdoor conditions.",
+            "passageId": "91112d76-b076-4977-ba10-c0cf7e707213"
+          }
+        ],
+        "summary": [
+          {
+            "page": 2,
+            "text": "The report says at least half of data centers’ power demand comes from IT equipment, and much of the rest goes to cooling.",
+            "quote": "Roughly one-half or greater of the electric power demand of data centers stems directly from the operation of electronic IT equipment. Much of the rest is for cooling.",
+            "passageId": "2bae0fb3-1768-4ff3-b92e-ee04f29093d5"
+          },
+          {
+            "page": 11,
+            "text": "It discusses water use, including an example comparing a large data center’s direct use with that of 2,600 households.",
+            "quote": "A study by the International Energy Agency estimates for illustration that a 100 MW U.S. data center may consume roughly the same amount of water as 2,600 households, accounting only for direct water consumption and averaged across the various cooling strategies.",
+            "passageId": "f94f215f-e789-48c5-b5fe-78bb3c61825a"
+          },
+          {
+            "page": 12,
+            "text": "The report says no binding energy standards explicitly apply to private-sector data center operations.",
+            "quote": "Currently there are no legally binding energy standards that apply explicitly to operation of data centers in the private sector.",
+            "passageId": "9441d160-647b-4c18-b019-86477accaefe"
+          },
+          {
+            "page": 13,
+            "text": "It notes that energy-efficiency standards do apply to computer room air conditioners when manufacturers ship them.",
+            "quote": "Since 2012, DOE has regulated the energy efficiency of CRACs.64 The regulatory program is authorized by the Energy Policy and Conservation Act, as amended (EPCA; 42. U.S.C. §§6291 et seq.). The standards apply to units at the time they are shipped by manufacturers; the manufacturer is responsible for compliance.",
+            "passageId": "a0768586-77d3-4163-a0ad-84be0ba1022a"
+          }
+        ],
+        "sections": [
+          {
+            "page": 4,
+            "title": "Introduction and what a data center is",
+            "passageId": "c4d2f301-d10f-4eed-b81e-7c7157765fb0"
+          },
+          {
+            "page": 5,
+            "title": "What data centers look like",
+            "passageId": "35fb99c4-4f0b-48f3-be39-e30a26cb1958"
+          },
+          {
+            "page": 5,
+            "title": "Federal definitions",
+            "passageId": "8e45d021-19c3-427a-abc6-792a86fb05dd"
+          },
+          {
+            "page": 6,
+            "title": "Energy requirements",
+            "passageId": "d540bd92-8c3c-41be-b89d-6268366d52c2"
+          },
+          {
+            "page": 6,
+            "title": "Why data centers use so much energy",
+            "passageId": "d540bd92-8c3c-41be-b89d-6268366d52c2"
+          },
+          {
+            "page": 8,
+            "title": "Equipment that uses energy",
+            "passageId": "281fca85-237f-4a92-a121-8af03bbf1b1b"
+          },
+          {
+            "page": 9,
+            "title": "Why cooling is needed",
+            "passageId": "bffee857-809c-4fbf-9ac7-e2463d125c08"
+          },
+          {
+            "page": 10,
+            "title": "Typical cooling methods",
+            "passageId": "c9536974-d428-4b08-a917-e4a2d6b2989c"
+          },
+          {
+            "page": 11,
+            "title": "Additional cooling strategies",
+            "passageId": "91112d76-b076-4977-ba10-c0cf7e707213"
+          },
+          {
+            "page": 11,
+            "title": "Water consumption concerns",
+            "passageId": "f94f215f-e789-48c5-b5fe-78bb3c61825a"
+          }
+        ],
+        "questions": [
+          "How much electricity do data centers use?",
+          "How are data centers cooled, and how much water do they use?",
+          "Are there federal energy rules for data centers?"
+        ]
+      }
+    },
+    {
+      "id": "d4187509-bd4f-4d91-8d4d-2e896b805ff4",
+      "title": "Data Centers and Their Energy Use",
+      "versionId": "72b7d289-8367-4325-a95f-39486fc8e690",
+      "number": 2,
+      "role": "replacement",
+      "active": true,
+      "fileName": "crs-data-centers-energy.pdf",
+      "pageCount": 20,
+      "overview": {
+        "lead": {
+          "page": 2,
+          "text": "The report estimates that U.S. data centers used about 4.4% of U.S. electricity in 2023, excluding cryptocurrency.",
+          "quote": "U.S. data center annual energy use in 2023 (not accounting for cryptocurrency) was approximately 176 terawatt-hours (TWh), approximately 4.4% of U.S. annual electricity consumption that year",
+          "passageId": "b2a9d5aa-17b6-4945-bb9b-ccbbfa8229bc"
+        },
+        "terms": [
+          {
+            "page": 4,
+            "term": "Colocation data center",
+            "quote": "rent a space, equipment, or services within a colocation data center (also known as a “managed data center”) owned and operated by a third-party company",
+            "meaning": "A data center run by another company where organizations can rent space, equipment, or services.",
+            "passageId": "090a5eaa-bea3-4acf-b789-6f3778694621"
+          },
+          {
+            "page": 8,
+            "term": "Power usage effectiveness",
+            "quote": "the ratio of all the power used by the data center to the power used by just the IT equipment",
+            "meaning": "The ratio of all power used by a data center to the power used by its IT equipment.",
+            "passageId": "8c832828-88fd-4fa6-9994-9d464545e5e9"
+          },
+          {
+            "page": 11,
+            "term": "Free cooling",
+            "quote": "known as free cooling, imports water chilled passively by environmental conditions",
+            "meaning": "Cooling that uses water chilled by environmental conditions.",
+            "passageId": "8421b32b-064e-43b7-9485-df81d2bd93ff"
+          }
+        ],
+        "summary": [
+          {
+            "page": 4,
+            "text": "The report explains what data centers are and why they need energy and cooling.",
+            "quote": "Roughly one-half or greater of the electric power demand of data centers stems directly from the operation of IT equipment. Much of the rest is for cooling.",
+            "passageId": "dbc82305-350a-4d36-b7f2-a16ec264d4c0"
+          },
+          {
+            "page": 11,
+            "text": "It examines cooling methods and their water use.",
+            "quote": "The water evaporates to provide cooling and must constantly be replenished.",
+            "passageId": "dc8354e5-7531-4bf4-8a1c-dbdc6b984c3b"
+          },
+          {
+            "page": 2,
+            "text": "It says no federal energy standards explicitly apply to operating private data centers, but the Department of Energy regulates one type of cooling equipment.",
+            "quote": "Since 2012 the Department of Energy has regulated the energy efficiency of CRACs, one type of cooling strategy.",
+            "passageId": "bc18b85a-e4bc-493e-90dd-aa0c26eb5be7"
+          },
+          {
+            "page": 15,
+            "text": "It also discusses electricity prices and challenges in collecting data on energy use.",
+            "quote": "The Energy Information Administration (EIA) has conducted two data collection activities, but these were limited by sample size or were curtailed.",
+            "passageId": "40882cda-9b13-4c55-9253-a74a2a0634ce"
+          }
+        ],
+        "sections": [
+          {
+            "page": 4,
+            "title": "Introduction and data center basics",
+            "passageId": "dbc82305-350a-4d36-b7f2-a16ec264d4c0"
+          },
+          {
+            "page": 6,
+            "title": "Energy requirements and equipment",
+            "passageId": "a724a779-f9db-4b5e-8dca-76f2603c49f3"
+          },
+          {
+            "page": 9,
+            "title": "Cooling methods and water use",
+            "passageId": "be49f525-0b4f-43fe-bd91-4224e3544386"
+          },
+          {
+            "page": 12,
+            "title": "Federal energy regulations",
+            "passageId": "d99c5333-4418-44cc-9a3b-bb24a9bdbe50"
+          },
+          {
+            "page": 13,
+            "title": "Electricity prices and affordability",
+            "passageId": "0e2600c8-3249-4174-9cae-a36a6a347923"
+          },
+          {
+            "page": 15,
+            "title": "Energy-use reporting",
+            "passageId": "6299205c-8e66-48bd-8c70-67bd88490c55"
+          },
+          {
+            "page": 16,
+            "title": "Government information collection procedures",
+            "passageId": "2b0b6773-b125-43cc-b6c1-42a8b74862bb"
+          },
+          {
+            "page": 18,
+            "title": "Considerations for collecting energy information",
+            "passageId": "c22e0571-df5f-4b5c-bd9e-9aa71d38e33e"
+          }
+        ],
+        "questions": [
+          "How much electricity do data centers use?",
+          "How much water does cooling take?",
+          "Could a data center affect my electricity bill?"
+        ]
+      }
+    },
+    {
+      "id": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+      "title": "Data Centers and Water",
+      "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+      "number": 1,
+      "role": "original",
+      "active": true,
+      "fileName": "crs-data-centers-and-water.pdf",
+      "pageCount": 42,
+      "overview": {
+        "lead": {
+          "page": 8,
+          "text": "The report says an estimated 97% of U.S. data centers’ on-site water needs came from municipal water systems as of 2025.",
+          "quote": "As of 2025, U.S. data centers relied on municipal water systems, so-called public water systems, for an estimated 97% of their on-site water needs, according to one analysis.",
+          "passageId": "95a5acd3-bf01-46c3-b36d-314f44e620f5"
+        },
+        "terms": [
+          {
+            "page": 7,
+            "term": "Water consumption",
+            "quote": "Water consumption refers to the volume of water withdrawn from a source and permanently removed from that original source due to evaporation or other irreversible processes",
+            "meaning": "Water taken from a source and permanently removed from it.",
+            "passageId": "02b3f6e3-b3e7-4992-88c0-2407a966891c"
+          },
+          {
+            "page": 2,
+            "term": "Reclaimed water",
+            "quote": "Other potential sources include treated wastewater (commonly referred to as reclaimed water) and direct withdrawals from surface water or groundwater.",
+            "meaning": "Treated wastewater that can be used again.",
+            "passageId": "e38685b5-681b-4817-a106-46210381d638"
+          },
+          {
+            "page": 7,
+            "term": "Water use effectiveness",
+            "quote": "A common metric that can be used to compare the water use of different data centers is water use effectiveness (WUE), typically defined as the total water consumption of the data center divided by the electricity demand of the IT equipment.",
+            "meaning": "A measure comparing a center’s water consumption with the electricity demand of its IT equipment.",
+            "passageId": "02b3f6e3-b3e7-4992-88c0-2407a966891c"
+          }
+        ],
+        "summary": [
+          {
+            "page": 6,
+            "text": "This report focuses on direct water use at data centers, not water used for off-site power generation.",
+            "quote": "The questions in this report pertain to direct water use by data centers; a discussion of indirect use, such as the use of water in offsite power generation, is beyond the scope of this report.",
+            "passageId": "ec87a465-85e9-4f24-b184-f24739356bfe"
+          },
+          {
+            "page": 7,
+            "text": "It explains cooling technologies and factors that affect how much water a center uses.",
+            "quote": "Characteristics of a data center such as size, computing load, local climate conditions, and access and availability of water for cooling purposes can influence the type of technology or technologies selected for use.",
+            "passageId": "44f857a3-85e1-4b33-a01b-77bbda8df0ff"
+          },
+          {
+            "page": 2,
+            "text": "It also covers water discharges, possible federal permits, and bills introduced in Congress.",
+            "quote": "The project proponent for data center development and the owner/operator of the data center facility may need to comply with certain federal requirements, including obtaining Clean Water Act permits or approvals, which aim to prevent or minimize water quality impacts from the data center’s discharges.",
+            "passageId": "6eae0ca0-69c9-4403-92e6-bc17b18b5de1"
+          }
+        ],
+        "sections": [
+          {
+            "page": 5,
+            "title": "Introduction",
+            "passageId": "a3b3d668-e85f-45a9-98e8-5326e87955c7"
+          },
+          {
+            "page": 6,
+            "title": "What Are Data Centers?",
+            "passageId": "ec87a465-85e9-4f24-b184-f24739356bfe"
+          },
+          {
+            "page": 6,
+            "title": "Data Center Water Use",
+            "passageId": "3a3c0272-ad74-46e7-bc4a-97cf759a102e"
+          },
+          {
+            "page": 8,
+            "title": "Water Sources and Authorities",
+            "passageId": "95a5acd3-bf01-46c3-b36d-314f44e620f5"
+          },
+          {
+            "page": 3,
+            "title": "Water Quality Impacts from Data Center Discharges (listed in contents)",
+            "passageId": "50ec2fe0-253c-4901-aaad-feda9fcb4ba2"
+          },
+          {
+            "page": 3,
+            "title": "Congressional Action and Appendix (listed in contents)",
+            "passageId": "52c4e455-a6d9-429b-8642-8e9a40cb33d6"
+          }
+        ],
+        "questions": [
+          "How do data centers use water?",
+          "Where can a data center get its water?",
+          "What permits might a data center need for water discharges?"
+        ]
+      }
+    },
+    {
+      "id": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd",
+      "title": "Energy-Efficient Data Center Design",
+      "versionId": "7d210294-748f-4cb4-84a8-d8afcfa1ac98",
+      "number": 1,
+      "role": "original",
+      "active": true,
+      "fileName": "doe-data-center-best-practices.pdf",
+      "pageCount": 48,
+      "overview": {
+        "lead": {
+          "page": 10,
+          "text": "The guide puts reducing energy use first, while keeping equipment within its temperature guidelines to avoid overheating or harming reliability.",
+          "quote": "Maximize compute entering temperature to maximize energy efficiency while ensuring information technology (IT) equipment thermal guidelines are met to avoid overheating or compromising reliability.",
+          "passageId": "7f21bb8c-5cb3-42fc-96f7-219a6d8e8746"
+        },
+        "terms": [
+          {
+            "page": 14,
+            "term": "Virtualization",
+            "quote": "Virtualization is a method of running multiple independent virtual operating systems on a single physical computer.",
+            "meaning": "Running multiple independent virtual operating systems on one physical computer.",
+            "passageId": "40da951c-5452-4e09-920d-2b10c63568ac"
+          },
+          {
+            "page": 11,
+            "term": "Colocation",
+            "quote": "Colocation facilities, on the other hand, provide rental of space, power, and cooling to customers along with network service to connect customer owned and managed IT systems.",
+            "meaning": "Renting data center space, power, cooling and network service for equipment the customer owns and manages.",
+            "passageId": "26d74e29-1921-4cc4-84fe-4800c8b6e1aa"
+          },
+          {
+            "page": 12,
+            "term": "Thin provisioning",
+            "quote": "Thin provisioning technology, in contrast, is a method of maximizing storage capacity utilization by drawing from a common pool of purchased shared storage on an as-needed basis, under the assumption that not all users of the storage pool will need the entire space simultaneously.",
+            "meaning": "Allocating storage from a shared pool as users need it.",
+            "passageId": "4ffee3e0-6a1b-4fd4-9146-b4d7331b4653"
+          }
+        ],
+        "summary": [
+          {
+            "page": 6,
+            "text": "The guide covers efficient IT equipment, air management, cooling, electrical systems and heat recovery.",
+            "quote": "This guide provides an overview of best practices for energy-efficient data center design which spans the categories of information technology (IT) systems and their environmental conditions, data center air management, cooling and electrical systems, and heat recovery.",
+            "passageId": "e03bbee8-a5e0-47ff-b9fd-ed942b0d4a05"
+          },
+          {
+            "page": 6,
+            "text": "It also discusses ways to measure and compare data center energy efficiency.",
+            "quote": "This guide concludes with a section on metrics and benchmarking values by which a data center and its systems energy efficiency can be evaluated.",
+            "passageId": "e03bbee8-a5e0-47ff-b9fd-ed942b0d4a05"
+          },
+          {
+            "page": 11,
+            "text": "Its IT guidance focuses on hardware; efficient algorithms are outside its scope.",
+            "quote": "However, that is outside the scope of this document (that focuses on hardware), but worth exploring depending on application space.",
+            "passageId": "8551da5f-f3e8-4762-8b19-ed997dc96511"
+          }
+        ],
+        "sections": [
+          {
+            "page": 10,
+            "title": "1. Background",
+            "passageId": "f4f0a167-410f-4aac-997d-44198b02b709"
+          },
+          {
+            "page": 11,
+            "title": "2. Information Technology Systems",
+            "passageId": "8551da5f-f3e8-4762-8b19-ed997dc96511"
+          },
+          {
+            "page": 15,
+            "title": "3. Environmental Conditions",
+            "passageId": "6cdb6643-9d60-4460-ae6d-752df6f5c6fd"
+          },
+          {
+            "page": 18,
+            "title": "4. Air Management",
+            "passageId": "dad8b022-b60b-40cf-8c18-8c6bb7361f6a"
+          },
+          {
+            "page": 23,
+            "title": "5. Cooling Systems",
+            "passageId": "de4d2dc2-4dbc-4018-abc8-76c1a6ca16cb"
+          },
+          {
+            "page": 7,
+            "title": "6. Electrical Systems (contents listing)",
+            "passageId": "ee946b78-2fc6-4b4b-9a46-866419f54807"
+          },
+          {
+            "page": 7,
+            "title": "7. Use of Waste Heat for Energy-Efficient Design (contents listing)",
+            "passageId": "ee946b78-2fc6-4b4b-9a46-866419f54807"
+          },
+          {
+            "page": 7,
+            "title": "8. Benchmarking (contents listing)",
+            "passageId": "ee946b78-2fc6-4b4b-9a46-866419f54807"
+          },
+          {
+            "page": 8,
+            "title": "9. Conclusion (contents listing)",
+            "passageId": "c3a47921-a079-4220-a3f8-2842adbab712"
+          },
+          {
+            "page": 8,
+            "title": "10. Bibliography and Resources (contents listing)",
+            "passageId": "c3a47921-a079-4220-a3f8-2842adbab712"
+          }
+        ],
+        "questions": [
+          "How can I reduce my data center's energy use?",
+          "What temperatures should I target for my equipment?",
+          "How can I improve airflow and cooling?"
+        ]
+      }
+    }
+  ],
+  "answers": [
+    {
+      "step": "cited",
+      "id": "cmxmbe4vz0004odw6n9ni5vu4",
+      "question": "How much water do US data centers use?",
+      "status": "answered",
+      "answer": {
+        "lead": "About 17 billion gallons directly in 2023, according to one estimate.",
+        "claims": [
+          {
+            "text": "That compares with an estimated 5.6 billion gallons in 2014.",
+            "citations": [
+              {
+                "quote": "One study estimates that in 2023, U.S. data centers directly used approximately 17 billion gallons of water, compared with 5.6 billion gallons in 2014.",
+                "passageId": "02b3f6e3-b3e7-4992-88c0-2407a966891c"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "Direct use excludes water used to generate power off-site and further up the supply chain.",
+            "quote": "not indirect use of water used for off-site power generation or further up the supply chain for manufacturing computer hardware or building materials",
+            "passageId": "a3b3d668-e85f-45a9-98e8-5326e87955c7"
+          },
+          {
+            "text": "Available water-use data for the sector and individual facilities are limited.",
+            "quote": "The availability of sector-specific or facility-specific water usage data (e.g., that of a data center) is limited.",
+            "passageId": "0a42cebd-251a-4141-a8cb-d2a17fb690d0"
+          }
+        ],
+        "sources": {
+          "02b3f6e3-b3e7-4992-88c0-2407a966891c": {
+            "kind": "other",
+            "page": 7,
+            "quote": "One study estimates that in 2023, U.S. data centers directly used approximately 17 billion gallons of water, compared with 5.6 billion gallons in 2014.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "02b3f6e3-b3e7-4992-88c0-2407a966891c",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "0a42cebd-251a-4141-a8cb-d2a17fb690d0": {
+            "kind": "other",
+            "page": 17,
+            "quote": "The availability of sector-specific or facility-specific water usage data (e.g., that of a data center) is limited.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "0a42cebd-251a-4141-a8cb-d2a17fb690d0",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "a3b3d668-e85f-45a9-98e8-5326e87955c7": {
+            "kind": "other",
+            "page": 5,
+            "quote": "not indirect use of water used for off-site power generation or further up the supply chain for manufacturing computer hardware or building materials",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "a3b3d668-e85f-45a9-98e8-5326e87955c7",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "table",
+      "id": "cmxmbe8o80006odw6lqqzwe8o",
+      "question": "What temperature should the server inlet air be?",
+      "status": "answered",
+      "answer": {
+        "lead": "Keep server inlet air between 65°F and 80°F.",
+        "claims": [
+          {
+            "text": "The guide says to control the temperature within that range at the equipment air intakes.",
+            "citations": [
+              {
+                "quote": "Select the default Recommended temperature range of 65°F to 80°F. The temperature should be controlled to be within the Recommended range at the IT equipment air intakes.",
+                "passageId": "68a7a039-8604-4104-9c20-4acbf17301e0"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "The guide suggests a 77°F–79°F setpoint to leave room for error while keeping the warmest intake close to 80°F.",
+            "quote": "Increase supply air temperature to keep the most demanding intake air temperature as close to 80°F as possible. Leaving room for error, a setpoint of 77°F to 79°F may be the most practical approach.",
+            "passageId": "68a7a039-8604-4104-9c20-4acbf17301e0"
+          },
+          {
+            "text": "Make temperature increases in small steps, and only after putting air management in place.",
+            "quote": "Small incremental temperature changes are recommended to avoid local IT overheating and compromised reliability, and only after implementing air management.",
+            "passageId": "68a7a039-8604-4104-9c20-4acbf17301e0"
+          }
+        ],
+        "sources": {
+          "68a7a039-8604-4104-9c20-4acbf17301e0": {
+            "kind": "other",
+            "page": 20,
+            "quote": "Select the default Recommended temperature range of 65°F to 80°F. The temperature should be controlled to be within the Recommended range at the IT equipment air intakes.",
+            "heading": "Best Practices Guide for Energy-Efficient Data Center Design",
+            "version": "Copy 1",
+            "passageId": "68a7a039-8604-4104-9c20-4acbf17301e0",
+            "versionId": "7d210294-748f-4cb4-84a8-d8afcfa1ac98",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd",
+            "isAmendment": false,
+            "documentTitle": "Energy-Efficient Data Center Design"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "not-found",
+      "id": "cmxmbeaav0008odw6g4t2raj2",
+      "question": "How much water does one ChatGPT question use?",
+      "status": "not_found",
+      "answer": {
+        "lead": "",
+        "claims": [],
+        "engine": "openai",
+        "status": "not_found",
+        "closest": {
+          "quote": "62 Public Utility Commission of Texas, “Frequently Asked Questions: Energy and Water Use Survey for Data Center and Virtual Currency Mining Facilities (Project No.",
+          "passageId": "24b7df0f-40c8-40ce-908a-fd138eaeab1f"
+        },
+        "related": [],
+        "sources": {
+          "24b7df0f-40c8-40ce-908a-fd138eaeab1f": {
+            "kind": "other",
+            "page": 18,
+            "quote": "62 Public Utility Commission of Texas, “Frequently Asked Questions: Energy and Water Use Survey for Data Center and Virtual Currency Mining Facilities (Project No.",
+            "heading": "Data Centers and Water: Frequently Asked Questions",
+            "version": "Copy 1",
+            "passageId": "24b7df0f-40c8-40ce-908a-fd138eaeab1f",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "old-copy",
+      "id": "cmxmbecuv000aodw64k23rm9l",
+      "question": "What share of U.S. electricity could data centers use by 2028?",
+      "status": "answered",
+      "answer": {
+        "lead": "Up to 12% by 2028, according to some projections.",
+        "claims": [
+          {
+            "text": "The report says data center energy use could double or triple by 2028.",
+            "citations": [
+              {
+                "quote": "Some projections show that data center energy consumption could double or triple by 2028, accounting for up to 12% of U.S. electricity use.",
+                "passageId": "c4d2f301-d10f-4eed-b81e-7c7157765fb0"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [],
+        "sources": {
+          "c4d2f301-d10f-4eed-b81e-7c7157765fb0": {
+            "kind": "other",
+            "page": 4,
+            "quote": "Some projections show that data center energy consumption could double or triple by 2028, accounting for up to 12% of U.S. electricity use.",
+            "heading": "R48646",
+            "version": "Copy 1",
+            "passageId": "c4d2f301-d10f-4eed-b81e-7c7157765fb0",
+            "versionId": "07558852-3859-4514-840d-55ca851d38c6",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Their Energy Use"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "new-copy",
+      "id": "cmxmbeuz9000dodw6dwlt79vd",
+      "question": "What share of U.S. electricity could data centers use by 2028?",
+      "status": "not_found",
+      "answer": {
+        "lead": "",
+        "claims": [],
+        "engine": "openai",
+        "status": "not_found",
+        "closest": {
+          "quote": "Data Centers and Their Energy Consumption: Frequently Asked Questions Congressional Research Service 1 Introduction According to estimates produced by Lawrence Berkeley National Laboratory (LBNL), U.S. data center annual energy use in 2023 (not accounting for cryptocurrency) was approximately 176 terawatt-hours (TWh), approximately 4.4% of U.S. annual electricity consumption that year.1 Some projections show that data center energy consumption could double or triple by 2028.2 Data centers provide information technology (IT) infrastructure services for processing large amounts of data, such as for the rapidly growing field of artificial intelligence (AI).",
+          "passageId": "dbc82305-350a-4d36-b7f2-a16ec264d4c0"
+        },
+        "related": [],
+        "sources": {
+          "dbc82305-350a-4d36-b7f2-a16ec264d4c0": {
+            "kind": "other",
+            "page": 4,
+            "quote": "Data Centers and Their Energy Consumption: Frequently Asked Questions Congressional Research Service 1 Introduction According to estimates produced by Lawrence Berkeley National Laboratory (LBNL), U.S. data center annual energy use in 2023 (not accounting for cryptocurrency) was approximately 176 terawatt-hours (TWh), approximately 4.4% of U.S. annual electricity consumption that year.1 Some projections show that data center energy consumption could double or triple by 2028.2 Data centers provide information technology (IT) infrastructure services for processing large amounts of data, such as for the rapidly growing field of artificial intelligence (AI).",
+            "heading": "R48646",
+            "version": "Copy 2",
+            "passageId": "dbc82305-350a-4d36-b7f2-a16ec264d4c0",
+            "versionId": "72b7d289-8367-4325-a95f-39486fc8e690",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Their Energy Use"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "extra",
+      "id": "cmxmbfat3000fodw6hjc40697",
+      "question": "What PUE counts as good, better and standard?",
+      "status": "answered",
+      "answer": {
+        "lead": "The guide gives these PUE benchmarks:",
+        "claims": [
+          {
+            "text": "Standard: 1.6; good: 1.4; better: 1.1.",
+            "citations": [
+              {
+                "quote": "Standard Good Better 1.6 1.4 1.1",
+                "passageId": "2e062b8c-7a12-4e0f-ad1d-2e9b5c20411e"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "PUE measures the efficiency of supporting infrastructure, not the overall efficiency of the entire data center.",
+            "quote": "PUE does not define the overall efficiency of an entire data center, but only the efficiency of the supporting equipment (the infrastructure) within a data center.",
+            "passageId": "6b41932e-4617-4345-90fe-035e0ccd583f"
+          }
+        ],
+        "sources": {
+          "2e062b8c-7a12-4e0f-ad1d-2e9b5c20411e": {
+            "kind": "other",
+            "page": 38,
+            "quote": "Standard Good Better 1.6 1.4 1.1",
+            "heading": "8.1 Power Usage Effectiveness (PUE)",
+            "version": "Copy 1",
+            "passageId": "2e062b8c-7a12-4e0f-ad1d-2e9b5c20411e",
+            "versionId": "7d210294-748f-4cb4-84a8-d8afcfa1ac98",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd",
+            "isAmendment": false,
+            "documentTitle": "Energy-Efficient Data Center Design"
+          },
+          "6b41932e-4617-4345-90fe-035e0ccd583f": {
+            "kind": "other",
+            "page": 38,
+            "quote": "PUE does not define the overall efficiency of an entire data center, but only the efficiency of the supporting equipment (the infrastructure) within a data center.",
+            "heading": "8.1 Power Usage Effectiveness (PUE)",
+            "version": "Copy 1",
+            "passageId": "6b41932e-4617-4345-90fe-035e0ccd583f",
+            "versionId": "7d210294-748f-4cb4-84a8-d8afcfa1ac98",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd",
+            "isAmendment": false,
+            "documentTitle": "Energy-Efficient Data Center Design"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "extra",
+      "id": "cmxmbfmqo000hodw651y5bgmi",
+      "question": "Which bill offers a tax credit for water recycling at data centers?",
+      "status": "answered",
+      "answer": {
+        "lead": "Three bills propose a 30% investment tax credit for qualifying water reuse projects.",
+        "claims": [
+          {
+            "text": "H.R. 2940 is the Advancing Water Reuse Act.",
+            "citations": [
+              {
+                "quote": "H.R. 2940 Advancing Water Reuse Act",
+                "passageId": "de35969f-27b8-4aa9-ae59-e6c96c282a1d"
+              },
+              {
+                "quote": "Section 2 authorizes a 30% tax credit of the investment for any qualifying water reuse project",
+                "passageId": "de35969f-27b8-4aa9-ae59-e6c96c282a1d"
+              }
+            ]
+          },
+          {
+            "text": "H.R. 6900 is the American Affordability Act of 2025.",
+            "citations": [
+              {
+                "quote": "H.R. 6900 (see also H.R. 2940) American Affordability Act of 2025",
+                "passageId": "ada71b0e-471b-412c-a470-f77ec6d35f59"
+              },
+              {
+                "quote": "Section 24001 authorizes a 30% tax credit of the investment for any qualifying water reuse project",
+                "passageId": "ada71b0e-471b-412c-a470-f77ec6d35f59"
+              }
+            ]
+          },
+          {
+            "text": "The Power and Water for Families Act of 2026 also includes the credit.",
+            "citations": [
+              {
+                "quote": "Power and Water for Families Act of 2026",
+                "passageId": "320a0845-33f6-4179-b23a-385208972831"
+              },
+              {
+                "quote": "Section 201 authorizes a 30% tax credit of the investment for any qualifying water reuse project",
+                "passageId": "320a0845-33f6-4179-b23a-385208972831"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "Qualifying projects include installing, replacing or modifying an on-site water recycling system at a data center.",
+            "quote": "a project which installs, replaces, or modifies an onsite water recycling system within an industrial, manufacturing, data center, or food processing facility",
+            "passageId": "de35969f-27b8-4aa9-ae59-e6c96c282a1d"
+          },
+          {
+            "text": "The report lists H.R. 2940's latest action as referral to committee on April 17, 2025.",
+            "quote": "Referred to committee (4/17/2025)",
+            "passageId": "de35969f-27b8-4aa9-ae59-e6c96c282a1d"
+          },
+          {
+            "text": "It lists H.R. 6900's latest action as referral to committees on December 18, 2025.",
+            "quote": "Referred to committees (12/18/2025)",
+            "passageId": "ada71b0e-471b-412c-a470-f77ec6d35f59"
+          }
+        ],
+        "sources": {
+          "320a0845-33f6-4179-b23a-385208972831": {
+            "kind": "other",
+            "page": 35,
+            "quote": "Power and Water for Families Act of 2026",
+            "heading": "CRS-31",
+            "version": "Copy 1",
+            "passageId": "320a0845-33f6-4179-b23a-385208972831",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "ada71b0e-471b-412c-a470-f77ec6d35f59": {
+            "kind": "other",
+            "page": 33,
+            "quote": "H.R. 6900 (see also H.R. 2940) American Affordability Act of 2025",
+            "heading": "CRS-29",
+            "version": "Copy 1",
+            "passageId": "ada71b0e-471b-412c-a470-f77ec6d35f59",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          },
+          "de35969f-27b8-4aa9-ae59-e6c96c282a1d": {
+            "kind": "other",
+            "page": 32,
+            "quote": "H.R. 2940 Advancing Water Reuse Act",
+            "heading": "CRS-28",
+            "version": "Copy 1",
+            "passageId": "de35969f-27b8-4aa9-ae59-e6c96c282a1d",
+            "versionId": "757b5289-88cc-46ed-a73b-ef14bc8ea15a",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064",
+            "isAmendment": false,
+            "documentTitle": "Data Centers and Water"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    },
+    {
+      "step": "extra",
+      "id": "cmxmbfs2t000jodw6fh0daejk",
+      "question": "What is the allowable inlet temperature range for class A1 equipment?",
+      "status": "answered",
+      "answer": {
+        "lead": "59°F to 89.6°F (15°C to 32°C).",
+        "claims": [
+          {
+            "text": "The guide’s table gives this as the allowable dry-bulb temperature range for Class A1.",
+            "citations": [
+              {
+                "quote": "Recommended Allowable A1 – A4 A1 A2 A3 A4 Dry-Bulb Temp Degree F 64.4 to 80.6 59 to 89.6 50 to 95 41 to 104 41 to 113 Degree C 18 to 27 15 to 32",
+                "passageId": "adbafe2b-6306-4889-ba7f-69518a7f4e71"
+              }
+            ]
+          }
+        ],
+        "engine": "openai",
+        "status": "answered",
+        "closest": null,
+        "related": [
+          {
+            "text": "The table applies to a low level of pollutants.",
+            "quote": "Classes A1–A4 allowable and recommended operating conditions for low level of pollutants",
+            "passageId": "adbafe2b-6306-4889-ba7f-69518a7f4e71"
+          },
+          {
+            "text": "The guide says to target the recommended range; the allowable range covers equipment functionality, not reliability.",
+            "quote": "Facilities should be designed and operated to target the recommended range. The allowable envelope outlines the environmental boundaries tested by equipment manufacturers for equipment functionality, not reliability.",
+            "passageId": "adbafe2b-6306-4889-ba7f-69518a7f4e71"
+          }
+        ],
+        "sources": {
+          "adbafe2b-6306-4889-ba7f-69518a7f4e71": {
+            "kind": "other",
+            "page": 16,
+            "quote": "Recommended Allowable A1 – A4 A1 A2 A3 A4 Dry-Bulb Temp Degree F 64.4 to 80.6 59 to 89.6 50 to 95 41 to 104 41 to 113 Degree C 18 to 27 15 to 32",
+            "heading": "Best Practices Guide for Energy-Efficient Data Center Design",
+            "version": "Copy 1",
+            "passageId": "adbafe2b-6306-4889-ba7f-69518a7f4e71",
+            "versionId": "7d210294-748f-4cb4-84a8-d8afcfa1ac98",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd",
+            "isAmendment": false,
+            "documentTitle": "Energy-Efficient Data Center Design"
+          }
+        },
+        "conflict": null,
+        "searched": [
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Their Energy Use",
+            "documentId": "d4187509-bd4f-4d91-8d4d-2e896b805ff4"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Data Centers and Water",
+            "documentId": "a7f5ec87-1bd2-4b15-a8a5-46552f139064"
+          },
+          {
+            "kind": "other",
+            "state": "searched",
+            "title": "Energy-Efficient Data Center Design",
+            "documentId": "2b082a82-9d6b-4adf-a0df-b4432cb4dcfd"
+          }
+        ]
+      }
+    }
+  ]
+}

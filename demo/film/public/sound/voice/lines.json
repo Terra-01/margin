@@ -1,0 +1,44 @@
+[
+ {
+  "text": "Three government reports on AI and water. A hundred and ten pages.",
+  "file": "line-0.wav",
+  "len": 5.054,
+  "anchor": "pages",
+  "anchorAt": 4.317
+ },
+ {
+  "text": "It reads every page, and writes you the short version.",
+  "file": "line-1.wav",
+  "len": 2.944,
+  "anchor": "short",
+  "anchorAt": 2.05
+ },
+ {
+  "text": "Ask in your own words. The answer comes from the reports, nothing else.",
+  "file": "line-2.wav",
+  "len": 4.394,
+  "anchor": "The answer",
+  "anchorAt": 1.566
+ },
+ {
+  "text": "Every answer shows the page, with the exact words marked.",
+  "file": "line-3.wav",
+  "len": 3.457,
+  "anchor": "marked",
+  "anchorAt": 2.93
+ },
+ {
+  "text": "And when the reports don't say, it tells you, instead of guessing.",
+  "file": "line-4.wav",
+  "len": 3.555,
+  "anchor": "instead",
+  "anchorAt": 2.507
+ },
+ {
+  "text": "That's four. What will you ask first?",
+  "file": "line-5.wav",
+  "len": 2.298,
+  "anchor": null,
+  "anchorAt": null
+ }
+]
